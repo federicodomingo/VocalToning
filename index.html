@@ -1,0 +1,2487 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resonancia Vocal — Guía Práctica de Tonificación Vocal y Sanación Sonora</title>
+  <meta name="description" content="Guía práctica e interactiva de tonificación vocal (vocal toning), zumbido terapéutico, mapa de vocales y chakras, sonidos del Tao y regulación del sistema nervioso." />
+  <style>
+    /* ==========================================================================
+       1. VARIABLES DE DISEÑO Y TEMA OSCURO POR DEFECTO (con opción a claro)
+       ========================================================================== */
+    :root {
+      --bg-canvas: #faf9f6;
+      --bg-surface: #ffffff;
+      --bg-recessed: #f2f0ec;
+      --border-hairline: #e2ded5;
+      --border-strong: #c9c3b8;
+      --text-primary: #1a221f;
+      --text-secondary: #4c5752;
+      --text-muted: #66706b;
+      --accent: #0f6b66;
+      --accent-hover: #0a524e;
+      --accent-text: #0f6b66;
+      --warn-bg: #f6f3eb;
+      --orb-grad: radial-gradient(circle at 35% 35%, #ffffff, #d9ebe9 65%, #a8d0cc);
+      --svg-bg: #ffffff;
+      --svg-tooth: #f2f0ec;
+      --shadow-sm: 0 1px 2px rgba(26, 34, 31, 0.05);
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+      --font-display: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+      --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+    }
+
+    html.dark {
+      --bg-canvas: #0e1312;
+      --bg-surface: #161d1b;
+      --bg-recessed: #111715;
+      --border-hairline: #28332f;
+      --border-strong: #36443f;
+      --text-primary: #edf2ef;
+      --text-secondary: #b4c0ba;
+      --text-muted: #8a9992;
+      --accent: #13756d;
+      --accent-hover: #178a80;
+      --accent-text: #44c4b8;
+      --warn-bg: #141b19;
+      --orb-grad: radial-gradient(circle at 35% 35%, #233a37, #162725 65%, #0e1918);
+      --svg-bg: #161d1b;
+      --svg-tooth: #222c29;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      padding-bottom: 68px;
+    }
+
+    @media (min-width: 860px) {
+      body { padding-bottom: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 16px;
+      z-index: 1000;
+      font-weight: 600;
+      border-radius: 0 0 8px 0;
+      text-decoration: none;
+    }
+    .skip-link:focus { left: 0; }
+    :focus-visible { outline: 3px solid var(--accent-text); outline-offset: 2px; }
+
+    .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+    @media (min-width: 768px) { .container { padding: 0 28px; } }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      color: var(--text-primary);
+      margin: 0 0 0.5rem 0;
+      line-height: 1.22;
+      text-wrap: balance;
+    }
+    h1 { font-size: clamp(1.9rem, 4vw, 3.1rem); font-weight: 600; letter-spacing: -0.02em; }
+    h2 { font-size: clamp(1.45rem, 2.8vw, 2.1rem); font-weight: 600; }
+    h3 { font-size: 1.22rem; font-weight: 600; }
+    p { margin: 0 0 0.85rem 0; color: var(--text-secondary); max-width: 68ch; }
+
+    .meta-line {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+
+    .tabular { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+    /* ==========================================================================
+       2. NAVEGACIÓN SUPERIOR Y BARRA MÓVIL INFERIOR (<= 15% alto móvil)
+       ========================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(14, 19, 18, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    html:not(.dark) .topbar { background: rgba(250, 249, 246, 0.94); }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 48px;
+    }
+    @media (min-width: 768px) { .topbar-inner { height: 60px; gap: 24px; } }
+
+    .brand {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    @media (min-width: 768px) { .brand { font-size: 1.15rem; } }
+
+    .desktop-nav { display: none; align-items: center; gap: 22px; }
+    .desktop-nav a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      font-weight: 500;
+      white-space: nowrap;
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+      transition: color 150ms ease, border-color 150ms ease;
+    }
+    .desktop-nav a:hover { color: var(--text-primary); border-bottom-color: var(--accent-text); }
+    @media (min-width: 860px) { .desktop-nav { display: flex; } }
+
+    .mobile-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(17, 23, 21, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border-hairline);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      height: 48px;
+    }
+    html:not(.dark) .mobile-nav { background: rgba(255, 255, 255, 0.96); }
+
+    .mobile-nav a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      min-height: 44px;
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.68rem;
+      font-weight: 600;
+    }
+    .mobile-nav a:hover { color: var(--accent-text); }
+    .mobile-nav svg { width: 16px; height: 16px; }
+    @media (min-width: 860px) { .mobile-nav { display: none; } }
+
+    /* ==========================================================================
+       3. BOTONES Y CONTROLES TÁCTILES (>= 44px en acciones principales)
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 9px 16px;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      cursor: pointer;
+      max-width: 100%;
+      white-space: normal;
+      text-align: center;
+      flex-shrink: 0;
+      text-decoration: none;
+      transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
+    }
+    @media (min-width: 480px) { .btn { white-space: nowrap; } }
+    .btn:active { transform: scale(0.985); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background-color: var(--accent); color: #ffffff; }
+    .btn-primary:hover:not(:disabled) { background-color: var(--accent-hover); }
+    .btn-secondary {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+    .btn-secondary:hover:not(:disabled) { background-color: var(--bg-recessed); }
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--text-secondary);
+      border-color: var(--border-hairline);
+    }
+    .btn-ghost:hover:not(:disabled) { background-color: var(--bg-recessed); color: var(--text-primary); }
+    .btn-sm { min-height: 40px; padding: 7px 12px; font-size: 0.84rem; }
+
+    .segmented {
+      display: inline-flex;
+      max-width: 100%;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 4px;
+      background: var(--bg-recessed);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-hairline);
+    }
+    .segmented button {
+      min-height: 38px;
+      padding: 6px 10px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-radius: 7px;
+      cursor: pointer;
+      max-width: 100%;
+      white-space: normal;
+      text-align: center;
+    }
+    @media (min-width: 480px) { .segmented button { white-space: nowrap; } }
+    .segmented button[aria-pressed="true"] {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ==========================================================================
+       4. LAYOUT, TARJETAS Y VISUALIZADORES
+       ========================================================================== */
+    .section { padding: 38px 0; border-bottom: 1px solid var(--border-hairline); scroll-margin-top: 64px; }
+    .section-header { margin-bottom: 22px; }
+    .section-index { font-size: 0.85rem; font-weight: 600; color: var(--accent-text); margin-bottom: 4px; display: block; }
+
+    .surface {
+      min-width: 0;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    @media (min-width: 768px) { .surface { padding: 26px; } }
+
+    .surface-recessed {
+      min-width: 0;
+      background: var(--bg-recessed);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    @media (min-width: 840px) { .grid-2 { grid-template-columns: 1.08fr 0.92fr; align-items: start; } }
+
+    .grid-equal-2 { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    @media (min-width: 768px) { .grid-equal-2 { grid-template-columns: repeat(2, 1fr); } }
+
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 720px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+
+    .grid-4 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 640px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 980px) { .grid-4 { grid-template-columns: repeat(4, 1fr); } }
+
+    .disclaimer {
+      background: var(--warn-bg);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      margin-top: 18px;
+    }
+
+    .timer-display {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.1;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--bg-canvas);
+      border-radius: 99px;
+      overflow: hidden;
+      border: 1px solid var(--border-hairline);
+    }
+    .progress-fill { height: 100%; width: 0%; background: var(--accent-text); transition: width 250ms linear; }
+
+    .breath-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+      text-align: center;
+      background: var(--bg-recessed);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .breath-orb {
+      width: 128px;
+      height: 128px;
+      border-radius: 50%;
+      background: var(--orb-grad);
+      border: 2px solid var(--accent-text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .breath-orb.inhale { transform: scale(1.16); }
+    .breath-orb.exhale { transform: scale(0.93); }
+
+    .controls-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .wave-canvas {
+      width: 100%;
+      height: 48px;
+      display: block;
+      border-radius: 8px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-canvas);
+    }
+
+    .vowel-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .vowel-btn {
+      min-height: 44px;
+      min-width: 70px;
+      padding: 8px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-recessed);
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .vowel-btn[aria-selected="true"] { color: #ffffff; border-color: transparent; }
+
+    .chakra-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 640px) { .chakra-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .chakra-grid { grid-template-columns: repeat(4, 1fr); } }
+
+    .chakra-card {
+      text-align: left;
+      background: var(--bg-recessed);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-height: 44px;
+      transition: transform 150ms ease, box-shadow 150ms ease;
+    }
+    .chakra-card:hover { transform: translateY(-2px); }
+    .chakra-card.selected { box-shadow: 0 0 0 2px var(--chakra-active, var(--accent-text)); }
+    .chakra-swatch { width: 28px; height: 8px; border-radius: 99px; display: inline-block; }
+
+    label, .field-label { display: block; font-size: 0.84rem; font-weight: 600; color: var(--text-primary); margin-bottom: 6px; }
+    input[type="range"] { width: 100%; accent-color: var(--accent-text); min-height: 44px; cursor: pointer; }
+    input[type="text"], input[type="number"], select {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      font-family: var(--font-body);
+      font-size: 16px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--bg-recessed);
+      color: var(--text-primary);
+    }
+    @media (min-width: 768px) {
+      input[type="text"], input[type="number"], select { font-size: 0.94rem; }
+    }
+
+    .cfg-box {
+      container-type: inline-size;
+      background: var(--bg-recessed);
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+    .cfg-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .cfg-grid > div { min-width: 0; }
+    @container (min-width: 380px) { .cfg-grid.two-col { grid-template-columns: repeat(2, 1fr); } }
+    .cfg-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .cfg-head label { margin: 0; font-size: 0.78rem; }
+    .cfg-stepper { display: flex; align-items: center; gap: 6px; }
+    .cfg-step-btn {
+      width: 44px; height: 44px; flex-shrink: 0;
+      border-radius: 8px; border: 1px solid var(--border-strong);
+      background: var(--bg-surface); color: var(--text-primary);
+      font-size: 1.1rem; font-weight: 700; cursor: pointer;
+    }
+    .cfg-step-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .cfg-stepper input[type="number"] {
+      text-align: center; font-family: var(--font-mono); font-weight: 700;
+      background: var(--bg-surface); min-width: 0; padding: 8px 6px;
+    }
+    .cfg-presets { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+    .cfg-preset-btn {
+      min-height: 34px; padding: 4px 8px; border-radius: 6px;
+      border: 1px solid var(--border-hairline); background: var(--bg-surface);
+      color: var(--text-secondary); font-size: 0.75rem; font-weight: 600; cursor: pointer;
+    }
+    .cfg-preset-btn[aria-pressed="true"] {
+      background: var(--accent); border-color: var(--accent); color: #ffffff;
+    }
+    .cfg-preset-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .log-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .log-item:last-child { border-bottom: none; }
+
+    footer { padding: 34px 0 46px 0; color: var(--text-muted); font-size: 0.88rem; }
+  </style>
+<script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#inicio" class="brand">Resonancia Vocal</a>
+      <nav class="desktop-nav" aria-label="Navegación principal">
+        <a href="#ciencia">Ciencia</a>
+        <a href="#zumbido">Zumbido</a>
+        <a href="#chakras">Chakras</a>
+        <a href="#expresion">Expresión</a>
+        <a href="#registro">Registro</a>
+      </nav>
+      <button type="button" class="btn btn-secondary btn-sm" id="btn-theme-toggle" aria-label="Cambiar entre modo oscuro y claro">
+        Modo claro
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" aria-label="Navegación rápida móvil">
+    <a href="#inicio">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      <span>Inicio</span>
+    </a>
+    <a href="#zumbido">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12c1.5-2 6.5-2 8 0"/></svg>
+      <span>Zumbido</span>
+    </a>
+    <a href="#chakras">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg>
+      <span>Chakras</span>
+    </a>
+    <a href="#expresion">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      <span>Drone</span>
+    </a>
+    <a href="#registro">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
+      <span>Registro</span>
+    </a>
+  </nav>
+
+  <main id="contenido-principal">
+    <!-- SECCIÓN 1: INICIO -->
+    <section id="inicio" class="section">
+      <div class="container">
+        <div class="grid-2">
+          <div style="min-width:0;">
+            <span class="section-index">01. Práctica de tonificación vocal</span>
+            <h1>Tu voz como medicina vibracional, sin saber cantar</h1>
+            <p>
+              La tonificación vocal (<em>vocal toning</em>) convierte la exhalación en vibración interna para calmar el sistema nervioso y soltar tensión física. Aquí no se evalúa afinación ni estética: el foco está en sentir el sonido por dentro.
+            </p>
+            <div class="meta-line" style="margin-bottom: 18px;">
+              <span>Sin partituras</span>
+              <span aria-hidden="true">·</span>
+              <span>Estimulación vagal inmediata</span>
+              <span aria-hidden="true">·</span>
+              <span>100% utilizable sin conexión</span>
+            </div>
+            <div class="controls-row">
+              <a href="#zumbido" class="btn btn-primary">Empezar con zumbido</a>
+              <a href="#chakras" class="btn btn-secondary">Explorar vocales y chakras</a>
+            </div>
+            <div class="disclaimer" role="note" aria-label="Aviso de salud">
+              <strong>Aviso informativo:</strong> Este sitio es educativo y práctico; no sustituye atención médica, fonoaudiológica ni psicológica. Si tienes afecciones respiratorias, cardíacas o de salud mental, consulta a un profesional antes de practicar. Detente ante mareos.
+            </div>
+          </div>
+
+          <div class="surface" aria-labelledby="ej1-titulo">
+            <h2 id="ej1-titulo" style="font-size: 1.28rem;">Ejercicio 1: Chequeo inicial y descarga guiada</h2>
+            <p style="font-size: 0.9rem;">Evalúa tu tensión, elige la duración y realiza ciclos de suspiro vocal suave ("Ahhh").</p>
+
+            <div style="margin-bottom: 12px;">
+              <label for="tension-slider">Nivel de tensión actual: <span id="tension-val" class="tabular">5</span> / 10</label>
+              <input type="range" id="tension-slider" min="1" max="10" value="5" />
+            </div>
+
+            <div id="cfg-ex1"></div>
+
+            <div class="breath-stage">
+              <div class="breath-orb" id="intro-orb" aria-live="polite">
+                <span id="intro-phase-label" style="font-weight: 700; font-size: 0.82rem;">Listo</span>
+                <span id="intro-timer" class="tabular" style="font-size: 1.35rem; font-weight: 700;">01:00</span>
+                <span id="intro-cycle-label" class="tabular" style="font-size: 0.72rem; color: var(--text-secondary);">Ciclo 0/5</span>
+              </div>
+              <p id="intro-instruction" style="font-size: 0.88rem; margin-bottom: 12px;">
+                Pulsa Iniciar: inhala por la nariz (4 s) y suelta un suspiro vocal relajado (8 s).
+              </p>
+              <div class="controls-row" style="justify-content:center;">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-intro-toggle">Iniciar</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-intro-sigh">Oír suspiro</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-intro-voice" aria-pressed="true">Guía vocal: Sí</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-intro-reset">Reiniciar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: CIENCIA EN BREVE -->
+    <section id="ciencia" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index">02. Por qué funciona en minutos</span>
+          <h2>Principios fisiológicos en acción</h2>
+          <p>Fórmula de Jonathan Goldman: <strong>Frecuencia + Intención = Sanación</strong> mediante arrastre vibracional (<em>entrainment</em>).</p>
+        </div>
+
+        <div class="grid-4" style="margin-bottom: 22px;">
+          <div class="surface"><h3>Nervio vago</h3><p style="font-size: 0.9rem; margin: 0;">La vibración en la laringe activa la respuesta parasimpática de descanso y digestión.</p></div>
+          <div class="surface"><h3>Exhalación larga</h3><p style="font-size: 0.9rem; margin: 0;">Emitir un tono obliga a exhalar lento, enviando al cerebro una señal directa de seguridad.</p></div>
+          <div class="surface"><h3>Óxido nítrico</h3><p style="font-size: 0.9rem; margin: 0;">El zumbido nasal eleva el óxido nítrico, dilatando vasos sanguíneos y oxigenando tejidos.</p></div>
+          <div class="surface"><h3>Masaje celular</h3><p style="font-size: 0.9rem; margin: 0;">Las ondas sonoras viajan por el agua corporal como un micro-masaje que libera rigidez.</p></div>
+        </div>
+
+        <div class="surface" aria-labelledby="ej2-titulo">
+          <div class="grid-2">
+            <div style="min-width:0;">
+              <h3 id="ej2-titulo">Ejercicio 2: Práctica guiada de Frecuencia + Intención</h3>
+              <p style="font-size: 0.92rem;">Elige intención, timbre y duración para acompañar la voz guía humana.</p>
+
+              <span class="field-label" id="intent-label">Intención consciente:</span>
+              <div class="segmented" role="group" aria-labelledby="intent-label" id="intent-group" style="margin-bottom: 12px;">
+                <button type="button" data-intent="Calma profunda" aria-pressed="true">Calma</button>
+                <button type="button" data-intent="Soltar tensión física" aria-pressed="false">Soltar tensión</button>
+                <button type="button" data-intent="Claridad mental" aria-pressed="false">Claridad</button>
+                <button type="button" data-intent="Autocompasión" aria-pressed="false">Compasión</button>
+              </div>
+
+              <div id="cfg-ex2"></div>
+
+              <div class="segmented" role="group" aria-label="Timbre de voz guía" id="science-timbre-group" style="margin-bottom: 14px;">
+                <button type="button" data-timbre="MMM" aria-pressed="true">Voz en Zumbido (Mmm)</button>
+                <button type="button" data-timbre="AH" aria-pressed="false">Voz abierta (Ahh)</button>
+              </div>
+
+              <div class="controls-row" style="margin-bottom: 10px;">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-science-toggle">Iniciar (5 ciclos)</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-science-tone" aria-pressed="false">Escuchar voz guía 175 Hz</button>
+              </div>
+              <p id="science-status" class="meta-line" aria-live="polite">Ciclo 0 de 5 · Intención activa: Calma profunda</p>
+            </div>
+
+            <div class="surface-recessed">
+              <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px;">
+                <strong id="science-phase-name">Esperando inicio</strong>
+                <span id="science-clock" class="timer-display" style="font-size: 1.8rem;">01:00</span>
+              </div>
+              <div class="progress-track" aria-label="Progreso del ejercicio"><div class="progress-fill" id="science-progress"></div></div>
+              <p id="science-cue" style="margin-top: 12px; font-size: 0.9rem; margin-bottom: 0;">
+                Al exhalar acompaña el sonido humano ("Mmm" o "Ahh") sintiendo la intención elegida.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: ZUMBIDO Y TAKEUTA -->
+    <section id="zumbido" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index">03. La puerta de entrada</span>
+          <h2>El zumbido (<em>humming</em>) y la voz auténtica</h2>
+          <p>Con labios cerrados le cantas a tu propio cuerpo, deshaciendo el condicionamiento de "guardar silencio" sin exponerte hacia afuera.</p>
+        </div>
+
+        <div class="grid-equal-2" style="margin-bottom: 20px;">
+          <article class="surface" aria-labelledby="ej3-titulo">
+            <h3 id="ej3-titulo">Ejercicio 3: Técnica del esparcido (miel tibia)</h3>
+            <p style="font-size: 0.9rem;">Visualiza que esparces miel o mantequilla tibia sobre pan hacia una zona tensa mientras zumbas.</p>
+
+            <label for="spread-zone">¿Dónde diriges hoy la vibración?</label>
+            <select id="spread-zone" style="margin-bottom: 12px;">
+              <option value="Mandíbula y cuello">Mandíbula y cuello</option>
+              <option value="Centro del pecho">Centro del pecho</option>
+              <option value="Estómago y diafragma">Estómago y diafragma</option>
+              <option value="Frente y sienes">Frente y sienes</option>
+              <option value="Zona lumbar">Zona lumbar</option>
+            </select>
+
+            <div id="cfg-ex3"></div>
+
+            <div class="surface-recessed" style="margin-bottom: 14px;">
+              <div class="meta-line" style="margin-bottom: 6px;">
+                <span id="spread-step-num" class="tabular">Paso 1 de 4</span>
+                <span aria-hidden="true">·</span>
+                <span id="spread-zone-label">Mandíbula y cuello</span>
+              </div>
+              <p id="spread-step-text" style="margin: 0; color: var(--text-primary); font-weight: 500;">
+                1. Cierra los labios con suavidad, separa levemente los dientes y deja caer la lengua relajada.
+              </p>
+            </div>
+
+            <div class="controls-row" style="justify-content: space-between;">
+              <div class="controls-row">
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-spread-prev">Anterior</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-spread-next">Siguiente</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-spread-hum">+1 zumbido (<span id="spread-done-lbl" class="tabular">0</span>/<span id="spread-goal-lbl" class="tabular">6</span>)</button>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-spread-timer">Iniciar</button>
+            </div>
+            <div style="margin-top: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+              <span class="meta-line" id="spread-timer-status" aria-live="polite" style="min-width: 0;">Listo para practicar</span>
+              <span class="tabular" id="spread-clock" style="font-weight: 700; flex-shrink: 0;">01:30</span>
+            </div>
+          </article>
+
+          <article class="surface" aria-labelledby="ej4-titulo">
+            <h3 id="ej4-titulo">Ejercicio 4: Micro-hum discreto y técnica de pajilla</h3>
+            <p style="font-size: 0.9rem;">Para oficina, transporte o espacios públicos: personaliza minutos y meta de exhalaciones.</p>
+
+            <div class="segmented" role="group" aria-label="Modalidad discreta" style="margin-bottom: 12px;">
+              <button type="button" id="mode-microhum" aria-pressed="true">Micro-hum silencioso</button>
+              <button type="button" id="mode-straw" aria-pressed="false">Pajilla (Ooh / Vu)</button>
+            </div>
+
+            <div id="cfg-ex4"></div>
+
+            <div class="surface-recessed" style="margin-bottom: 14px;">
+              <p id="discrete-guide" style="margin: 0; color: var(--text-primary); font-size: 0.92rem;">
+                Relaja la mandíbula por dentro, mantén labios suaves y exhala con una vibración mínima perceptible solo por ti.
+              </p>
+            </div>
+
+            <div class="controls-row">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-discrete-rep">+1 exhalación (<span id="discrete-count" class="tabular">0</span>/<span id="discrete-goal-lbl" class="tabular">5</span>)</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-discrete-timer">Cronómetro <span id="discrete-clock" class="tabular">01:00</span></button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-discrete-sample">Oír</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-discrete-reset">Reiniciar</button>
+            </div>
+            <p id="discrete-feedback" class="meta-line" style="margin-top: 10px;" aria-live="polite">Elige contar exhalaciones o usar el cronómetro silencioso.</p>
+          </article>
+        </div>
+
+        <article class="surface" aria-labelledby="ej5-titulo">
+          <div class="grid-2">
+            <div style="min-width:0;">
+              <h3 id="ej5-titulo">Ejercicio 5: Protocolo Takeuta (Zumbido + Silencio absoluto)</h3>
+              <p style="font-size: 0.92rem;">
+                Configura los minutos por fase (zumbido seguido del <strong>mismo tiempo en silencio absoluto</strong>) y la cantidad de rondas completas.
+              </p>
+              <div id="cfg-ex5"></div>
+              <div class="controls-row">
+                <button type="button" class="btn btn-primary" id="btn-takeuta-start">Iniciar protocolo</button>
+                <button type="button" class="btn btn-secondary" id="btn-takeuta-stop" disabled>Detener</button>
+              </div>
+            </div>
+
+            <div class="surface-recessed">
+              <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px;">
+                <div>
+                  <span id="takeuta-round-lbl" class="meta-line" style="font-size:0.78rem;">Ronda 1 de 1</span>
+                  <strong id="takeuta-phase">Fase 1: Zumbido enfocado</strong>
+                </div>
+                <span id="takeuta-clock" class="timer-display">05:00</span>
+              </div>
+              <div class="progress-track" style="margin-bottom: 10px;"><div class="progress-fill" id="takeuta-progress"></div></div>
+              <p id="takeuta-tip" style="margin: 0; font-size: 0.9rem;">
+                Un cuenco tibetano sonará suavemente al pasar a la Fase 2 de silencio absoluto.
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: VOCALES, CHAKRAS Y SONIDOS DEL TAO -->
+    <section id="chakras" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index">04. Resonancia por centros energéticos</span>
+          <h2>Vocales puras, Chakras y Sonidos del Tao</h2>
+          <p>Las vocales abren el tracto vocal sin consonantes: desde lo calmante (<strong>OO</strong>, armónicos pares) hasta lo activador (<strong>EE</strong>, armónicos impares).</p>
+        </div>
+
+        <article class="surface" style="margin-bottom: 24px;" aria-labelledby="ej6-titulo">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:14px;">
+            <div style="min-width:0;">
+              <h3 id="ej6-titulo">Ejercicio 6: Selector de vocales y postura de la lengua</h3>
+              <p style="font-size: 0.9rem; margin:0;">Elige tu registro, duración de práctica y toca cualquier vocal para escucharla.</p>
+            </div>
+            <div class="segmented" role="group" aria-label="Registro de voz guía" id="register-group">
+              <button type="button" data-reg="grave" aria-pressed="false">Voz grave</button>
+              <button type="button" data-reg="medio" aria-pressed="true">Voz media</button>
+              <button type="button" data-reg="agudo" aria-pressed="false">Voz aguda</button>
+            </div>
+          </div>
+
+          <div class="vowel-tabs" role="tablist" aria-label="Vocales terapéuticas" id="vowel-tablist"></div>
+
+          <div class="grid-2">
+            <div class="surface-recessed">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px;">
+                <h4 id="vowel-title" style="margin: 0; font-size: 1.4rem;">AH — Corazón</h4>
+                <span id="vowel-spectrum" class="meta-line" style="font-weight: 700;">Equilibrio intermedio</span>
+              </div>
+              <p id="vowel-pronunciation" style="font-weight: 600; color: var(--text-primary); margin-bottom: 8px;"></p>
+              <p id="vowel-effect" style="font-size: 0.92rem;"></p>
+              <div style="border-top: 1px solid var(--border-hairline); padding-top: 12px; margin-top: 12px;">
+                <strong style="display: block; font-size: 0.9rem; margin-bottom: 4px;">Posición de la lengua y boca:</strong>
+                <p id="vowel-tongue" style="font-size: 0.9rem; margin: 0 0 12px 0;"></p>
+              </div>
+              <div id="cfg-ex6"></div>
+              <canvas id="wave-chakras" class="wave-canvas" width="360" height="48" style="margin-bottom: 12px;" role="img" aria-label="Onda acústica de la voz"></canvas>
+              <div class="controls-row">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-vowel-tone">Escuchar voz humana</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-vowel-practice">Practicar (00:30)</button>
+                <span id="vowel-timer" class="tabular" style="font-weight: 700;">00:30</span>
+              </div>
+            </div>
+
+            <div class="surface-recessed" style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
+              <svg viewBox="0 0 280 175" width="280" height="175" role="img" aria-label="Diagrama esquemático de la boca como cúpula acústica y lengua detrás de los dientes inferiores" style="max-width: 100%; height: auto;">
+                <rect x="4" y="4" width="272" height="167" rx="14" fill="var(--svg-bg)" stroke="var(--border-hairline)"/>
+                <path d="M55 75 Q135 20 215 70" fill="none" stroke="var(--text-primary)" stroke-width="3" stroke-linecap="round"/>
+                <rect x="52" y="75" width="10" height="16" rx="2" fill="var(--svg-tooth)" stroke="var(--text-secondary)"/>
+                <rect x="52" y="118" width="10" height="16" rx="2" fill="var(--svg-tooth)" stroke="var(--text-secondary)"/>
+                <path d="M55 135 Q140 154 220 120" fill="none" stroke="var(--text-secondary)" stroke-width="2.5" stroke-linecap="round"/>
+                <path id="svg-tongue-path" d="M64 128 Q130 96 205 118" fill="none" stroke="var(--accent-text)" stroke-width="6" stroke-linecap="round"/>
+                <path id="svg-wave-1" d="M225 78 Q242 95 225 112" fill="none" stroke="var(--accent-text)" stroke-width="2"/>
+                <path id="svg-wave-2" d="M238 70 Q260 95 238 120" fill="none" stroke="var(--accent-text)" stroke-width="2" opacity="0.55"/>
+                <text x="140" y="24" text-anchor="middle" font-size="11" fill="var(--text-secondary)" font-family="system-ui, sans-serif">Cúpula acústica (paladar amplio)</text>
+                <text x="140" y="160" text-anchor="middle" font-size="11" fill="var(--text-primary)" font-weight="600" font-family="system-ui, sans-serif">Punta tras dientes inferiores</text>
+              </svg>
+              <p style="font-size: 0.84rem; color: var(--text-muted); margin: 8px 0 0 0;">
+                Mantén la garganta sin tensión; proyecta la resonancia hacia la cúpula del paladar.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="surface" style="margin-bottom: 24px;" aria-labelledby="ej7-titulo">
+          <div style="margin-bottom: 14px;">
+            <h3 id="ej7-titulo" style="margin-bottom: 4px;">Ejercicio 7: Mapa de Chakras y recorrido ascendente</h3>
+            <p style="margin: 0 0 12px 0; font-size: 0.9rem;">Toca cada tarjeta o configura los minutos por vuelta (<span id="journey-step-sec-lbl" class="tabular">30</span>s/centro) y las vueltas completas.</p>
+            <div id="cfg-ex7"></div>
+            <div class="controls-row">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-chakra-journey">Iniciar recorrido (03:30)</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-chakra-stop" disabled>Detener</button>
+            </div>
+          </div>
+
+          <div id="journey-banner" class="surface-recessed" style="margin-bottom: 16px; display: none;" aria-live="polite">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+              <strong id="journey-label">Vuelta 1/1 · Centro 1 de 7</strong>
+              <span id="journey-clock" class="tabular" style="font-weight: 700;">00:30</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" id="journey-progress"></div></div>
+          </div>
+
+          <div class="chakra-grid" id="chakra-grid"></div>
+        </article>
+
+        <article class="surface" aria-labelledby="ej8-titulo">
+          <div style="margin-bottom: 14px;">
+            <h3 id="ej8-titulo">Ejercicio 8: Los 6 Sonidos Curativos del Tao y Chi Kung (Qigong)</h3>
+            <p style="font-size: 0.9rem; margin:0 0 12px 0;">Personaliza minutos totales de práctica, repeticiones por órgano y duración de cada exhalación.</p>
+            <div id="cfg-ex8"></div>
+            <div class="controls-row">
+              <div class="segmented" role="group" aria-label="Duración exhalación" id="qigong-dur-group">
+                <button type="button" data-sec="4.2" aria-pressed="true">Exhalar 4s</button>
+                <button type="button" data-sec="6.0" aria-pressed="false">Exhalar 6s</button>
+                <button type="button" data-sec="8.0" aria-pressed="false">Exhalar 8s</button>
+                <button type="button" data-sec="10.0" aria-pressed="false">Exhalar 10s</button>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-qigong-timer">Temporizador <span id="qigong-clock" class="tabular">05:00</span></button>
+            </div>
+          </div>
+          <div class="grid-3" id="qigong-grid"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 5: EXPRESIÓN LIBRE, SHRUTI BOX Y CATARSIS -->
+    <section id="expresion" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index">05. Tonificación intuitiva e integración</span>
+          <h2>Shruti Box, ritmo chamánico y liberación catártica</h2>
+          <p>Suelta el control mental: improvisa sobre un tono base continuo (drone) con pulso orgánico y libera cargas retenidas.</p>
+        </div>
+
+        <div class="grid-equal-2">
+          <article class="surface" aria-labelledby="ej9-titulo">
+            <h3 id="ej9-titulo">Ejercicio 9: Shruti Box (drone) y pulso orgánico</h3>
+            <p style="font-size: 0.9rem;">Lengüetas de fuelle en Fa o Sol con maraca de semillas o tambor chamánico.</p>
+
+            <span class="field-label" id="drone-key-label">Nota base del drone:</span>
+            <div class="segmented" role="group" aria-labelledby="drone-key-label" id="drone-keys" style="margin-bottom: 12px;">
+              <button type="button" data-freq="174.61" aria-pressed="true">Fa (175 Hz)</button>
+              <button type="button" data-freq="196.00" aria-pressed="false">Sol (196 Hz)</button>
+              <button type="button" data-freq="130.81" aria-pressed="false">Do (131 Hz)</button>
+              <button type="button" data-freq="220.00" aria-pressed="false">La (220 Hz)</button>
+            </div>
+
+            <div id="cfg-ex9"></div>
+
+            <div style="margin-bottom: 12px;">
+              <label for="drone-vol">Volumen del drone: <span id="drone-vol-label" class="tabular">38%</span></label>
+              <input type="range" id="drone-vol" min="0" max="100" value="38" />
+            </div>
+
+            <div style="margin-bottom: 12px;">
+              <span class="field-label">Instrumento rítmico:</span>
+              <div class="segmented" role="group" aria-label="Instrumento rítmico" id="instrument-group">
+                <button type="button" data-inst="maraca" aria-pressed="true">Maraca de semillas</button>
+                <button type="button" data-inst="tambor" aria-pressed="false">Tambor chamánico</button>
+              </div>
+            </div>
+
+            <div style="margin-bottom: 14px;">
+              <label for="rhythm-bpm">Velocidad del pulso: <span id="rhythm-bpm-label" class="tabular">64 BPM</span></label>
+              <input type="range" id="rhythm-bpm" min="48" max="92" value="64" />
+            </div>
+
+            <canvas id="wave-drone" class="wave-canvas" width="360" height="48" style="margin-bottom: 14px;" role="img" aria-label="Onda acústica del drone"></canvas>
+
+            <div class="controls-row">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-drone-toggle" aria-pressed="false">Iniciar Drone</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-rhythm-toggle" aria-pressed="false">Pulso: No</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-drone-rep">+1 ciclo (<span id="drone-rep-done" class="tabular">0</span><span id="drone-rep-goal"></span>)</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-drone-log">Guardar</button>
+            </div>
+            <div style="margin-top: 10px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <p id="drone-status" class="meta-line" style="margin:0;" aria-live="polite">Drone detenido.</p>
+              <span id="drone-clock" class="tabular" style="font-weight:700; display:none;">00:00</span>
+            </div>
+          </article>
+
+          <article class="surface" aria-labelledby="ej10-titulo">
+            <h3 id="ej10-titulo">Ejercicio 10: Liberación catártica y 3 capas de estrés</h3>
+            <p style="font-size: 0.9rem;">Elige una descarga física segura, la capa a procesar, minutos y cantidad de descargas.</p>
+
+            <label for="catharsis-select">Descarga física segura:</label>
+            <select id="catharsis-select" style="margin-bottom: 12px;">
+              <option value="Suspiro profundo y vibración de hombros">Suspiro profundo + soltar hombros</option>
+              <option value="Rugido silencioso (postura del león)">Rugido silencioso (boca abierta, lengua fuera)</option>
+              <option value="Vibración labial (sonido de caballo / Brrr)">Vibración de labios (Brrr) para soltar mandíbula</option>
+              <option value="Descarga vocal contra una almohada">Descarga vocal intensa contra una almohada</option>
+            </select>
+
+            <span class="field-label" id="layer-label">Capa de estrés a procesar:</span>
+            <div class="segmented" role="group" aria-labelledby="layer-label" id="stress-layers" style="margin-bottom: 12px;">
+              <button type="button" data-layer="Trauma personal e infantil: sostén un tono cálido y amoroso hacia tu voz interior crítica." aria-pressed="true">1. Personal</button>
+              <button type="button" data-layer="Cargas de linaje y ancestrales: pregunta '¿de quién es esta pesadez?' y exhala en 'OO' hasta sentir ligereza." aria-pressed="false">2. Linaje</button>
+              <button type="button" data-layer="Estrés colectivo y del entorno: ofrece tu voz como canal en 'AH' sin absorber ni retener la carga." aria-pressed="false">3. Entorno</button>
+            </div>
+
+            <div id="cfg-ex10"></div>
+
+            <div class="surface-recessed" style="margin-bottom: 14px;">
+              <p id="catharsis-guide" style="margin: 0; color: var(--text-primary); font-size: 0.9rem;">
+                Trauma personal e infantil: sostén un tono cálido y amoroso hacia tu voz interior crítica.
+              </p>
+            </div>
+
+            <div class="controls-row" style="justify-content: space-between;">
+              <div class="controls-row">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-catharsis-timer">Iniciar (01:00)</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-catharsis-sample">+1 descarga (<span id="catharsis-done-lbl" class="tabular">0</span>/<span id="catharsis-goal-lbl" class="tabular">5</span>)</button>
+              </div>
+              <span id="catharsis-clock" class="tabular" style="font-weight: 700; font-size: 1.1rem;">01:00</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 6: REGISTRO -->
+    <section id="registro" class="section" style="border-bottom: none;">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index">06. Seguimiento personal sin nube</span>
+          <h2>Registro de sesiones y sensaciones</h2>
+          <p>Tus prácticas se guardan localmente en tu navegador (<code>localStorage</code>), sin cuentas ni envío de datos.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="surface">
+            <div class="grid-3" style="margin-bottom: 20px;">
+              <div class="surface-recessed"><span class="meta-line">Sesiones</span><strong id="stat-sessions" class="tabular" style="font-size: 1.7rem;">0</strong></div>
+              <div class="surface-recessed"><span class="meta-line">Minutos acumulados</span><strong id="stat-minutes" class="tabular" style="font-size: 1.7rem;">0</strong></div>
+              <div class="surface-recessed"><span class="meta-line">Última práctica</span><strong id="stat-last" style="font-size: 1.05rem;">Sin registros</strong></div>
+            </div>
+
+            <form id="manual-log-form">
+              <label for="manual-note">Anotar sensación o práctica manual:</label>
+              <div class="controls-row">
+                <input type="text" id="manual-note" placeholder="Ej. 5 min de zumbido, sentí calma en el pecho" style="flex: 1 1 200px; min-width: 0;" />
+                <button type="submit" class="btn btn-primary">Guardar nota</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="surface">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+              <h3 style="margin: 0;">Historial reciente</h3>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-clear-log">Limpiar historial</button>
+            </div>
+            <div id="log-list" aria-live="polite">
+              <p style="color: var(--text-muted); margin: 0;">Aún no completaste ningún ejercicio. Inicia cualquiera de los temporizadores para registrarlo.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container" style="border-top: 1px solid var(--border-hairline);">
+    <div style="display: flex; flex-direction: column; gap: 18px;">
+      <div>
+        <strong style="color: var(--text-primary);">Resonancia Vocal · Archivo autocontenido</strong>
+        <p style="margin: 4px 0 0 0; font-size: 0.86rem;">Funciona sin internet en computadora, tableta o teléfono al abrir este archivo HTML.</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; border-top: 1px solid var(--border-hairline); padding-top: 16px;">
+        <p style="margin: 0; font-size: 0.84rem; color: var(--text-secondary);">
+          Creado por: <strong style="color: var(--text-primary);">Federico DOMINGO</strong> | La Rioja (Argentina) | Cel.: 3804378914 | E-mail: <a href="mailto:federicodomingo@gmail.com" style="color: var(--accent-text); text-decoration: underline;">federicodomingo@gmail.com</a>
+        </p>
+        <button type="button" class="btn btn-primary" id="btn-download-html" aria-label="Descargar esta guía interactiva como archivo HTML">
+          Descargar HTML
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ==========================================================================
+       RESONANCIA VOCAL — SÍNTESIS VOCAL REALISTA (4 FORMANTES + SALA + TEMPORIZADORES)
+       ========================================================================== */
+    (function () {
+      'use strict';
+
+      const VOWEL_FORMANTS = {
+        MMM: { f1: 265, f2: 910, f3: 2150, f4: 3200, q1: 5.2, q2: 4.8, q3: 6.0, q4: 7.0, breath: 0.09, bright: 920, nasal: true },
+        UH:  { f1: 575, f2: 1030, f3: 2350, f4: 3350, q1: 5.8, q2: 6.8, q3: 8.0, q4: 9.0, breath: 0.24, bright: 1900, preBreath: true },
+        OO:  { f1: 310, f2: 825, f3: 2220, f4: 3250, q1: 6.4, q2: 7.2, q3: 8.5, q4: 9.0, breath: 0.20, bright: 1400 },
+        OH:  { f1: 480, f2: 890, f3: 2380, f4: 3350, q1: 5.8, q2: 6.8, q3: 8.0, q4: 9.0, breath: 0.20, bright: 1850 },
+        AH:  { f1: 715, f2: 1185, f3: 2540, f4: 3450, q1: 5.6, q2: 7.0, q3: 8.2, q4: 9.5, breath: 0.22, bright: 2450 },
+        AY:  { f1: 435, f2: 1930, f3: 2640, f4: 3500, q1: 6.2, q2: 7.8, q3: 8.8, q4: 9.5, breath: 0.19, bright: 2700 },
+        EE:  { f1: 292, f2: 2190, f3: 2920, f4: 3650, q1: 6.8, q2: 8.2, q3: 9.2, q4: 10.0, breath: 0.18, bright: 2950 }
+      };
+
+      const REGISTERS = {
+        grave: { pitch: 0.78, formant: 0.91 },
+        medio: { pitch: 1.0,  formant: 1.0 },
+        agudo: { pitch: 1.33, formant: 1.13 }
+      };
+
+      const AudioEngine = {
+        ctx: null,
+        master: null,
+        reverb: null,
+        analyser: null,
+        glottalWave: null,
+        noiseBuffer: null,
+        voiceStop: null,
+        droneStop: null,
+        droneGain: null,
+        rhythmInterval: null,
+        register: 'medio',
+
+        unlock() {
+          this.ensureCtx();
+        },
+
+        ensureCtx() {
+          if (!this.ctx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return null;
+            this.ctx = new Ctx();
+            this.initNodes(this.ctx);
+          }
+          if (this.ctx.state === 'suspended') this.ctx.resume();
+          return this.ctx;
+        },
+
+        initNodes(ctx) {
+          const comp = ctx.createDynamicsCompressor();
+          comp.threshold.setValueAtTime(-16, ctx.currentTime);
+          comp.ratio.setValueAtTime(2.8, ctx.currentTime);
+
+          this.master = ctx.createGain();
+          this.master.gain.value = 0.94;
+
+          this.analyser = ctx.createAnalyser();
+          this.analyser.fftSize = 256;
+          this.analyser.smoothingTimeConstant = 0.85;
+
+          this.reverb = ctx.createConvolver();
+          const irLen = Math.floor(ctx.sampleRate * 2.1);
+          const irBuf = ctx.createBuffer(2, irLen, ctx.sampleRate);
+          for (let ch = 0; ch < 2; ch++) {
+            const d = irBuf.getChannelData(ch);
+            let lp = 0;
+            for (let i = 0; i < irLen; i++) {
+              const t = i / ctx.sampleRate;
+              const tap = Math.abs(t - 0.012) < 0.0005 || Math.abs(t - 0.023) < 0.0005 ? 0.55 : 1.0;
+              const dec = Math.exp(-t * 2.4) * (1 - Math.exp(-t * 50));
+              lp = lp * 0.68 + (Math.random() * 2 - 1) * 0.32;
+              d[i] = lp * dec * 0.45 * tap;
+            }
+          }
+          this.reverb.buffer = irBuf;
+
+          const wet = ctx.createGain();
+          wet.gain.value = 0.3;
+
+          this.master.connect(comp);
+          this.master.connect(this.reverb);
+          this.reverb.connect(wet);
+          wet.connect(comp);
+          comp.connect(this.analyser);
+          this.analyser.connect(ctx.destination);
+
+          const harms = 32;
+          const real = new Float32Array(harms);
+          const imag = new Float32Array(harms);
+          for (let n = 1; n < harms; n++) {
+            const r = 1 / Math.pow(n, 1.52);
+            imag[n] = r * (n === 1 ? 1.0 : 0.84);
+            real[n] = r * 0.16;
+          }
+          this.glottalWave = ctx.createPeriodicWave(real, imag, { disableNormalization: false });
+
+          const nLen = Math.floor(ctx.sampleRate * 3.5);
+          this.noiseBuffer = ctx.createBuffer(1, nLen, ctx.sampleRate);
+          const nd = this.noiseBuffer.getChannelData(0);
+          let b0 = 0, b1 = 0, b2 = 0;
+          for (let i = 0; i < nLen; i++) {
+            const w = Math.random() * 2 - 1;
+            b0 = 0.99765 * b0 + w * 0.099046;
+            b1 = 0.96300 * b1 + w * 0.2965164;
+            b2 = 0.57000 * b2 + w * 1.0526913;
+            nd[i] = (b0 + b1 + b2 + w * 0.1848) * 0.11;
+          }
+        },
+
+        mapVowel(label) {
+          const v = String(label).toUpperCase();
+          if (v.includes('MMM')) return 'MMM';
+          if (v.includes('UH') || v.includes('HOO')) return 'UH';
+          if (v.includes('OO')) return 'OO';
+          if (v.includes('OH')) return 'OH';
+          if (v.includes('AH')) return 'AH';
+          if (v.includes('AY')) return 'AY';
+          if (v.includes('EE') || v.includes('I /')) return 'EE';
+          return 'AH';
+        },
+
+        playChime(freq = 432, duration = 2.8) {
+          const ctx = this.ensureCtx();
+          if (!ctx || !this.master || !this.noiseBuffer) return;
+          const now = ctx.currentTime;
+
+          const mallet = ctx.createBufferSource();
+          mallet.buffer = this.noiseBuffer;
+          const mF = ctx.createBiquadFilter();
+          mF.type = 'lowpass'; mF.frequency.setValueAtTime(320, now);
+          const mG = ctx.createGain();
+          mG.gain.setValueAtTime(0.001, now);
+          mG.gain.linearRampToValueAtTime(0.18, now + 0.008);
+          mG.gain.exponentialRampToValueAtTime(0.0001, now + 0.06);
+          mallet.connect(mF); mF.connect(mG); mG.connect(this.master);
+          mallet.start(now); mallet.stop(now + 0.07);
+
+          [
+            { mult: 1.0, amp: 0.16, dec: duration },
+            { mult: 1.0038, amp: 0.12, dec: duration * 0.94 },
+            { mult: 2.756, amp: 0.06, dec: duration * 0.65 },
+            { mult: 5.404, amp: 0.022, dec: duration * 0.4 }
+          ].forEach((p) => {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq * p.mult, now);
+            g.gain.setValueAtTime(0.0001, now);
+            g.gain.linearRampToValueAtTime(p.amp, now + 0.022);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + p.dec);
+            osc.connect(g); g.connect(this.master);
+            osc.start(now); osc.stop(now + p.dec + 0.05);
+          });
+        },
+
+        playHumanVoice(baseFreq = 174.61, vowelInput = 'AH', duration = 4.2, opts = {}) {
+          const ctx = this.ensureCtx();
+          if (!ctx || !this.master || !this.glottalWave || !this.noiseBuffer) return;
+          this.stopVoice();
+
+          const f = VOWEL_FORMANTS[this.mapVowel(vowelInput)] || VOWEL_FORMANTS.AH;
+          const reg = REGISTERS[this.register] || REGISTERS.medio;
+          const targetF = baseFreq * reg.pitch;
+          const fm = reg.formant;
+          const now = ctx.currentTime;
+          const gs = opts.gainScale || 1;
+          const onset = f.preBreath ? 0.12 : 0.0;
+
+          if (f.preBreath) {
+            const hSrc = ctx.createBufferSource();
+            hSrc.buffer = this.noiseBuffer;
+            const hBp = ctx.createBiquadFilter();
+            hBp.type = 'bandpass'; hBp.frequency.setValueAtTime(f.f2 * fm, now); hBp.Q.value = 2.0;
+            const hG = ctx.createGain();
+            hG.gain.setValueAtTime(0.0001, now);
+            hG.gain.linearRampToValueAtTime(0.2 * gs, now + 0.08);
+            hG.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
+            hSrc.connect(hBp); hBp.connect(hG); hG.connect(this.master);
+            hSrc.start(now); hSrc.stop(now + 0.3);
+          }
+
+          const out = ctx.createGain();
+          out.gain.setValueAtTime(0.0001, now + onset);
+          out.gain.linearRampToValueAtTime(0.37 * gs, now + onset + 0.36);
+          out.gain.setValueAtTime(0.34 * gs, Math.max(now + onset + 0.45, now + duration - 0.65));
+          out.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          const osc = ctx.createOscillator();
+          osc.setPeriodicWave(this.glottalWave);
+          osc.frequency.setValueAtTime(targetF * 0.968, now + onset);
+          osc.frequency.exponentialRampToValueAtTime(targetF, now + onset + 0.2);
+
+          const osc2 = ctx.createOscillator();
+          osc2.setPeriodicWave(this.glottalWave);
+          osc2.frequency.setValueAtTime(targetF * 0.97, now + onset);
+          osc2.frequency.exponentialRampToValueAtTime(targetF * 1.0018, now + onset + 0.22);
+
+          if (opts.sighDescent) {
+            osc.frequency.exponentialRampToValueAtTime(targetF * 0.83, now + duration);
+            osc2.frequency.exponentialRampToValueAtTime(targetF * 0.832, now + duration);
+          }
+
+          const vib = ctx.createOscillator();
+          vib.frequency.setValueAtTime(4.85, now);
+          const vibG = ctx.createGain();
+          vibG.gain.setValueAtTime(0, now);
+          vibG.gain.linearRampToValueAtTime(targetF * 0.0072, now + 0.72);
+          vib.connect(vibG); vibG.connect(osc.frequency); vibG.connect(osc2.frequency);
+
+          const drift = ctx.createOscillator();
+          drift.frequency.setValueAtTime(0.28, now);
+          const driftG = ctx.createGain(); driftG.gain.value = targetF * 0.0032;
+          drift.connect(driftG); driftG.connect(osc.frequency);
+
+          const tilt = ctx.createBiquadFilter();
+          tilt.type = 'lowpass'; tilt.frequency.setValueAtTime(f.bright * fm, now);
+
+          const dblG = ctx.createGain(); dblG.gain.value = 0.24;
+
+          const breath = ctx.createBufferSource();
+          breath.buffer = this.noiseBuffer; breath.loop = true;
+          const breathG = ctx.createGain(); breathG.gain.value = f.breath * 0.95;
+
+          const tractIn = ctx.createGain();
+          let trillOsc = null;
+          if (opts.lipTrill) {
+            trillOsc = ctx.createOscillator();
+            trillOsc.frequency.setValueAtTime(19, now);
+            const tg = ctx.createGain(); tg.gain.value = 0.45;
+            trillOsc.connect(tg); tg.connect(tractIn.gain);
+            trillOsc.start(now); trillOsc.stop(now + duration + 0.05);
+          }
+
+          osc.connect(tilt);
+          osc2.connect(dblG); dblG.connect(tilt);
+          tilt.connect(tractIn);
+          breath.connect(breathG); breathG.connect(tractIn);
+
+          const fSway = ctx.createOscillator(); fSway.frequency.setValueAtTime(0.55, now);
+          const swayD = ctx.createGain(); swayD.gain.value = 12; fSway.connect(swayD);
+
+          [
+            { freq: f.f1 * fm, q: f.q1, g: 0.95, sway: true },
+            { freq: f.f2 * fm, q: f.q2, g: f.nasal ? 0.24 : 0.48, sway: true },
+            { freq: f.f3 * fm, q: f.q3, g: f.nasal ? 0.08 : 0.22, sway: false },
+            { freq: f.f4 * fm, q: f.q4, g: f.nasal ? 0.03 : 0.1, sway: false }
+          ].forEach((spec) => {
+            const bp = ctx.createBiquadFilter();
+            bp.type = 'bandpass'; bp.frequency.setValueAtTime(spec.freq, now); bp.Q.setValueAtTime(spec.q, now);
+            if (spec.sway) swayD.connect(bp.frequency);
+            const fg = ctx.createGain(); fg.gain.value = spec.g;
+            tractIn.connect(bp); bp.connect(fg); fg.connect(out);
+          });
+
+          const chestLp = ctx.createBiquadFilter();
+          chestLp.type = 'lowpass'; chestLp.frequency.setValueAtTime(targetF * 1.4, now);
+          const chestG = ctx.createGain(); chestG.gain.value = f.nasal ? 0.58 : 0.34;
+          osc.connect(chestLp); chestLp.connect(chestG); chestG.connect(out);
+
+          const shim = ctx.createOscillator(); shim.frequency.setValueAtTime(3.1, now);
+          const shimG = ctx.createGain(); shimG.gain.value = 0.015;
+          shim.connect(shimG); shimG.connect(out.gain);
+
+          out.connect(this.master);
+          osc.start(now + onset); osc2.start(now + onset);
+          vib.start(now); drift.start(now); breath.start(now); fSway.start(now); shim.start(now);
+
+          const stopAt = now + duration + 0.08;
+          osc.stop(stopAt); osc2.stop(stopAt); vib.stop(stopAt); drift.stop(stopAt); breath.stop(stopAt); fSway.stop(stopAt); shim.stop(stopAt);
+
+          this.voiceStop = () => {
+            try { out.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.05); } catch (_) {}
+            [osc, osc2, vib, drift, breath, fSway, shim, trillOsc].forEach((n) => {
+              if (n) { try { n.stop(ctx.currentTime + 0.1); } catch (_) {} }
+            });
+          };
+        },
+
+        stopVoice() {
+          if (this.voiceStop) { this.voiceStop(); this.voiceStop = null; }
+        },
+
+        playBreath(phase, dur = 4) {
+          const ctx = this.ensureCtx();
+          if (!ctx || !this.master || !this.noiseBuffer) return;
+          const now = ctx.currentTime;
+          if (phase === 'inhale') {
+            const src = ctx.createBufferSource(); src.buffer = this.noiseBuffer; src.loop = true;
+            const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.setValueAtTime(520, now);
+            bp.frequency.linearRampToValueAtTime(760, now + dur * 0.7); bp.Q.value = 1.8;
+            const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, now);
+            g.gain.linearRampToValueAtTime(0.16, now + dur * 0.45);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+            src.connect(bp); bp.connect(g); g.connect(this.master);
+            src.start(now); src.stop(now + dur + 0.05);
+            return;
+          }
+          if (phase === 'straw') {
+            const src = ctx.createBufferSource(); src.buffer = this.noiseBuffer; src.loop = true;
+            const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.setValueAtTime(420, now); bp.Q.value = 3.2;
+            const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, now);
+            g.gain.linearRampToValueAtTime(0.24, now + 0.3);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+            src.connect(bp); bp.connect(g); g.connect(this.master);
+            src.start(now); src.stop(now + dur + 0.05);
+            return;
+          }
+          this.playHumanVoice(174.61, 'AH', Math.min(dur, 7.5), { sighDescent: true, gainScale: 0.85 });
+        },
+
+        playQigong(id, durSec = 4.2) {
+          const ctx = this.ensureCtx();
+          if (!ctx || !this.master || !this.noiseBuffer) return;
+          this.stopVoice();
+          const now = ctx.currentTime;
+          const dur = Math.max(2.5, durSec);
+          const src = ctx.createBufferSource(); src.buffer = this.noiseBuffer; src.loop = true;
+          const env = ctx.createGain();
+          env.gain.setValueAtTime(0.0001, now);
+          env.gain.linearRampToValueAtTime(0.45, now + 0.4);
+          env.gain.setValueAtTime(0.38, now + dur - 0.9);
+          env.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+          if (id === 'pulmones') {
+            const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.setValueAtTime(3600, now);
+            const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.setValueAtTime(5900, now); bp.Q.value = 2.6;
+            src.connect(hp); hp.connect(bp); bp.connect(env); env.connect(this.master);
+          } else if (id === 'higado') {
+            const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.setValueAtTime(2250, now); bp.Q.value = 1.9;
+            src.connect(bp); bp.connect(env); env.connect(this.master);
+          } else if (id === 'rinones') {
+            const f1 = ctx.createBiquadFilter(); f1.type = 'bandpass'; f1.frequency.setValueAtTime(480, now); f1.Q.value = 3.5;
+            const f2 = ctx.createBiquadFilter(); f2.type = 'bandpass'; f2.frequency.setValueAtTime(1020, now); f2.Q.value = 4.0;
+            src.connect(f1); src.connect(f2); f1.connect(env); f2.connect(env); env.connect(this.master);
+          } else if (id === 'corazon-tao') {
+            const f1 = ctx.createBiquadFilter(); f1.type = 'bandpass'; f1.frequency.setValueAtTime(720, now); f1.Q.value = 2.4;
+            src.connect(f1); f1.connect(env); env.connect(this.master);
+            this.playHumanVoice(164.81, 'AH', dur, { sighDescent: true, gainScale: 0.42 });
+          } else if (id === 'bazo') {
+            this.playHumanVoice(138.59, 'OO', dur, { gainScale: 0.72 });
+            return;
+          } else {
+            const f2 = ctx.createBiquadFilter(); f2.type = 'bandpass'; f2.frequency.setValueAtTime(2150, now); f2.Q.value = 3.8;
+            src.connect(f2); f2.connect(env); env.connect(this.master);
+            this.playHumanVoice(196, 'EE', dur, { sighDescent: true, gainScale: 0.35 });
+          }
+          src.start(now); src.stop(now + dur + 0.05);
+        },
+
+        startDrone(freq, volPct) {
+          const ctx = this.ensureCtx();
+          if (!ctx || !this.master || !this.glottalWave || !this.noiseBuffer) return;
+          this.stopDrone();
+          const now = ctx.currentTime;
+          const master = ctx.createGain();
+          const vol = Math.max(0.0001, (volPct / 100) * 0.28);
+          master.gain.setValueAtTime(0.0001, now);
+          master.gain.exponentialRampToValueAtTime(vol, now + 0.85);
+
+          const body = ctx.createBiquadFilter();
+          body.type = 'lowpass'; body.frequency.setValueAtTime(620, now); body.Q.value = 0.85;
+
+          const air = ctx.createBufferSource(); air.buffer = this.noiseBuffer; air.loop = true;
+          const airBp = ctx.createBiquadFilter(); airBp.type = 'bandpass'; airBp.frequency.setValueAtTime(290, now); airBp.Q.value = 1.4;
+          const airG = ctx.createGain(); airG.gain.value = 0.03;
+          air.connect(airBp); airBp.connect(airG); airG.connect(master);
+
+          const bellows = ctx.createOscillator(); bellows.frequency.setValueAtTime(0.15, now);
+          const belG = ctx.createGain(); belG.gain.value = 0.028;
+          bellows.connect(belG); belG.connect(master.gain);
+
+          const oscs = [
+            { mult: 1.0, det: -1.6, g: 0.36 },
+            { mult: 1.0, det: 1.5, g: 0.35 },
+            { mult: 1.4983, det: 0.6, g: 0.24 },
+            { mult: 0.5, det: 0, g: 0.34 }
+          ].map((s) => {
+            const o = ctx.createOscillator();
+            o.setPeriodicWave(this.glottalWave);
+            o.frequency.setValueAtTime(freq * s.mult, now);
+            o.detune.setValueAtTime(s.det, now);
+            const g = ctx.createGain(); g.gain.value = s.g;
+            o.connect(g); g.connect(body); o.start(now);
+            return o;
+          });
+
+          body.connect(master); master.connect(this.master); air.start(now); bellows.start(now);
+          this.droneGain = master;
+          this.droneStop = () => {
+            try { master.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.14); } catch (_) {}
+            [...oscs, bellows, air].forEach((o) => { try { o.stop(ctx.currentTime + 0.25); } catch (_) {} });
+          };
+        },
+
+        setDroneVolume(volPct) {
+          if (!this.droneGain || !this.ctx) return;
+          this.droneGain.gain.setTargetAtTime(Math.max(0.0001, (volPct / 100) * 0.28), this.ctx.currentTime, 0.08);
+        },
+
+        stopDrone() {
+          if (this.droneStop) { this.droneStop(); this.droneStop = null; this.droneGain = null; }
+        },
+
+        playRhythmHit(inst = 'maraca', accent = false) {
+          const ctx = this.ensureCtx();
+          if (!ctx || !this.master || !this.noiseBuffer) return;
+          const now = ctx.currentTime;
+          if (inst === 'tambor') {
+            const jit = 1 + (Math.random() - 0.5) * 0.03;
+            const osc = ctx.createOscillator(); const g = ctx.createGain();
+            osc.frequency.setValueAtTime((accent ? 114 : 96) * jit, now);
+            osc.frequency.exponentialRampToValueAtTime(51, now + 0.15);
+            g.gain.setValueAtTime(0.0001, now);
+            g.gain.linearRampToValueAtTime(accent ? 0.34 : 0.22, now + 0.009);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + 0.38);
+            osc.connect(g); g.connect(this.master);
+
+            const thump = ctx.createBufferSource(); thump.buffer = this.noiseBuffer;
+            const tLp = ctx.createBiquadFilter(); tLp.type = 'lowpass'; tLp.frequency.setValueAtTime(380, now);
+            const tG = ctx.createGain(); tG.gain.setValueAtTime(0.0001, now);
+            tG.gain.linearRampToValueAtTime(accent ? 0.22 : 0.13, now + 0.005);
+            tG.gain.exponentialRampToValueAtTime(0.0001, now + 0.055);
+            thump.connect(tLp); tLp.connect(tG); tG.connect(this.master);
+
+            const rim = ctx.createOscillator(); rim.type = 'triangle'; rim.frequency.setValueAtTime(192 * jit, now);
+            const rG = ctx.createGain(); rG.gain.setValueAtTime(0.0001, now);
+            rG.gain.linearRampToValueAtTime(accent ? 0.055 : 0.025, now + 0.006);
+            rG.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+            rim.connect(rG); rG.connect(this.master);
+
+            osc.start(now); osc.stop(now + 0.4);
+            thump.start(now); thump.stop(now + 0.07);
+            rim.start(now); rim.stop(now + 0.16);
+            return;
+          }
+          const cutVar = 1 + (Math.random() - 0.5) * 0.12;
+          [0, 0.029].forEach((off, i) => {
+            const src = ctx.createBufferSource(); src.buffer = this.noiseBuffer;
+            const bp = ctx.createBiquadFilter(); bp.type = 'bandpass';
+            bp.frequency.setValueAtTime((i === 0 ? 3050 : 3850) * cutVar, now + off); bp.Q.value = 1.6;
+            const g = ctx.createGain();
+            const pk = (accent ? 0.16 : 0.1) * (i === 0 ? 1 : 0.55);
+            g.gain.setValueAtTime(0.0001, now + off);
+            g.gain.linearRampToValueAtTime(pk, now + off + 0.012);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + off + 0.08);
+            src.connect(bp); bp.connect(g); g.connect(this.master);
+            src.start(now + off); src.stop(now + off + 0.09);
+          });
+        }
+      };
+
+      function startWaveLoop() {
+        const c1 = document.getElementById('wave-chakras');
+        const c2 = document.getElementById('wave-drone');
+        const data = new Uint8Array(128);
+        function drawCanvas(canvas, color) {
+          if (!canvas) return;
+          const ctx = canvas.getContext('2d');
+          const w = canvas.width, h = canvas.height;
+          ctx.clearRect(0, 0, w, h);
+          ctx.lineWidth = 2.2;
+          ctx.strokeStyle = color;
+          ctx.beginPath();
+          if (AudioEngine.analyser) {
+            AudioEngine.analyser.getByteTimeDomainData(data);
+            const slice = w / data.length;
+            for (let i = 0; i < data.length; i++) {
+              const y = ((data[i] / 128.0) * h) / 2;
+              if (i === 0) ctx.moveTo(0, y);
+              else ctx.lineTo(i * slice, y);
+            }
+          } else {
+            ctx.moveTo(0, h / 2); ctx.lineTo(w, h / 2);
+          }
+          ctx.stroke();
+        }
+        function tick() {
+          drawCanvas(c1, CHAKRAS[activeChakraIdx].color);
+          drawCanvas(c2, '#44c4b8');
+          requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }
+
+      // --- TEMA OSCURO / CLARO ---
+      const THEME_KEY = 'resonancia_vocal_tema_v1';
+      const btnTheme = document.getElementById('btn-theme-toggle');
+      try {
+        if (localStorage.getItem(THEME_KEY) === 'light') {
+          document.documentElement.classList.remove('dark');
+          btnTheme.textContent = 'Modo oscuro';
+        }
+      } catch (_) {}
+      btnTheme.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        btnTheme.textContent = isDark ? 'Modo claro' : 'Modo oscuro';
+        try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch (_) {}
+      });
+
+      // --- REGISTRO LOCAL ---
+      const STORAGE_KEY = 'resonancia_vocal_sesiones_v1';
+      function loadLogs() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (_) { return []; }
+      }
+      function saveLog(title, minutes) {
+        const logs = loadLogs();
+        logs.unshift({
+          id: Date.now(),
+          title,
+          minutes: Number(minutes) || 1,
+          date: new Date().toLocaleString('es-ES', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })
+        });
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(logs.slice(0, 40))); } catch (_) {}
+        renderLogs();
+      }
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+      }
+      function renderLogs() {
+        const logs = loadLogs();
+        const totalMin = logs.reduce((acc, item) => acc + (Number(item.minutes) || 0), 0);
+        document.getElementById('stat-sessions').textContent = String(logs.length);
+        document.getElementById('stat-minutes').textContent = String(Math.round(totalMin));
+        document.getElementById('stat-last').textContent = logs.length ? logs[0].date : 'Sin registros';
+        const container = document.getElementById('log-list');
+        if (!logs.length) {
+          container.innerHTML = '<p style="color: var(--text-muted); margin: 0;">Aún no completaste ningún ejercicio. Inicia cualquiera de los temporizadores para registrarlo.</p>';
+          return;
+        }
+        container.innerHTML = logs.slice(0, 8).map((item) =>
+          `<div class="log-item">
+            <div><strong style="display:block; font-size:0.95rem;">${escapeHtml(item.title)}</strong><span class="meta-line">${escapeHtml(item.date)}</span></div>
+            <span class="tabular" style="font-weight:700; color: var(--accent-text);">${item.minutes} min</span>
+          </div>`
+        ).join('');
+      }
+      function formatTime(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+      }
+
+      // --- CONTROL REUTILIZABLE DE TIEMPO Y REPETICIONES ---
+      function initConfigBox(hostId, cfg) {
+        const host = document.getElementById(hostId);
+        host.className = 'cfg-box';
+        const hasRep = typeof cfg.reps === 'number' && typeof cfg.onRep === 'function';
+        let curMin = cfg.minutes;
+        let curRep = cfg.reps || 1;
+        const minPresetsHtml = (cfg.minPresets || []).map((p) =>
+          `<button type="button" class="cfg-preset-btn" data-m="${p.val}" aria-pressed="${Math.abs(curMin - p.val) < 0.01}">${p.lbl}</button>`
+        ).join('');
+        const repPresetsHtml = hasRep ? (cfg.repPresets || []).map((r) =>
+          `<button type="button" class="cfg-preset-btn" data-r="${r}" aria-pressed="${curRep === r}">${r}x</button>`
+        ).join('') : '';
+
+        host.innerHTML = `
+          <div class="cfg-grid ${hasRep ? 'two-col' : ''}">
+            <div>
+              <div class="cfg-head"><label for="${hostId}-min">${cfg.minLabel || 'Tiempo (min)'}</label></div>
+              <div class="cfg-stepper">
+                <button type="button" class="cfg-step-btn" data-act="m-dec" aria-label="Disminuir ${cfg.minLabel || 'Tiempo'}">−</button>
+                <input id="${hostId}-min" type="number" inputmode="decimal" min="${cfg.minMin}" max="${cfg.maxMin}" step="${cfg.stepMin}" value="${curMin}" />
+                <button type="button" class="cfg-step-btn" data-act="m-inc" aria-label="Aumentar ${cfg.minLabel || 'Tiempo'}">+</button>
+              </div>
+              ${minPresetsHtml ? `<div class="cfg-presets">${minPresetsHtml}</div>` : ''}
+            </div>
+            ${hasRep ? `
+            <div>
+              <div class="cfg-head"><label for="${hostId}-rep">${cfg.repLabel || 'Repeticiones'}</label></div>
+              <div class="cfg-stepper">
+                <button type="button" class="cfg-step-btn" data-act="r-dec" aria-label="Disminuir ${cfg.repLabel || 'Repeticiones'}">−</button>
+                <input id="${hostId}-rep" type="number" inputmode="numeric" min="${cfg.minRep}" max="${cfg.maxRep}" step="1" value="${curRep}" />
+                <button type="button" class="cfg-step-btn" data-act="r-inc" aria-label="Aumentar ${cfg.repLabel || 'Repeticiones'}">+</button>
+              </div>
+              ${repPresetsHtml ? `<div class="cfg-presets">${repPresetsHtml}</div>` : ''}
+            </div>` : ''}
+          </div>
+        `;
+
+        const minInp = document.getElementById(`${hostId}-min`);
+        const repInp = hasRep ? document.getElementById(`${hostId}-rep`) : null;
+
+        function syncButtons() {
+          host.querySelectorAll('[data-m]').forEach((b) => b.setAttribute('aria-pressed', String(Math.abs(curMin - Number(b.dataset.m)) < 0.01)));
+          if (hasRep) host.querySelectorAll('[data-r]').forEach((b) => b.setAttribute('aria-pressed', String(curRep === Number(b.dataset.r))));
+        }
+
+        function setMin(v, fire = true) {
+          curMin = Math.round(Math.min(cfg.maxMin, Math.max(cfg.minMin, v)) * 100) / 100;
+          minInp.value = String(curMin);
+          syncButtons();
+          if (fire) cfg.onMin(curMin);
+        }
+
+        function setRep(v, fire = true) {
+          if (!hasRep) return;
+          curRep = Math.round(Math.min(cfg.maxRep, Math.max(cfg.minRep, v)));
+          repInp.value = String(curRep);
+          syncButtons();
+          if (fire) cfg.onRep(curRep);
+        }
+
+        host.querySelector('[data-act="m-dec"]').addEventListener('click', () => setMin(curMin - cfg.stepMin));
+        host.querySelector('[data-act="m-inc"]').addEventListener('click', () => setMin(curMin + cfg.stepMin));
+        minInp.addEventListener('input', () => {
+          const p = Number(String(minInp.value).replace(',', '.'));
+          if (!Number.isNaN(p) && p >= cfg.minMin && p <= cfg.maxMin) {
+            curMin = Math.round(p * 100) / 100;
+            syncButtons();
+            cfg.onMin(curMin);
+          }
+        });
+        minInp.addEventListener('blur', () => {
+          const p = Number(String(minInp.value).replace(',', '.'));
+          setMin(Number.isNaN(p) ? curMin : p, true);
+        });
+        host.querySelectorAll('[data-m]').forEach((b) => b.addEventListener('click', () => setMin(Number(b.dataset.m))));
+
+        if (hasRep) {
+          host.querySelector('[data-act="r-dec"]').addEventListener('click', () => setRep(curRep - 1));
+          host.querySelector('[data-act="r-inc"]').addEventListener('click', () => setRep(curRep + 1));
+          repInp.addEventListener('input', () => {
+            const p = Math.round(Number(repInp.value));
+            if (!Number.isNaN(p) && p >= cfg.minRep && p <= cfg.maxRep) {
+              curRep = p;
+              syncButtons();
+              cfg.onRep(curRep);
+            }
+          });
+          repInp.addEventListener('blur', () => {
+            const p = Math.round(Number(repInp.value));
+            setRep(Number.isNaN(p) ? curRep : p, true);
+          });
+          host.querySelectorAll('[data-r]').forEach((b) => b.addEventListener('click', () => setRep(Number(b.dataset.r))));
+        }
+
+        return {
+          update(m, r) {
+            if (typeof m === 'number') setMin(m, false);
+            if (hasRep && typeof r === 'number') setRep(r, false);
+          },
+          setDisabled(d) {
+            host.querySelectorAll('button, input').forEach((el) => { el.disabled = d; });
+          }
+        };
+      }
+
+      // --- EJERCICIO 1: CHEQUEO CONFIGURABLE ---
+      const tensionSlider = document.getElementById('tension-slider');
+      tensionSlider.addEventListener('input', () => { document.getElementById('tension-val').textContent = tensionSlider.value; });
+      let introTimer = null, introTotal = 60, introRemaining = 60, introReps = 5, introVoiceGuide = true;
+      const introOrb = document.getElementById('intro-orb'), btnIntroToggle = document.getElementById('btn-intro-toggle'), btnIntroVoice = document.getElementById('btn-intro-voice');
+      const cfgEx1 = initConfigBox('cfg-ex1', {
+        minLabel: 'Duración (minutos)', minutes: 1, minMin: 0.1, maxMin: 60, stepMin: 0.5,
+        minPresets: [{ lbl: '0.5m', val: 0.5 }, { lbl: '1m', val: 1 }, { lbl: '2m', val: 2 }, { lbl: '3m', val: 3 }, { lbl: '5m', val: 5 }],
+        repLabel: 'Repeticiones (ciclos)', reps: 5, minRep: 1, maxRep: 300,
+        repPresets: [3, 5, 10, 15],
+        onMin(m) {
+          clearInterval(introTimer); introTimer = null; AudioEngine.stopVoice();
+          introTotal = Math.max(12, Math.round(m * 60)); introRemaining = introTotal;
+          introReps = Math.max(1, Math.round(introTotal / 12));
+          cfgEx1.update(m, introReps);
+          btnIntroToggle.textContent = 'Iniciar'; updateIntroDisplay();
+        },
+        onRep(r) {
+          clearInterval(introTimer); introTimer = null; AudioEngine.stopVoice();
+          introReps = r; introTotal = r * 12; introRemaining = introTotal;
+          cfgEx1.update(Math.round((introTotal / 60) * 100) / 100, r);
+          btnIntroToggle.textContent = 'Iniciar'; updateIntroDisplay();
+        }
+      });
+      btnIntroVoice.addEventListener('click', () => {
+        introVoiceGuide = !introVoiceGuide;
+        btnIntroVoice.setAttribute('aria-pressed', String(introVoiceGuide));
+        btnIntroVoice.textContent = introVoiceGuide ? 'Guía vocal: Sí' : 'Guía vocal: No';
+      });
+      document.getElementById('btn-intro-sigh').addEventListener('click', () => { AudioEngine.unlock(); AudioEngine.playBreath('sigh', 5); });
+      function updateIntroDisplay() {
+        document.getElementById('intro-timer').textContent = formatTime(introRemaining);
+        const elap = introTotal - introRemaining;
+        const mod = elap % 12;
+        const curCyc = introTimer ? Math.min(introReps, Math.floor(elap / 12) + 1) : (introRemaining === 0 ? introReps : 0);
+        document.getElementById('intro-cycle-label').textContent = `Ciclo ${curCyc}/${introReps}`;
+        if (!introTimer) {
+          introOrb.className = 'breath-orb';
+          document.getElementById('intro-phase-label').textContent = introRemaining === 0 ? 'Completado' : 'Listo';
+        } else if (mod < 4) {
+          introOrb.className = 'breath-orb inhale';
+          document.getElementById('intro-phase-label').textContent = 'Inhala nariz';
+          document.getElementById('intro-instruction').textContent = 'Inhala lento por la nariz expandiendo el abdomen (4 s).';
+        } else {
+          introOrb.className = 'breath-orb exhale';
+          document.getElementById('intro-phase-label').textContent = 'Exhala Ahhh';
+          document.getElementById('intro-instruction').textContent = 'Suelta un suspiro sonoro largo y sin esfuerzo (8 s).';
+        }
+      }
+      btnIntroToggle.addEventListener('click', () => {
+        AudioEngine.unlock();
+        if (introTimer) { clearInterval(introTimer); introTimer = null; AudioEngine.stopVoice(); btnIntroToggle.textContent = 'Reanudar'; updateIntroDisplay(); return; }
+        if (introRemaining <= 0) introRemaining = introTotal;
+        AudioEngine.playChime(432, 1.5);
+        if (introVoiceGuide && introRemaining === introTotal) AudioEngine.playBreath('inhale', 3.8);
+        btnIntroToggle.textContent = 'Pausar';
+        introTimer = setInterval(() => {
+          introRemaining -= 1;
+          if (introRemaining <= 0) {
+            clearInterval(introTimer); introTimer = null; introRemaining = 0; btnIntroToggle.textContent = 'Repetir';
+            AudioEngine.playChime(528, 2.4);
+            const mins = Math.max(0.5, Math.round((introTotal / 60) * 10) / 10);
+            saveLog(`Chequeo inicial (${introReps} ciclos · ${mins} min · tensión ${tensionSlider.value}/10)`, mins);
+          } else if (introVoiceGuide) {
+            const mod = (introTotal - introRemaining) % 12;
+            if (mod === 0) AudioEngine.playBreath('inhale', 3.8);
+            else if (mod === 4) AudioEngine.playBreath('sigh', 7.5);
+          }
+          updateIntroDisplay();
+        }, 1000);
+        updateIntroDisplay();
+      });
+      document.getElementById('btn-intro-reset').addEventListener('click', () => {
+        clearInterval(introTimer); introTimer = null; introRemaining = introTotal; AudioEngine.stopVoice();
+        btnIntroToggle.textContent = 'Iniciar';
+        document.getElementById('intro-instruction').textContent = 'Configura los minutos o la cantidad de ciclos de respiración (12 s cada uno) y pulsa Iniciar.';
+        updateIntroDisplay();
+      });
+
+      // --- EJERCICIO 2: CIENCIA CONFIGURABLE ---
+      let activeIntent = 'Calma profunda', scienceTimbre = 'MMM', scienceCycles = 5, scienceTotalSec = 60;
+      let scienceInterval = null, scienceStep = 0, scienceToneOn = false;
+      const btnScienceToggle = document.getElementById('btn-science-toggle');
+      const cfgEx2 = initConfigBox('cfg-ex2', {
+        minLabel: 'Duración (minutos)', minutes: 1, minMin: 0.1, maxMin: 60, stepMin: 0.5,
+        minPresets: [{ lbl: '0.5m', val: 0.5 }, { lbl: '1m', val: 1 }, { lbl: '2m', val: 2 }, { lbl: '3m', val: 3 }, { lbl: '5m', val: 5 }],
+        repLabel: 'Repeticiones (ciclos)', reps: 5, minRep: 1, maxRep: 300,
+        repPresets: [3, 5, 8, 12],
+        onMin(m) {
+          clearInterval(scienceInterval); scienceInterval = null; AudioEngine.stopVoice();
+          scienceTotalSec = Math.max(12, Math.round(m * 60)); scienceCycles = Math.max(1, Math.round(scienceTotalSec / 12));
+          scienceStep = 0; cfgEx2.update(m, scienceCycles);
+          btnScienceToggle.textContent = `Iniciar (${scienceCycles} ciclos)`;
+          document.getElementById('science-clock').textContent = formatTime(scienceTotalSec);
+          document.getElementById('science-progress').style.width = '0%';
+          document.getElementById('science-status').textContent = `Ciclo 0 de ${scienceCycles} · Intención activa: ${activeIntent}`;
+        },
+        onRep(r) {
+          clearInterval(scienceInterval); scienceInterval = null; AudioEngine.stopVoice();
+          scienceCycles = r; scienceTotalSec = r * 12; scienceStep = 0;
+          cfgEx2.update(Math.round((scienceTotalSec / 60) * 100) / 100, r);
+          btnScienceToggle.textContent = `Iniciar (${scienceCycles} ciclos)`;
+          document.getElementById('science-clock').textContent = formatTime(scienceTotalSec);
+          document.getElementById('science-progress').style.width = '0%';
+          document.getElementById('science-status').textContent = `Ciclo 0 de ${scienceCycles} · Intención activa: ${activeIntent}`;
+        }
+      });
+      document.querySelectorAll('#intent-group button').forEach((b) => {
+        b.addEventListener('click', () => {
+          document.querySelectorAll('#intent-group button').forEach((x) => x.setAttribute('aria-pressed', 'false'));
+          b.setAttribute('aria-pressed', 'true');
+          activeIntent = b.dataset.intent;
+          document.getElementById('science-status').textContent = `Intención activa: ${activeIntent}`;
+        });
+      });
+      document.querySelectorAll('#science-timbre-group button').forEach((b) => {
+        b.addEventListener('click', () => {
+          document.querySelectorAll('#science-timbre-group button').forEach((x) => x.setAttribute('aria-pressed', 'false'));
+          b.setAttribute('aria-pressed', 'true');
+          scienceTimbre = b.dataset.timbre;
+        });
+      });
+      const btnScienceTone = document.getElementById('btn-science-tone');
+      btnScienceTone.addEventListener('click', () => {
+        AudioEngine.unlock();
+        scienceToneOn = !scienceToneOn;
+        btnScienceTone.setAttribute('aria-pressed', String(scienceToneOn));
+        btnScienceTone.textContent = scienceToneOn ? 'Detener voz guía' : 'Escuchar voz guía 175 Hz';
+        if (scienceToneOn) AudioEngine.playHumanVoice(174.61, scienceTimbre, 10);
+        else AudioEngine.stopVoice();
+      });
+      btnScienceToggle.addEventListener('click', () => {
+        AudioEngine.unlock();
+        if (scienceInterval) { clearInterval(scienceInterval); scienceInterval = null; AudioEngine.stopVoice(); btnScienceToggle.textContent = `Iniciar (${scienceCycles} ciclos)`; return; }
+        scienceStep = 0; btnScienceToggle.textContent = 'Detener ejercicio';
+        const total = scienceTotalSec;
+        AudioEngine.playChime(396, 1.5); AudioEngine.playBreath('inhale', 3.6);
+        scienceInterval = setInterval(() => {
+          scienceStep += 1;
+          const cycle = Math.min(scienceCycles, Math.floor((scienceStep - 1) / 12) + 1), mod = scienceStep % 12;
+          if (mod === 0 && scienceStep < total) AudioEngine.playBreath('inhale', 3.6);
+          else if (mod === 4) AudioEngine.playHumanVoice(174.61, scienceTimbre, 7.6);
+          document.getElementById('science-clock').textContent = formatTime(total - scienceStep);
+          document.getElementById('science-progress').style.width = `${(scienceStep / total) * 100}%`;
+          document.getElementById('science-phase-name').textContent = mod < 4 ? 'Inhalación nasal (4s)' : `Voz guía ${scienceTimbre === 'MMM' ? 'Mmm' : 'Ahh'} (${activeIntent})`;
+          document.getElementById('science-status').textContent = `Ciclo ${cycle} de ${scienceCycles} · Intención: ${activeIntent}`;
+          if (scienceStep >= total) {
+            clearInterval(scienceInterval); scienceInterval = null; btnScienceToggle.textContent = `Iniciar (${scienceCycles} ciclos)`;
+            document.getElementById('science-phase-name').textContent = 'Práctica completada';
+            const mins = Math.max(0.5, Math.round((total / 60) * 10) / 10);
+            AudioEngine.playChime(528, 2.4); saveLog(`Frecuencia + Intención (${activeIntent} · ${scienceCycles} ciclos · ${mins} min)`, mins);
+          }
+        }, 1000);
+      });
+
+      // --- EJERCICIO 3: ESPARCIDO CONFIGURABLE ---
+      const spreadSteps = [
+        '1. Cierra los labios con suavidad, separa levemente los dientes y deja caer la lengua relajada.',
+        '2. Inhala profundo por la nariz llevando el aire hacia la parte baja de las costillas.',
+        '3. Emite un zumbido continuo ("Mmm") imaginando miel tibia deslizándose por dentro.',
+        '4. Dirige esa vibración cálida hacia la zona elegida hasta sentir que la rigidez se ablanda.'
+      ];
+      let spreadIdx = 0, spreadTotal = 90, spreadTimer = null, spreadSec = 90, spreadGoalReps = 6, spreadDoneReps = 0;
+      const spreadZoneSel = document.getElementById('spread-zone'), btnSpreadTimer = document.getElementById('btn-spread-timer');
+      const cfgEx3 = initConfigBox('cfg-ex3', {
+        minLabel: 'Tiempo (minutos)', minutes: 1.5, minMin: 0.1, maxMin: 60, stepMin: 0.5,
+        minPresets: [{ lbl: '1m', val: 1 }, { lbl: '1.5m', val: 1.5 }, { lbl: '3m', val: 3 }, { lbl: '5m', val: 5 }],
+        repLabel: 'Repeticiones (zumbidos)', reps: 6, minRep: 1, maxRep: 120,
+        repPresets: [4, 6, 10, 15],
+        onMin(m) {
+          clearInterval(spreadTimer); spreadTimer = null;
+          spreadTotal = Math.max(15, Math.round(m * 60)); spreadSec = spreadTotal;
+          spreadGoalReps = Math.max(1, Math.round(spreadTotal / 15));
+          cfgEx3.update(m, spreadGoalReps);
+          btnSpreadTimer.textContent = 'Iniciar';
+          document.getElementById('spread-clock').textContent = formatTime(spreadTotal);
+          document.getElementById('spread-goal-lbl').textContent = String(spreadGoalReps);
+        },
+        onRep(r) {
+          clearInterval(spreadTimer); spreadTimer = null;
+          spreadGoalReps = r; spreadTotal = r * 15; spreadSec = spreadTotal;
+          cfgEx3.update(Math.round((spreadTotal / 60) * 100) / 100, r);
+          btnSpreadTimer.textContent = 'Iniciar';
+          document.getElementById('spread-clock').textContent = formatTime(spreadTotal);
+          document.getElementById('spread-goal-lbl').textContent = String(spreadGoalReps);
+        }
+      });
+      function renderSpreadStep() {
+        document.getElementById('spread-step-num').textContent = `Paso ${spreadIdx + 1} de 4`;
+        document.getElementById('spread-zone-label').textContent = spreadZoneSel.value;
+        document.getElementById('spread-step-text').textContent = spreadSteps[spreadIdx];
+      }
+      spreadZoneSel.addEventListener('change', renderSpreadStep);
+      document.getElementById('btn-spread-next').addEventListener('click', () => { spreadIdx = (spreadIdx + 1) % 4; renderSpreadStep(); });
+      document.getElementById('btn-spread-prev').addEventListener('click', () => { spreadIdx = (spreadIdx + 3) % 4; renderSpreadStep(); });
+      document.getElementById('btn-spread-hum').addEventListener('click', () => {
+        AudioEngine.unlock(); AudioEngine.playHumanVoice(164.81, 'MMM', 5.0);
+        spreadDoneReps += 1;
+        document.getElementById('spread-done-lbl').textContent = String(spreadDoneReps);
+        if (spreadDoneReps === spreadGoalReps) {
+          setTimeout(() => AudioEngine.playChime(528, 2.0), 1800);
+          saveLog(`Esparcido en ${spreadZoneSel.value} (${spreadGoalReps} zumbidos)`, Math.max(0.5, Math.round(((spreadGoalReps * 15) / 60) * 10) / 10));
+        }
+      });
+      btnSpreadTimer.addEventListener('click', () => {
+        AudioEngine.unlock();
+        if (spreadTimer) { clearInterval(spreadTimer); spreadTimer = null; AudioEngine.stopVoice(); btnSpreadTimer.textContent = 'Reanudar'; return; }
+        if (spreadSec <= 0) spreadSec = spreadTotal;
+        AudioEngine.playHumanVoice(164.81, 'MMM', 5.0);
+        btnSpreadTimer.textContent = 'Pausar';
+        document.getElementById('spread-timer-status').textContent = `Esparciendo en: ${spreadZoneSel.value}`;
+        spreadTimer = setInterval(() => {
+          spreadSec -= 1; document.getElementById('spread-clock').textContent = formatTime(spreadSec);
+          const elap = spreadTotal - spreadSec;
+          if (spreadSec > 3 && elap > 0 && elap % 15 === 0) AudioEngine.playHumanVoice(164.81, 'MMM', 5.0);
+          if (spreadSec <= 0) {
+            clearInterval(spreadTimer); spreadTimer = null; btnSpreadTimer.textContent = 'Iniciar';
+            document.getElementById('spread-timer-status').textContent = 'Completado. Observa la sensación en la zona.';
+            const mins = Math.max(0.5, Math.round((spreadTotal / 60) * 10) / 10);
+            AudioEngine.playChime(528, 2.2); saveLog(`Zumbido del esparcido (${spreadZoneSel.value} · ${spreadGoalReps}x · ${mins} min)`, mins);
+          }
+        }, 1000);
+      });
+
+      // --- EJERCICIO 4: MICRO-HUM Y PAJILLA CONFIGURABLE ---
+      let discreteMode = 'microhum', discreteCount = 0, discreteGoal = 5, discreteTotal = 60, discreteRemaining = 60, discreteTimer = null;
+      const modeMicro = document.getElementById('mode-microhum'), modeStraw = document.getElementById('mode-straw'), btnDiscreteTimer = document.getElementById('btn-discrete-timer');
+      initConfigBox('cfg-ex4', {
+        minLabel: 'Tiempo (minutos)', minutes: 1, minMin: 0.5, maxMin: 60, stepMin: 0.5,
+        minPresets: [{ lbl: '1m', val: 1 }, { lbl: '2m', val: 2 }, { lbl: '3m', val: 3 }, { lbl: '5m', val: 5 }],
+        repLabel: 'Meta de repeticiones', reps: 5, minRep: 1, maxRep: 150,
+        repPresets: [3, 5, 8, 12],
+        onMin(m) {
+          clearInterval(discreteTimer); discreteTimer = null;
+          discreteTotal = Math.max(15, Math.round(m * 60)); discreteRemaining = discreteTotal;
+          btnDiscreteTimer.innerHTML = `Cronómetro <span id="discrete-clock" class="tabular">${formatTime(discreteRemaining)}</span>`;
+        },
+        onRep(r) {
+          discreteGoal = r;
+          document.getElementById('discrete-goal-lbl').textContent = String(discreteGoal);
+        }
+      });
+      modeMicro.addEventListener('click', () => {
+        discreteMode = 'microhum'; modeMicro.setAttribute('aria-pressed', 'true'); modeStraw.setAttribute('aria-pressed', 'false');
+        document.getElementById('discrete-guide').textContent = 'Relaja la mandíbula por dentro, mantén labios suaves y exhala con una vibración mínima perceptible solo por ti.';
+      });
+      modeStraw.addEventListener('click', () => {
+        discreteMode = 'straw'; modeMicro.setAttribute('aria-pressed', 'false'); modeStraw.setAttribute('aria-pressed', 'true');
+        document.getElementById('discrete-guide').textContent = 'Forma un círculo pequeño con los labios como una pajilla y exhala lento en sonido "ooh" o "vu" sin volumen audible.';
+      });
+      function playDiscreteSample() {
+        AudioEngine.unlock();
+        if (discreteMode === 'straw') AudioEngine.playBreath('straw', 4.0);
+        else AudioEngine.playHumanVoice(155.56, 'MMM', 3.5, { gainScale: 0.45 });
+      }
+      document.getElementById('btn-discrete-sample').addEventListener('click', playDiscreteSample);
+      document.getElementById('btn-discrete-rep').addEventListener('click', () => {
+        discreteCount += 1; document.getElementById('discrete-count').textContent = String(discreteCount);
+        playDiscreteSample();
+        if (discreteCount === discreteGoal) {
+          document.getElementById('discrete-feedback').textContent = `Meta de ${discreteGoal} exhalaciones completada y guardada.`;
+          setTimeout(() => AudioEngine.playChime(440, 1.4), 1600);
+          saveLog(`Micro-hum / pajilla discreta (${discreteGoal} exhalaciones)`, Math.max(1, Math.round(discreteGoal / 4)));
+        }
+      });
+      btnDiscreteTimer.addEventListener('click', () => {
+        AudioEngine.unlock();
+        if (discreteTimer) {
+          clearInterval(discreteTimer); discreteTimer = null;
+          btnDiscreteTimer.innerHTML = `Cronómetro <span id="discrete-clock" class="tabular">${formatTime(discreteRemaining)}</span>`;
+          return;
+        }
+        if (discreteRemaining <= 0) discreteRemaining = discreteTotal;
+        btnDiscreteTimer.innerHTML = `Pausar <span id="discrete-clock" class="tabular">${formatTime(discreteRemaining)}</span>`;
+        discreteTimer = setInterval(() => {
+          discreteRemaining -= 1;
+          const clk = document.getElementById('discrete-clock');
+          if (clk) clk.textContent = formatTime(discreteRemaining);
+          if (discreteRemaining <= 0) {
+            clearInterval(discreteTimer); discreteTimer = null;
+            btnDiscreteTimer.innerHTML = `Cronómetro <span id="discrete-clock" class="tabular">00:00</span>`;
+            const mins = Math.max(0.5, Math.round((discreteTotal / 60) * 10) / 10);
+            AudioEngine.playChime(440, 1.6);
+            saveLog(`Práctica discreta (${mins} min)`, mins);
+          }
+        }, 1000);
+      });
+      document.getElementById('btn-discrete-reset').addEventListener('click', () => {
+        discreteCount = 0; clearInterval(discreteTimer); discreteTimer = null; discreteRemaining = discreteTotal;
+        document.getElementById('discrete-count').textContent = '0';
+        btnDiscreteTimer.innerHTML = `Cronómetro <span id="discrete-clock" class="tabular">${formatTime(discreteTotal)}</span>`;
+        document.getElementById('discrete-feedback').textContent = 'Elige contar exhalaciones o usar el cronómetro silencioso.';
+      });
+
+      // --- EJERCICIO 5: TAKEUTA CONFIGURABLE ---
+      let takeutaPhaseMin = 5, takeutaMode = 300, takeutaRounds = 1, takeutaCurrentRound = 1, takeutaInterval = null, takeutaPhase = 1, takeutaRemaining = 300;
+      const cfgEx5 = initConfigBox('cfg-ex5', {
+        minLabel: 'Minutos por fase', minutes: 5, minMin: 0.5, maxMin: 60, stepMin: 0.5,
+        minPresets: [{ lbl: '1m', val: 1 }, { lbl: '3m', val: 3 }, { lbl: '5m', val: 5 }, { lbl: '10m', val: 10 }],
+        repLabel: 'Repeticiones (rondas)', reps: 1, minRep: 1, maxRep: 12,
+        repPresets: [1, 2, 3],
+        onMin(m) {
+          if (takeutaInterval) return;
+          takeutaPhaseMin = m; takeutaMode = Math.max(30, Math.round(m * 60));
+          takeutaRemaining = takeutaMode; takeutaPhase = 1; takeutaCurrentRound = 1;
+          document.getElementById('takeuta-clock').textContent = formatTime(takeutaMode);
+          document.getElementById('takeuta-round-lbl').textContent = `Ronda 1 de ${takeutaRounds}`;
+          document.getElementById('takeuta-phase').textContent = 'Fase 1: Zumbido enfocado';
+          document.getElementById('takeuta-progress').style.width = '0%';
+        },
+        onRep(r) {
+          if (takeutaInterval) return;
+          takeutaRounds = r; takeutaCurrentRound = 1;
+          document.getElementById('takeuta-round-lbl').textContent = `Ronda 1 de ${takeutaRounds}`;
+        }
+      });
+      document.getElementById('btn-takeuta-start').addEventListener('click', () => {
+        AudioEngine.unlock();
+        if (takeutaInterval) return;
+        takeutaPhase = 1; takeutaCurrentRound = 1; takeutaRemaining = takeutaMode;
+        cfgEx5.setDisabled(true);
+        document.getElementById('btn-takeuta-start').disabled = true;
+        document.getElementById('btn-takeuta-stop').disabled = false;
+        document.getElementById('takeuta-round-lbl').textContent = `Ronda 1 de ${takeutaRounds}`;
+        AudioEngine.playChime(432, 1.8);
+        takeutaInterval = setInterval(() => {
+          takeutaRemaining -= 1;
+          const totalAll = takeutaMode * 2 * takeutaRounds;
+          const prevRounds = (takeutaCurrentRound - 1) * takeutaMode * 2;
+          const curRound = takeutaPhase === 1 ? (takeutaMode - takeutaRemaining) : (takeutaMode + (takeutaMode - takeutaRemaining));
+          document.getElementById('takeuta-progress').style.width = `${((prevRounds + curRound) / totalAll) * 100}%`;
+          document.getElementById('takeuta-clock').textContent = formatTime(takeutaRemaining);
+          if (takeutaRemaining <= 0) {
+            if (takeutaPhase === 1) {
+              takeutaPhase = 2; takeutaRemaining = takeutaMode; AudioEngine.playChime(528, 2.8);
+              document.getElementById('takeuta-phase').textContent = 'Fase 2: Silencio absoluto';
+              document.getElementById('takeuta-tip').textContent = 'Permanece inmóvil en silencio observando cómo se asientan las vibraciones.';
+            } else if (takeutaCurrentRound < takeutaRounds) {
+              takeutaCurrentRound += 1; takeutaPhase = 1; takeutaRemaining = takeutaMode; AudioEngine.playChime(432, 2.4);
+              document.getElementById('takeuta-round-lbl').textContent = `Ronda ${takeutaCurrentRound} de ${takeutaRounds}`;
+              document.getElementById('takeuta-phase').textContent = 'Fase 1: Zumbido enfocado';
+              document.getElementById('takeuta-tip').textContent = 'Vuelve a emitir un zumbido continuo y suave.';
+            } else {
+              clearInterval(takeutaInterval); takeutaInterval = null;
+              cfgEx5.setDisabled(false);
+              document.getElementById('btn-takeuta-start').disabled = false;
+              document.getElementById('btn-takeuta-stop').disabled = true;
+              AudioEngine.playChime(639, 2.8);
+              document.getElementById('takeuta-phase').textContent = 'Protocolo completado';
+              const totalMin = Math.round(((takeutaMode * 2 * takeutaRounds) / 60) * 10) / 10;
+              saveLog(`Protocolo Takeuta (${takeutaRounds}x ${takeutaPhaseMin}'+${takeutaPhaseMin}' · ${totalMin} min)`, totalMin);
+            }
+          }
+        }, 1000);
+      });
+      document.getElementById('btn-takeuta-stop').addEventListener('click', () => {
+        clearInterval(takeutaInterval); takeutaInterval = null;
+        cfgEx5.setDisabled(false);
+        document.getElementById('btn-takeuta-start').disabled = false;
+        document.getElementById('btn-takeuta-stop').disabled = true;
+        takeutaRemaining = takeutaMode; takeutaPhase = 1; takeutaCurrentRound = 1;
+        document.getElementById('takeuta-round-lbl').textContent = `Ronda 1 de ${takeutaRounds}`;
+        document.getElementById('takeuta-clock').textContent = formatTime(takeutaMode);
+        document.getElementById('takeuta-phase').textContent = 'Fase 1: Zumbido enfocado';
+        document.getElementById('takeuta-progress').style.width = '0%';
+      });
+
+      // --- EJERCICIO 6 y 7: VOCALES Y CHAKRAS CONFIGURABLES ---
+      const CHAKRAS = [
+        { id: 'raiz', vowel: 'UH / HOO', sound: 'Como "uh" grave', chakra: 'Raíz', zone: 'Base de la columna', color: '#c93b3b', spectrum: 'Extremo calmante (enraizante)', freq: 130.81, effect: 'Aporta seguridad física, arraigo y calma en la zona lumbar y suelo pélvico.', tongue: 'Punta relajada tras los dientes inferiores; labios ligeramente redondeados hacia adelante.' },
+        { id: 'sacro', vowel: 'OO', sound: 'Como "u" prolongada (ooh)', chakra: 'Sacro', zone: 'Bajo vientre', color: '#d96b27', spectrum: 'Calmante (armónicos pares)', freq: 146.83, effect: 'Estimula la creatividad, intimidad y soltura en caderas y pelvis.', tongue: 'Lengua baja y suave; labios en forma de "o" cerrada permitiendo vibración pélvica.' },
+        { id: 'plexo', vowel: 'OH', sound: 'Como "o" abierta y redonda', chakra: 'Plexo Solar', zone: 'Estómago', color: '#c79616', spectrum: 'Equilibrio intermedio', freq: 164.81, effect: 'Fortalece el poder personal, autoestima y claridad de límites.', tongue: 'Punta tras dientes inferiores; boca abierta en óvalo amplio resonando en el abdomen.' },
+        { id: 'corazon', vowel: 'AH', sound: 'Como "a" en mamá', chakra: 'Corazón', zone: 'Centro del pecho', color: '#268456', spectrum: 'Equilibrio armónico central', freq: 174.61, effect: 'Abre espacio emocional, disuelve bloqueos afectivos y cultiva compasión.', tongue: 'Punta suavemente tras dientes inferiores; cúpula bucal bien abierta y sin tensión.' },
+        { id: 'garganta', vowel: 'AY / I', sound: 'Como "ey" o "i" suave', chakra: 'Garganta', zone: 'Cuello', color: '#1d7fb8', spectrum: 'Transición activadora', freq: 196.00, effect: 'Libera la verdad personal, comunicación clara y expresión genuina.', tongue: 'Punta tras dientes inferiores, dorso levemente elevado sin apretar el cuello.' },
+        { id: 'tercer-ojo', vowel: 'EE / A', sound: 'Como "i" inglesa (we)', chakra: 'Tercer Ojo', zone: 'Entrecejo', color: '#434ca8', spectrum: 'Activador (armónicos impares)', freq: 220.00, effect: 'Despierta la intuición, despeja la mente y vibra en la zona pineal.', tongue: 'Punta detrás de los dientes inferiores; dirige el flujo sonoro hacia el entrecejo.' },
+        { id: 'corona', vowel: 'I / EE', sound: 'Vocal aguda y luminosa', chakra: 'Corona', zone: 'Sobre la cabeza', color: '#7a42a8', spectrum: 'Máximo activador superior', freq: 261.63, effect: 'Conecta con conciencia elevada, ligereza mental y expansión silenciosa.', tongue: 'Punta relajada detrás de dientes inferiores; paladar blando elevado como cúpula.' }
+      ];
+
+      let activeChakraIdx = 3, vowelTotalSec = 30, vowelReps = 3, vowelPracticeTimer = null, vowelPracticeSec = 30;
+      const btnVowelPractice = document.getElementById('btn-vowel-practice');
+      const cfgEx6 = initConfigBox('cfg-ex6', {
+        minLabel: 'Tiempo (minutos)', minutes: 0.5, minMin: 0.1, maxMin: 60, stepMin: 0.5,
+        minPresets: [{ lbl: '0.5m', val: 0.5 }, { lbl: '1m', val: 1 }, { lbl: '2m', val: 2 }, { lbl: '5m', val: 5 }],
+        repLabel: 'Repeticiones (tonos)', reps: 3, minRep: 1, maxRep: 360,
+        repPresets: [3, 6, 12, 18],
+        onMin(m) {
+          clearInterval(vowelPracticeTimer); vowelPracticeTimer = null; AudioEngine.stopVoice();
+          vowelTotalSec = Math.max(10, Math.round(m * 60)); vowelPracticeSec = vowelTotalSec;
+          vowelReps = Math.max(1, Math.round(vowelTotalSec / 10));
+          cfgEx6.update(m, vowelReps);
+          btnVowelPractice.textContent = `Practicar (${formatTime(vowelTotalSec)})`;
+          document.getElementById('vowel-timer').textContent = formatTime(vowelTotalSec);
+        },
+        onRep(r) {
+          clearInterval(vowelPracticeTimer); vowelPracticeTimer = null; AudioEngine.stopVoice();
+          vowelReps = r; vowelTotalSec = r * 10; vowelPracticeSec = vowelTotalSec;
+          cfgEx6.update(Math.round((vowelTotalSec / 60) * 100) / 100, r);
+          btnVowelPractice.textContent = `Practicar (${formatTime(vowelTotalSec)})`;
+          document.getElementById('vowel-timer').textContent = formatTime(vowelTotalSec);
+        }
+      });
+      document.querySelectorAll('#register-group button').forEach((b) => {
+        b.addEventListener('click', () => {
+          AudioEngine.unlock();
+          document.querySelectorAll('#register-group button').forEach((x) => x.setAttribute('aria-pressed', 'false'));
+          b.setAttribute('aria-pressed', 'true');
+          AudioEngine.register = b.dataset.reg;
+          const c = CHAKRAS[activeChakraIdx]; AudioEngine.playHumanVoice(c.freq, c.vowel, 3.6);
+        });
+      });
+
+      const vowelTablist = document.getElementById('vowel-tablist'), chakraGrid = document.getElementById('chakra-grid');
+      function renderVowelAndChakras() {
+        vowelTablist.innerHTML = CHAKRAS.map((c, idx) => `
+          <button type="button" role="tab" class="vowel-btn" aria-selected="${idx === activeChakraIdx}" style="${idx === activeChakraIdx ? `background:${c.color};` : ''}" data-idx="${idx}">${c.vowel}</button>
+        `).join('');
+        const current = CHAKRAS[activeChakraIdx];
+        document.getElementById('vowel-title').textContent = `${current.vowel} — ${current.chakra}`;
+        document.getElementById('vowel-spectrum').textContent = current.spectrum;
+        document.getElementById('vowel-pronunciation').textContent = `${current.sound} · ${current.zone}`;
+        document.getElementById('vowel-effect').textContent = current.effect;
+        document.getElementById('vowel-tongue').textContent = current.tongue;
+        document.getElementById('svg-tongue-path').setAttribute('stroke', current.color);
+        document.getElementById('svg-wave-1').setAttribute('stroke', current.color);
+        document.getElementById('svg-wave-2').setAttribute('stroke', current.color);
+
+        chakraGrid.innerHTML = CHAKRAS.map((c, idx) => `
+          <button type="button" class="chakra-card ${idx === activeChakraIdx ? 'selected' : ''}" style="--chakra-active:${c.color};" data-idx="${idx}">
+            <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
+              <span class="chakra-swatch" style="background:${c.color};" aria-hidden="true"></span>
+              <span class="tabular" style="font-size:0.8rem; color:var(--text-muted);">${Math.round(c.freq)} Hz</span>
+            </div>
+            <strong style="font-size:1.05rem; color:var(--text-primary);">${c.chakra} · ${c.vowel}</strong>
+            <span style="font-size:0.84rem; color:var(--text-muted);">${c.zone}</span>
+            <span style="font-size:0.86rem; color:var(--text-secondary);">${c.effect}</span>
+          </button>
+        `).join('');
+
+        function resetVowelTimerOnSelect() {
+          if (vowelPracticeTimer) { clearInterval(vowelPracticeTimer); vowelPracticeTimer = null; }
+          vowelPracticeSec = vowelTotalSec;
+          btnVowelPractice.textContent = `Practicar (${formatTime(vowelTotalSec)})`;
+          document.getElementById('vowel-timer').textContent = formatTime(vowelTotalSec);
+        }
+        vowelTablist.querySelectorAll('button').forEach((b) => {
+          b.addEventListener('click', () => {
+            AudioEngine.unlock();
+            resetVowelTimerOnSelect();
+            activeChakraIdx = Number(b.dataset.idx); renderVowelAndChakras();
+            AudioEngine.playHumanVoice(CHAKRAS[activeChakraIdx].freq, CHAKRAS[activeChakraIdx].vowel, 3.8);
+          });
+        });
+        chakraGrid.querySelectorAll('button').forEach((b) => {
+          b.addEventListener('click', () => {
+            AudioEngine.unlock();
+            resetVowelTimerOnSelect();
+            activeChakraIdx = Number(b.dataset.idx); renderVowelAndChakras();
+            AudioEngine.playHumanVoice(CHAKRAS[activeChakraIdx].freq, CHAKRAS[activeChakraIdx].vowel, 4.2);
+          });
+        });
+      }
+      renderVowelAndChakras();
+
+      document.getElementById('btn-vowel-tone').addEventListener('click', () => {
+        AudioEngine.unlock();
+        const c = CHAKRAS[activeChakraIdx]; AudioEngine.playHumanVoice(c.freq, c.vowel, 4.8);
+      });
+      btnVowelPractice.addEventListener('click', () => {
+        AudioEngine.unlock();
+        if (vowelPracticeTimer) { clearInterval(vowelPracticeTimer); vowelPracticeTimer = null; AudioEngine.stopVoice(); btnVowelPractice.textContent = `Practicar (${formatTime(vowelTotalSec)})`; return; }
+        if (vowelPracticeSec <= 0) vowelPracticeSec = vowelTotalSec;
+        const c = CHAKRAS[activeChakraIdx];
+        AudioEngine.playHumanVoice(c.freq, c.vowel, 6.5);
+        btnVowelPractice.textContent = 'Pausar';
+        vowelPracticeTimer = setInterval(() => {
+          vowelPracticeSec -= 1; document.getElementById('vowel-timer').textContent = formatTime(vowelPracticeSec);
+          if (vowelPracticeSec > 2 && (vowelTotalSec - vowelPracticeSec) % 10 === 0) AudioEngine.playHumanVoice(c.freq, c.vowel, 6.5);
+          if (vowelPracticeSec <= 0) {
+            clearInterval(vowelPracticeTimer); vowelPracticeTimer = null; btnVowelPractice.textContent = `Practicar (${formatTime(vowelTotalSec)})`;
+            const mins = Math.max(0.5, Math.round((vowelTotalSec / 60) * 10) / 10);
+            AudioEngine.playChime(528, 2.2); saveLog(`Vocal ${c.vowel} (${c.chakra} · ${vowelReps}x · ${mins} min)`, mins);
+          }
+        }, 1000);
+      });
+
+      let journeyInterval = null, journeyStepSec = 30, journeyRounds = 1, journeyCurRound = 1, journeyIdx = 0, journeySec = 30;
+      const btnJourney = document.getElementById('btn-chakra-journey'), btnJourneyStop = document.getElementById('btn-chakra-stop'), journeyBanner = document.getElementById('journey-banner');
+      const cfgEx7 = initConfigBox('cfg-ex7', {
+        minLabel: 'Minutos por vuelta', minutes: 3.5, minMin: 0.5, maxMin: 60, stepMin: 0.5,
+        minPresets: [{ lbl: '1m', val: 1 }, { lbl: '2m', val: 2 }, { lbl: '3.5m', val: 3.5 }, { lbl: '7m', val: 7 }],
+        repLabel: 'Repeticiones (vueltas)', reps: 1, minRep: 1, maxRep: 10,
+        repPresets: [1, 2, 3],
+        onMin(m) {
+          if (journeyInterval) return;
+          journeyStepSec = Math.max(5, Math.round((m * 60) / 7)); journeySec = journeyStepSec;
+          document.getElementById('journey-step-sec-lbl').textContent = String(journeyStepSec);
+          btnJourney.textContent = `Iniciar recorrido (${formatTime(journeyStepSec * 7 * journeyRounds)})`;
+        },
+        onRep(r) {
+          if (journeyInterval) return;
+          journeyRounds = r;
+          btnJourney.textContent = `Iniciar recorrido (${formatTime(journeyStepSec * 7 * journeyRounds)})`;
+        }
+      });
+      btnJourney.addEventListener('click', () => {
+        AudioEngine.unlock();
+        if (journeyInterval) return;
+        journeyIdx = 0; journeyCurRound = 1; journeySec = journeyStepSec; activeChakraIdx = 0; renderVowelAndChakras();
+        AudioEngine.playHumanVoice(CHAKRAS[0].freq, CHAKRAS[0].vowel, Math.min(7.5, journeyStepSec - 1));
+        journeyBanner.style.display = 'block'; btnJourney.disabled = true; btnJourneyStop.disabled = false; cfgEx7.setDisabled(true);
+        const oneLap = journeyStepSec * 7, totalAll = oneLap * journeyRounds;
+        journeyInterval = setInterval(() => {
+          journeySec -= 1;
+          const totalDone = (journeyCurRound - 1) * oneLap + journeyIdx * journeyStepSec + (journeyStepSec - journeySec);
+          document.getElementById('journey-clock').textContent = formatTime(journeySec);
+          document.getElementById('journey-label').textContent = `Vuelta ${journeyCurRound}/${journeyRounds} · Centro ${journeyIdx + 1} de 7: ${CHAKRA_VOWELS_SAFE(journeyIdx)}`;
+          document.getElementById('journey-progress').style.width = `${(totalDone / totalAll) * 100}%`;
+          if (journeySec <= 0) {
+            journeyIdx += 1;
+            if (journeyIdx >= CHAKRAS.length) {
+              if (journeyCurRound < journeyRounds) {
+                journeyCurRound += 1; journeyIdx = 0; journeySec = journeyStepSec; activeChakraIdx = 0; renderVowelAndChakras();
+                AudioEngine.playHumanVoice(CHAKRAS[0].freq, CHAKRAS[0].vowel, Math.min(7.5, journeyStepSec - 1));
+              } else {
+                clearInterval(journeyInterval); journeyInterval = null; btnJourney.disabled = false; btnJourneyStop.disabled = true; cfgEx7.setDisabled(false);
+                document.getElementById('journey-label').textContent = 'Recorrido completado';
+                const mins = Math.max(0.5, Math.round((totalAll / 60) * 10) / 10);
+                AudioEngine.playChime(528, 2.5); saveLog(`Recorrido 7 chakras (${journeyRounds} vuelta${journeyRounds > 1 ? 's' : ''} · ${mins} min)`, mins);
+              }
+            } else {
+              journeySec = journeyStepSec; activeChakraIdx = journeyIdx; renderVowelAndChakras();
+              AudioEngine.playHumanVoice(CHAKRAS[journeyIdx].freq, CHAKRAS[journeyIdx].vowel, Math.min(7.5, journeyStepSec - 1));
+            }
+          }
+        }, 1000);
+      });
+      function CHAKRA_VOWELS_SAFE(i) { return `${CHAKRAS[i].chakra} (${CHAKRAS[i].vowel})`; }
+      btnJourneyStop.addEventListener('click', () => {
+        clearInterval(journeyInterval); journeyInterval = null; AudioEngine.stopVoice(); cfgEx7.setDisabled(false);
+        btnJourney.disabled = false; btnJourneyStop.disabled = true; journeyBanner.style.display = 'none';
+      });
+
+      // --- EJERCICIO 8: TAO / CHI KUNG CONFIGURABLE ---
+      const QIGONG_SOUNDS = [
+        { id: 'pulmones', sound: 'SSSS', organ: 'Pulmones', transform: 'Libera tristeza · Atrae coraje y claridad', cue: 'Dientes juntos, lengua relajada; exhala en "ssss" alargada.' },
+        { id: 'rinones', sound: 'JOOO (Chooo)', organ: 'Riñones', transform: 'Libera miedo · Atrae calma y firmeza', cue: 'Labios en círculo pequeño; exhala suave como enfriando té.' },
+        { id: 'higado', sound: 'SHHH', organ: 'Hígado', transform: 'Libera ira · Atrae amabilidad y fluidez', cue: 'Exhala "shhh" largo abriendo suavemente el costado derecho.' },
+        { id: 'corazon-tao', sound: 'JAAA (Haaa)', organ: 'Corazón', transform: 'Libera impaciencia · Atrae alegría serena', cue: 'Boca abierta, bostezo suave exhalando "haaa" desde el pecho.' },
+        { id: 'bazo', sound: 'JUUU (Huuu)', organ: 'Bazo / Estómago', transform: 'Libera preocupación · Atrae centro y confianza', cue: 'Sonido suave "huuu" vibrando cálidamente en el abdomen.' },
+        { id: 'triple-calentador', sound: 'JIII (Heee)', organ: 'Triple Calentador', transform: 'Integra y equilibra todo el eje corporal', cue: 'Exhala "jiii" suave sintiendo calor que baja de la cabeza al vientre.' }
+      ];
+      let qigongGoal = 3, qigongBreathSec = 4.2, qigongTotalSec = 300, qigongRemSec = 300, qigongTimer = null;
+      const qigongCounts = QIGONG_SOUNDS.map(() => 0), qigongGrid = document.getElementById('qigong-grid'), btnQigongTimer = document.getElementById('btn-qigong-timer');
+      initConfigBox('cfg-ex8', {
+        minLabel: 'Tiempo de sesión (min)', minutes: 5, minMin: 0.5, maxMin: 60, stepMin: 0.5,
+        minPresets: [{ lbl: '2m', val: 2 }, { lbl: '5m', val: 5 }, { lbl: '10m', val: 10 }, { lbl: '15m', val: 15 }],
+        repLabel: 'Repeticiones por órgano', reps: 3, minRep: 1, maxRep: 36,
+        repPresets: [3, 6, 9, 12],
+        onMin(m) {
+          clearInterval(qigongTimer); qigongTimer = null;
+          qigongTotalSec = Math.max(30, Math.round(m * 60)); qigongRemSec = qigongTotalSec;
+          btnQigongTimer.innerHTML = `Temporizador <span id="qigong-clock" class="tabular">${formatTime(qigongRemSec)}</span>`;
+        },
+        onRep(r) { qigongGoal = r; renderQigong(); }
+      });
+      document.querySelectorAll('#qigong-dur-group button').forEach((b) => {
+        b.addEventListener('click', () => {
+          document.querySelectorAll('#qigong-dur-group button').forEach((x) => x.setAttribute('aria-pressed', 'false'));
+          b.setAttribute('aria-pressed', 'true');
+          qigongBreathSec = Number(b.dataset.sec);
+        });
+      });
+      btnQigongTimer.addEventListener('click', () => {
+        AudioEngine.unlock();
+        if (qigongTimer) { clearInterval(qigongTimer); qigongTimer = null; btnQigongTimer.innerHTML = `Temporizador <span id="qigong-clock" class="tabular">${formatTime(qigongRemSec)}</span>`; return; }
+        if (qigongRemSec <= 0) qigongRemSec = qigongTotalSec;
+        btnQigongTimer.innerHTML = `Pausar <span id="qigong-clock" class="tabular">${formatTime(qigongRemSec)}</span>`;
+        qigongTimer = setInterval(() => {
+          qigongRemSec -= 1;
+          const clk = document.getElementById('qigong-clock');
+          if (clk) clk.textContent = formatTime(qigongRemSec);
+          if (qigongRemSec <= 0) {
+            clearInterval(qigongTimer); qigongTimer = null;
+            btnQigongTimer.innerHTML = `Temporizador <span id="qigong-clock" class="tabular">00:00</span>`;
+            const mins = Math.max(0.5, Math.round((qigongTotalSec / 60) * 10) / 10);
+            AudioEngine.playChime(528, 2.4); saveLog(`Práctica Qigong / Sonidos del Tao (${mins} min)`, mins);
+          }
+        }, 1000);
+      });
+      function renderQigong() {
+        qigongGrid.innerHTML = QIGONG_SOUNDS.map((q, idx) => `
+          <div class="surface-recessed" style="display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+            <div>
+              <strong style="font-size:1.08rem; color:var(--text-primary);">${q.sound} · ${q.organ}</strong>
+              <p style="font-size:0.84rem; color:var(--accent-text); font-weight:600; margin:4px 0;">${q.transform}</p>
+              <p style="font-size:0.84rem; margin:0;">${q.cue}</p>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <button type="button" class="btn btn-secondary btn-sm qigong-hear" data-id="${q.id}">Escuchar sonido ${q.sound}</button>
+              <button type="button" class="btn btn-primary btn-sm qigong-btn" data-idx="${idx}">Exhalar y registrar (<span class="tabular">${qigongCounts[idx]}</span>/${qigongGoal})</button>
+            </div>
+          </div>
+        `).join('');
+        qigongGrid.querySelectorAll('.qigong-hear').forEach((btn) => {
+          btn.addEventListener('click', () => { AudioEngine.unlock(); AudioEngine.playQigong(btn.dataset.id, qigongBreathSec); });
+        });
+        qigongGrid.querySelectorAll('.qigong-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            AudioEngine.unlock();
+            const idx = Number(btn.dataset.idx);
+            AudioEngine.playQigong(QIGONG_SOUNDS[idx].id, qigongBreathSec);
+            qigongCounts[idx] += 1;
+            if (qigongCounts[idx] === qigongGoal) {
+              setTimeout(() => AudioEngine.playChime(480, 1.5), 2200);
+              saveLog(`Sonido del Tao ${QIGONG_SOUNDS[idx].sound} (${QIGONG_SOUNDS[idx].organ} · ${qigongGoal}x)`, 1);
+            }
+            renderQigong();
+          });
+        });
+      }
+      renderQigong();
+
+      // --- EJERCICIO 9: DRONE Y PULSO CON TEMPORIZADOR Y CICLOS ---
+      let droneOn = false, droneFreq = 174.61, rhythmOn = false, instrument = 'maraca', droneMin = 0, droneLimit = 0, droneRem = 0, droneTimer = null, droneGoalReps = 0, droneDoneReps = 0;
+      const droneVol = document.getElementById('drone-vol'), rhythmBpm = document.getElementById('rhythm-bpm'), droneClock = document.getElementById('drone-clock');
+      initConfigBox('cfg-ex9', {
+        minLabel: 'Tiempo (min, 0=libre)', minutes: 0, minMin: 0, maxMin: 120, stepMin: 0.5,
+        minPresets: [{ lbl: 'Libre (0)', val: 0 }, { lbl: '3m', val: 3 }, { lbl: '5m', val: 5 }, { lbl: '10m', val: 10 }],
+        repLabel: 'Meta ciclos (0=libre)', reps: 0, minRep: 0, maxRep: 200,
+        repPresets: [4, 8, 12],
+        onMin(m) {
+          droneMin = m; droneLimit = m > 0 ? Math.round(m * 60) : 0; droneRem = droneLimit;
+          if (droneLimit > 0) { droneClock.style.display = 'inline'; droneClock.textContent = formatTime(droneRem); }
+          else { droneClock.style.display = 'none'; clearInterval(droneTimer); droneTimer = null; }
+        },
+        onRep(r) {
+          droneGoalReps = r;
+          document.getElementById('drone-rep-goal').textContent = r > 0 ? `/${r}` : '';
+        }
+      });
+      document.querySelectorAll('#drone-keys button').forEach((b) => {
+        b.addEventListener('click', () => {
+          AudioEngine.unlock();
+          document.querySelectorAll('#drone-keys button').forEach((x) => x.setAttribute('aria-pressed', 'false'));
+          b.setAttribute('aria-pressed', 'true');
+          droneFreq = Number(b.dataset.freq);
+          if (droneOn) { AudioEngine.startDrone(droneFreq, Number(droneVol.value)); document.getElementById('drone-status').textContent = `Shruti Box activa en ${Math.round(droneFreq)} Hz.`; }
+        });
+      });
+      document.querySelectorAll('#instrument-group button').forEach((b) => {
+        b.addEventListener('click', () => {
+          AudioEngine.unlock();
+          document.querySelectorAll('#instrument-group button').forEach((x) => x.setAttribute('aria-pressed', 'false'));
+          b.setAttribute('aria-pressed', 'true');
+          instrument = b.dataset.inst;
+          if (rhythmOn) restartRhythm();
+        });
+      });
+      droneVol.addEventListener('input', () => { document.getElementById('drone-vol-label').textContent = `${droneVol.value}%`; AudioEngine.setDroneVolume(Number(droneVol.value)); });
+      rhythmBpm.addEventListener('input', () => { document.getElementById('rhythm-bpm-label').textContent = `${rhythmBpm.value} BPM`; if (rhythmOn) restartRhythm(); });
+      function restartRhythm() {
+        clearInterval(AudioEngine.rhythmInterval);
+        let step = 0; const ms = Math.round(60000 / Number(rhythmBpm.value));
+        AudioEngine.playRhythmHit(instrument, true);
+        AudioEngine.rhythmInterval = setInterval(() => { step = (step + 1) % 4; AudioEngine.playRhythmHit(instrument, step === 0); }, ms);
+      }
+      document.getElementById('btn-drone-toggle').addEventListener('click', (e) => {
+        AudioEngine.unlock();
+        droneOn = !droneOn;
+        e.currentTarget.setAttribute('aria-pressed', String(droneOn));
+        e.currentTarget.textContent = droneOn ? 'Detener Drone' : 'Iniciar Drone';
+        clearInterval(droneTimer); droneTimer = null;
+        if (droneOn) {
+          AudioEngine.startDrone(droneFreq, Number(droneVol.value));
+          document.getElementById('drone-status').textContent = `Shruti Box activa en ${Math.round(droneFreq)} Hz.`;
+          if (droneLimit > 0) {
+            droneRem = droneLimit; droneClock.textContent = formatTime(droneRem);
+            droneTimer = setInterval(() => {
+              droneRem -= 1; droneClock.textContent = formatTime(droneRem);
+              if (droneRem <= 0) {
+                clearInterval(droneTimer); droneTimer = null; droneOn = false;
+                document.getElementById('btn-drone-toggle').setAttribute('aria-pressed', 'false');
+                document.getElementById('btn-drone-toggle').textContent = 'Iniciar Drone';
+                AudioEngine.stopDrone();
+                if (rhythmOn) {
+                  rhythmOn = false;
+                  clearInterval(AudioEngine.rhythmInterval);
+                  const btnR = document.getElementById('btn-rhythm-toggle');
+                  btnR.setAttribute('aria-pressed', 'false');
+                  btnR.textContent = 'Pulso: No';
+                }
+                AudioEngine.playChime(528, 2.5);
+                const m = Math.max(0.5, Math.round((droneLimit / 60) * 10) / 10);
+                document.getElementById('drone-status').textContent = `Sesión de ${m} min completada y registrada.`;
+                saveLog(`Práctica con Shruti Box (${m} min)`, m);
+              }
+            }, 1000);
+          }
+        } else {
+          AudioEngine.stopDrone();
+          document.getElementById('drone-status').textContent = 'Drone detenido.';
+        }
+      });
+      document.getElementById('btn-rhythm-toggle').addEventListener('click', (e) => {
+        AudioEngine.unlock();
+        rhythmOn = !rhythmOn;
+        e.currentTarget.setAttribute('aria-pressed', String(rhythmOn));
+        e.currentTarget.textContent = rhythmOn ? 'Pulso: Sí' : 'Pulso: No';
+        if (rhythmOn) restartRhythm(); else clearInterval(AudioEngine.rhythmInterval);
+      });
+      document.getElementById('btn-drone-rep').addEventListener('click', () => {
+        AudioEngine.unlock();
+        droneDoneReps += 1;
+        document.getElementById('drone-rep-done').textContent = String(droneDoneReps);
+        if (droneGoalReps > 0 && droneDoneReps === droneGoalReps) {
+          AudioEngine.playChime(528, 2.0);
+          const mins = droneMin > 0 ? droneMin : Math.max(1, Math.round(droneGoalReps / 2));
+          saveLog(`Shruti Box (${droneGoalReps} ciclos · ${Math.round(droneFreq)} Hz)`, mins);
+          document.getElementById('drone-status').textContent = `Meta de ${droneGoalReps} ciclos completada.`;
+        }
+      });
+      document.getElementById('btn-drone-log').addEventListener('click', () => {
+        saveLog(`Práctica libre con Drone (${Math.round(droneFreq)} Hz)`, droneMin || 3);
+        document.getElementById('drone-status').textContent = 'Sesión guardada en tu registro local.';
+      });
+
+      // --- EJERCICIO 10: CATARSIS CONFIGURABLE ---
+      document.querySelectorAll('#stress-layers button').forEach((b) => {
+        b.addEventListener('click', () => {
+          document.querySelectorAll('#stress-layers button').forEach((x) => x.setAttribute('aria-pressed', 'false'));
+          b.setAttribute('aria-pressed', 'true');
+          document.getElementById('catharsis-guide').textContent = b.dataset.layer;
+        });
+      });
+      function playCatharsisSample() {
+        AudioEngine.unlock();
+        const mode = document.getElementById('catharsis-select').value;
+        if (mode.includes('Brrr')) AudioEngine.playHumanVoice(155.56, 'MMM', 3.6, { lipTrill: true, gainScale: 0.95 });
+        else if (mode.includes('león')) AudioEngine.playQigong('corazon-tao', 4.5);
+        else if (mode.includes('almohada')) AudioEngine.playHumanVoice(146.83, 'AH', 3.8, { sighDescent: true, gainScale: 1.0 });
+        else AudioEngine.playBreath('sigh', 4.5);
+      }
+
+      let catharsisInterval = null, catharsisTotal = 60, catharsisSec = 60, catharsisGoalReps = 5, catharsisDoneReps = 0;
+      const btnCatharsis = document.getElementById('btn-catharsis-timer');
+      const cfgEx10 = initConfigBox('cfg-ex10', {
+        minLabel: 'Tiempo (minutos)', minutes: 1, minMin: 0.1, maxMin: 60, stepMin: 0.5,
+        minPresets: [{ lbl: '0.5m', val: 0.5 }, { lbl: '1m', val: 1 }, { lbl: '2m', val: 2 }, { lbl: '5m', val: 5 }],
+        repLabel: 'Repeticiones (descargas)', reps: 5, minRep: 1, maxRep: 150,
+        repPresets: [3, 5, 8, 12],
+        onMin(m) {
+          clearInterval(catharsisInterval); catharsisInterval = null;
+          catharsisTotal = Math.max(12, Math.round(m * 60)); catharsisSec = catharsisTotal;
+          catharsisGoalReps = Math.max(1, Math.round(catharsisTotal / 12));
+          cfgEx10.update(m, catharsisGoalReps);
+          btnCatharsis.textContent = `Iniciar (${formatTime(catharsisTotal)})`;
+          document.getElementById('catharsis-clock').textContent = formatTime(catharsisTotal);
+          document.getElementById('catharsis-goal-lbl').textContent = String(catharsisGoalReps);
+        },
+        onRep(r) {
+          clearInterval(catharsisInterval); catharsisInterval = null;
+          catharsisGoalReps = r; catharsisTotal = r * 12; catharsisSec = catharsisTotal;
+          cfgEx10.update(Math.round((catharsisTotal / 60) * 100) / 100, r);
+          btnCatharsis.textContent = `Iniciar (${formatTime(catharsisTotal)})`;
+          document.getElementById('catharsis-clock').textContent = formatTime(catharsisTotal);
+          document.getElementById('catharsis-goal-lbl').textContent = String(catharsisGoalReps);
+        }
+      });
+      document.getElementById('btn-catharsis-sample').addEventListener('click', () => {
+        playCatharsisSample();
+        catharsisDoneReps += 1;
+        document.getElementById('catharsis-done-lbl').textContent = String(catharsisDoneReps);
+        if (catharsisDoneReps === catharsisGoalReps) {
+          setTimeout(() => AudioEngine.playChime(432, 2.0), 1800);
+          saveLog(`Liberación catártica (${catharsisGoalReps} descargas)`, Math.max(0.5, Math.round(((catharsisGoalReps * 12) / 60) * 10) / 10));
+        }
+      });
+      btnCatharsis.addEventListener('click', () => {
+        AudioEngine.unlock();
+        if (catharsisInterval) { clearInterval(catharsisInterval); catharsisInterval = null; AudioEngine.stopVoice(); btnCatharsis.textContent = 'Reanudar'; return; }
+        if (catharsisSec <= 0) catharsisSec = catharsisTotal;
+        playCatharsisSample();
+        btnCatharsis.textContent = 'Pausar';
+        catharsisInterval = setInterval(() => {
+          catharsisSec -= 1; document.getElementById('catharsis-clock').textContent = formatTime(catharsisSec);
+          if (catharsisSec <= 0) {
+            clearInterval(catharsisInterval); catharsisInterval = null; btnCatharsis.textContent = `Iniciar (${formatTime(catharsisTotal)})`;
+            const mins = Math.max(0.5, Math.round((catharsisTotal / 60) * 10) / 10);
+            AudioEngine.playChime(432, 2.2); saveLog(`Liberación catártica: ${document.getElementById('catharsis-select').value} (${catharsisGoalReps}x · ${mins} min)`, mins);
+          }
+        }, 1000);
+      });
+
+      // --- REGISTRO Y DESCARGA ---
+      document.getElementById('manual-log-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('manual-note');
+        const text = input.value.trim();
+        if (!text) return;
+        saveLog(text, 2); input.value = '';
+      });
+      document.getElementById('btn-clear-log').addEventListener('click', () => {
+        try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+        renderLogs();
+      });
+
+      function downloadSelfHtml() {
+        const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'resonancia-vocal-practica.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+      document.getElementById('btn-download-html').addEventListener('click', downloadSelfHtml);
+
+      renderLogs();
+      startWaveLoop();
+    })();
+  </script>
+</body>
+</html>
