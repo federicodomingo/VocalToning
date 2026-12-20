@@ -479,8 +479,47 @@
     .log-item:last-child { border-bottom: none; }
 
     footer { padding: 34px 0 46px 0; color: var(--text-muted); font-size: 0.88rem; }
+
+    /* ---- v2: control de tiempo, barra de sesión, ajustes, registro ---- */
+    .cfg-total { margin: 10px 0 0 0; font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); }
+    .toast {
+      position: fixed; left: 50%; bottom: 120px; transform: translate(-50%, 12px); z-index: 90;
+      max-width: min(92vw, 460px); background: var(--text-primary); color: var(--bg-canvas);
+      padding: 10px 16px; border-radius: 12px; font-size: 0.88rem; font-weight: 500;
+      opacity: 0; pointer-events: none; transition: opacity .25s ease, transform .25s ease;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .session-bar {
+      position: fixed; left: 8px; right: 8px; bottom: 56px; z-index: 70;
+      background: var(--bg-surface); border: 1px solid var(--border-strong); border-radius: 14px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28); padding: 10px 12px 12px;
+    }
+    .session-bar[hidden] { display: none; }
+    .sb-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .sb-title { font-size: 0.86rem; font-weight: 700; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .sb-time { font-size: 1.15rem; font-weight: 700; color: var(--accent-text); font-variant-numeric: tabular-nums; flex-shrink: 0; }
+    .sb-btns { display: flex; gap: 6px; flex-shrink: 0; }
+    .sb-track { height: 4px; border-radius: 4px; background: var(--bg-recessed); margin-top: 9px; overflow: hidden; }
+    .sb-fill { height: 100%; width: 0; background: var(--accent); transition: width .9s linear; }
+    @media (min-width: 860px) { .session-bar { left: 50%; right: auto; bottom: 18px; width: min(560px, 92vw); transform: translateX(-50%); } .toast { bottom: 110px; } }
+    body.has-session-bar { padding-bottom: 150px; }
+    .mobile-nav { grid-template-columns: repeat(6, 1fr); }
+    .q-active { outline: 2px solid var(--accent); outline-offset: -2px; }
+    .tag-partial { font-size: 0.68rem; font-weight: 700; padding: 1px 7px; border-radius: 99px; background: var(--bg-recessed); color: var(--text-secondary); border: 1px solid var(--border-hairline); vertical-align: middle; }
+    .stats-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 20px; }
+    .stats-4 .surface-recessed { min-width: 0; }
+    .week { display: flex; gap: 8px; align-items: flex-end; height: 118px; padding-top: 6px; }
+    .wk { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; min-width: 0; }
+    .wk-bar { width: 100%; max-width: 34px; background: var(--accent); border-radius: 6px 6px 2px 2px; opacity: 0.88; }
+    .wk-val { font-size: 0.7rem; color: var(--text-muted); height: 14px; }
+    .wk-day { font-size: 0.7rem; color: var(--text-muted); font-weight: 700; }
+    .switch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border-hairline); }
+    .switch-row:last-of-type { border-bottom: none; }
+    .switch-row label { margin: 0; font-weight: 500; cursor: pointer; }
+    .switch-row input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--accent); flex-shrink: 0; cursor: pointer; }
+    .hint { font-size: 0.82rem; color: var(--text-muted); margin: 6px 0 0 0; }
   </style>
-<script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
+</head>
 <body>
   <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
 
@@ -492,6 +531,8 @@
         <a href="#zumbido">Zumbido</a>
         <a href="#chakras">Chakras</a>
         <a href="#expresion">Expresión</a>
+
+    <a href="#ajustes">Ajustes</a>
         <a href="#registro">Registro</a>
       </nav>
       <button type="button" class="btn btn-secondary btn-sm" id="btn-theme-toggle" aria-label="Cambiar entre modo oscuro y claro">
@@ -517,6 +558,10 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
       <span>Drone</span>
     </a>
+    <a href="#ajustes">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      <span>Ajustes</span>
+    </a>
     <a href="#registro">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
       <span>Registro</span>
@@ -524,6 +569,15 @@
   </nav>
 
   <main id="contenido-principal">
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="session-bar" class="session-bar" role="region" aria-label="Práctica en curso" hidden>
+  <div class="sb-row">
+    <span class="sb-title" id="sb-title">Práctica</span>
+    <span class="sb-time" id="sb-time" aria-live="off">00:00</span>
+    <span class="sb-btns"><button type="button" class="btn btn-secondary btn-sm" id="sb-pause">Pausar</button><button type="button" class="btn btn-primary btn-sm" id="sb-stop">Detener</button></span>
+  </div>
+  <div class="sb-track"><div class="sb-fill" id="sb-fill"></div></div>
+</div>
     <!-- SECCIÓN 1: INICIO -->
     <section id="inicio" class="section">
       <div class="container">
@@ -712,6 +766,7 @@
               <button type="button" class="btn btn-primary btn-sm" id="btn-discrete-rep">+1 exhalación (<span id="discrete-count" class="tabular">0</span>/<span id="discrete-goal-lbl" class="tabular">5</span>)</button>
               <button type="button" class="btn btn-secondary btn-sm" id="btn-discrete-timer">Cronómetro <span id="discrete-clock" class="tabular">01:00</span></button>
               <button type="button" class="btn btn-secondary btn-sm" id="btn-discrete-sample">Oír</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-discrete-cue" aria-pressed="false">Aviso sonoro: No</button>
               <button type="button" class="btn btn-ghost btn-sm" id="btn-discrete-reset">Reiniciar</button>
             </div>
             <p id="discrete-feedback" class="meta-line" style="margin-top: 10px;" aria-live="polite">Elige contar exhalaciones o usar el cronómetro silencioso.</p>
@@ -840,7 +895,7 @@
         <article class="surface" aria-labelledby="ej8-titulo">
           <div style="margin-bottom: 14px;">
             <h3 id="ej8-titulo">Ejercicio 8: Los 6 Sonidos Curativos del Tao y Chi Kung (Qigong)</h3>
-            <p style="font-size: 0.9rem; margin:0 0 12px 0;">Personaliza minutos totales de práctica, repeticiones por órgano y duración de cada exhalación.</p>
+            <p style="font-size: 0.9rem; margin:0 0 12px 0;">Elige el tiempo total y la duración de cada exhalación: la práctica guiada recorre los 6 órganos con inhalación y sonido. También puedes tocar cada tarjeta a tu ritmo.</p>
             <div id="cfg-ex8"></div>
             <div class="controls-row">
               <div class="segmented" role="group" aria-label="Duración exhalación" id="qigong-dur-group">
@@ -849,8 +904,9 @@
                 <button type="button" data-sec="8.0" aria-pressed="false">Exhalar 8s</button>
                 <button type="button" data-sec="10.0" aria-pressed="false">Exhalar 10s</button>
               </div>
-              <button type="button" class="btn btn-primary btn-sm" id="btn-qigong-timer">Temporizador <span id="qigong-clock" class="tabular">05:00</span></button>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-qigong-timer">Práctica guiada <span id="qigong-clock" class="tabular">05:00</span></button>
             </div>
+            <p id="qigong-status" class="meta-line" aria-live="polite" style="margin: 10px 0 0 0; min-height: 1.4em;"></p>
           </div>
           <div class="grid-3" id="qigong-grid"></div>
         </article>
@@ -952,22 +1008,95 @@
       </div>
     </section>
 
-    <!-- SECCIÓN 6: REGISTRO -->
+    <!-- SECCIÓN 6: AJUSTES -->
+    <section id="ajustes" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index">06. Ajustes de práctica y sonido</span>
+          <h2>Tiempo, voz y sesión</h2>
+          <p>Cada ejercicio tiene su propio selector de tiempo. Aquí puedes aplicar una misma duración a todos a la vez y afinar cómo suena la voz guía.</p>
+        </div>
+        <div class="grid-equal-2" style="margin-bottom: 20px;">
+          <article class="surface" aria-labelledby="aj-tiempo">
+            <h3 id="aj-tiempo">Tiempo para todos los ejercicios</h3>
+            <p style="font-size: 0.9rem;">Define una duración total y aplícala a los 10 ejercicios. Después puedes cambiar cualquiera por separado.</p>
+            <label for="set-total-min">Duración total (minutos)</label>
+            <input type="number" id="set-total-min" min="0.5" max="120" step="0.5" value="5" inputmode="decimal" style="margin-bottom: 10px;" />
+            <div class="cfg-presets" id="set-total-chips" style="margin: 0 0 14px 0;">
+              <button type="button" class="cfg-preset-btn" data-m="1" aria-pressed="false">1m</button>
+              <button type="button" class="cfg-preset-btn" data-m="3" aria-pressed="false">3m</button>
+              <button type="button" class="cfg-preset-btn" data-m="5" aria-pressed="false">5m</button>
+              <button type="button" class="cfg-preset-btn" data-m="10" aria-pressed="false">10m</button>
+              <button type="button" class="cfg-preset-btn" data-m="15" aria-pressed="false">15m</button>
+              <button type="button" class="cfg-preset-btn" data-m="20" aria-pressed="false">20m</button>
+            </div>
+            <div class="controls-row" style="margin-bottom: 16px;">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-apply-all">Aplicar a los 10 ejercicios</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-times">Restablecer tiempos</button>
+            </div>
+            <span class="field-label">Cuenta regresiva antes de empezar</span>
+            <div class="segmented" role="group" aria-label="Cuenta regresiva inicial" id="set-prep">
+              <button type="button" data-val="0" aria-pressed="false">Sin pausa</button>
+              <button type="button" data-val="3" aria-pressed="true">3 s</button>
+              <button type="button" data-val="5" aria-pressed="false">5 s</button>
+              <button type="button" data-val="10" aria-pressed="false">10 s</button>
+            </div>
+            <p class="hint">Tus tiempos se recuerdan en este navegador. En los ejercicios guiados, si pausas, se retoma desde el inicio del ciclo en curso.</p>
+          </article>
+
+          <article class="surface" aria-labelledby="aj-sonido">
+            <h3 id="aj-sonido">Sonido y voz</h3>
+            <div style="margin-bottom: 8px;"><label for="set-volume">Volumen general: <span id="set-volume-lbl" class="tabular">90%</span></label><input type="range" id="set-volume" min="10" max="100" value="90" /></div>
+            <div style="margin-bottom: 12px;"><label for="set-reverb">Sala (eco suave): <span id="set-reverb-lbl" class="tabular">28%</span></label><input type="range" id="set-reverb" min="0" max="70" value="28" /></div>
+            <span class="field-label">Naturalidad de la voz</span>
+            <div class="segmented" role="group" aria-label="Naturalidad de la voz" id="set-natural" style="margin-bottom: 12px;">
+              <button type="button" data-val="sobria" aria-pressed="false">Sobria</button>
+              <button type="button" data-val="natural" aria-pressed="true">Natural</button>
+              <button type="button" data-val="expresiva" aria-pressed="false">Expresiva</button>
+            </div>
+            <span class="field-label">Cantidad de voces</span>
+            <div class="segmented" role="group" aria-label="Cantidad de voces" id="set-voices" style="margin-bottom: 14px;">
+              <button type="button" data-val="solo" aria-pressed="false">Solista</button>
+              <button type="button" data-val="duo" aria-pressed="true">Dúo suave</button>
+              <button type="button" data-val="coro" aria-pressed="false">Coro</button>
+            </div>
+            <div class="controls-row">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-test-voice">Probar «Ahh»</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-test-voice2">Probar «Mmm»</button>
+            </div>
+            <p class="hint">Sobria = casi sin vibrato; Expresiva = más movimiento y respiración. El registro grave/medio/agudo se elige en el ejercicio 6.</p>
+          </article>
+        </div>
+        <article class="surface" aria-labelledby="aj-sesion">
+          <h3 id="aj-sesion">Durante la práctica</h3>
+          <div class="switch-row"><label for="set-wake">Mantener la pantalla encendida mientras practicas</label><input type="checkbox" id="set-wake" checked /></div>
+          <div class="switch-row"><label for="set-partial">Guardar en el registro las sesiones que detengo antes de tiempo (desde 30 s)</label><input type="checkbox" id="set-partial" checked /></div>
+          <div class="switch-row"><label for="set-endchime">Cuenco tibetano al terminar</label><input type="checkbox" id="set-endchime" checked /></div>
+          <p class="hint">Atajos: <strong>Espacio</strong> pausa o reanuda la práctica en curso y <strong>Esc</strong> la detiene.</p>
+          <div class="controls-row" style="margin-top: 12px;"><button type="button" class="btn btn-ghost btn-sm" id="btn-reset-settings">Restablecer ajustes de sonido y sesión</button></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 7: REGISTRO -->
     <section id="registro" class="section" style="border-bottom: none;">
       <div class="container">
         <div class="section-header">
-          <span class="section-index">06. Seguimiento personal sin nube</span>
+          <span class="section-index">07. Seguimiento personal sin nube</span>
           <h2>Registro de sesiones y sensaciones</h2>
-          <p>Tus prácticas se guardan localmente en tu navegador (<code>localStorage</code>), sin cuentas ni envío de datos.</p>
+          <p>Tus prácticas se guardan localmente en tu navegador (<code>localStorage</code>), sin cuentas ni envío de datos. Las sesiones que detienes antes de tiempo (desde 30 s) quedan como «parcial».</p>
         </div>
 
         <div class="grid-2">
           <div class="surface">
-            <div class="grid-3" style="margin-bottom: 20px;">
+            <div class="stats-4">
               <div class="surface-recessed"><span class="meta-line">Sesiones</span><strong id="stat-sessions" class="tabular" style="font-size: 1.7rem;">0</strong></div>
-              <div class="surface-recessed"><span class="meta-line">Minutos acumulados</span><strong id="stat-minutes" class="tabular" style="font-size: 1.7rem;">0</strong></div>
+              <div class="surface-recessed"><span class="meta-line">Minutos</span><strong id="stat-minutes" class="tabular" style="font-size: 1.7rem;">0</strong></div>
+              <div class="surface-recessed"><span class="meta-line">Racha</span><strong id="stat-streak" class="tabular" style="font-size: 1.7rem;">0 d</strong></div>
               <div class="surface-recessed"><span class="meta-line">Última práctica</span><strong id="stat-last" style="font-size: 1.05rem;">Sin registros</strong></div>
             </div>
+            <span class="field-label">Minutos por día (últimos 7 días)</span>
+            <div class="week" id="week-chart" role="img" aria-label="Minutos practicados por día en la última semana" style="margin-bottom: 20px;"></div>
 
             <form id="manual-log-form">
               <label for="manual-note">Anotar sensación o práctica manual:</label>
@@ -981,16 +1110,17 @@
           <div class="surface">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
               <h3 style="margin: 0;">Historial reciente</h3>
-              <button type="button" class="btn btn-ghost btn-sm" id="btn-clear-log">Limpiar historial</button>
+              <div class="controls-row"><button type="button" class="btn btn-ghost btn-sm" id="btn-log-export">Exportar CSV</button><button type="button" class="btn btn-ghost btn-sm" id="btn-clear-log">Limpiar historial</button></div>
             </div>
             <div id="log-list" aria-live="polite">
               <p style="color: var(--text-muted); margin: 0;">Aún no completaste ningún ejercicio. Inicia cualquiera de los temporizadores para registrarlo.</p>
             </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-log-more" hidden style="margin-top: 10px;">Ver más</button>
           </div>
         </div>
       </div>
     </section>
-  </main>
+</main>
 
   <footer class="container" style="border-top: 1px solid var(--border-hairline);">
     <div style="display: flex; flex-direction: column; gap: 18px;">
@@ -1010,1478 +1140,1160 @@
   </footer>
 
   <script>
-    /* ==========================================================================
-       RESONANCIA VOCAL — SÍNTESIS VOCAL REALISTA (4 FORMANTES + SALA + TEMPORIZADORES)
-       ========================================================================== */
-    (function () {
-      'use strict';
+(function () {
+'use strict';
+const PRISTINE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML; /* copia limpia para "Descargar HTML" */
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (_) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (_) {} }
+};
+const DEF = { volume: 0.9, reverb: 0.28, natural: 'natural', voices: 'duo', wake: true, partial: true, endChime: true, prep: 3, register: 'medio' };
+const S = Object.assign({}, DEF, LS.get('rv_ajustes_v2', {}));
+const saveS = () => LS.set('rv_ajustes_v2', S);
+const $ = (id) => document.getElementById(id);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const r2 = (v) => Math.round(v * 100) / 100;
+function fmt(sec) {
+  const s = Math.max(0, Math.floor(sec)), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60;
+  const p = (n) => String(n).padStart(2, '0');
+  return h ? `${h}:${p(m)}:${p(x)}` : `${p(m)}:${p(x)}`;
+}
+const minsOf = (sec) => Math.max(0.5, Math.round((sec / 60) * 10) / 10);
+function esc(str) { return String(str).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
+let toastTimer = null;
+function toast(msg) {
+  const el = $('toast'); if (!el) return;
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+}
 
-      const VOWEL_FORMANTS = {
-        MMM: { f1: 265, f2: 910, f3: 2150, f4: 3200, q1: 5.2, q2: 4.8, q3: 6.0, q4: 7.0, breath: 0.09, bright: 920, nasal: true },
-        UH:  { f1: 575, f2: 1030, f3: 2350, f4: 3350, q1: 5.8, q2: 6.8, q3: 8.0, q4: 9.0, breath: 0.24, bright: 1900, preBreath: true },
-        OO:  { f1: 310, f2: 825, f3: 2220, f4: 3250, q1: 6.4, q2: 7.2, q3: 8.5, q4: 9.0, breath: 0.20, bright: 1400 },
-        OH:  { f1: 480, f2: 890, f3: 2380, f4: 3350, q1: 5.8, q2: 6.8, q3: 8.0, q4: 9.0, breath: 0.20, bright: 1850 },
-        AH:  { f1: 715, f2: 1185, f3: 2540, f4: 3450, q1: 5.6, q2: 7.0, q3: 8.2, q4: 9.5, breath: 0.22, bright: 2450 },
-        AY:  { f1: 435, f2: 1930, f3: 2640, f4: 3500, q1: 6.2, q2: 7.8, q3: 8.8, q4: 9.5, breath: 0.19, bright: 2700 },
-        EE:  { f1: 292, f2: 2190, f3: 2920, f4: 3650, q1: 6.8, q2: 8.2, q3: 9.2, q4: 10.0, breath: 0.18, bright: 2950 }
-      };
+/* ==========================================================================
+   MOTOR DE AUDIO v2 — voz persistente, ruido sin costura, reloj de audio
+   ========================================================================== */
+const VOWELS = {
+  MMM: { f: [265, 910, 2150, 3200], q: [5.2, 4.8, 6.0, 7.0], g: [18, 5, 3, 2], breath: 0.07, bright: 1000, nasal: true, level: 1.15 },
+  UH:  { f: [575, 1030, 2350, 3350], q: [5.8, 6.8, 8.0, 9.0], g: [16, 12, 9, 6], breath: 0.20, bright: 1900, pre: true, level: 1.0 },
+  OO:  { f: [310, 825, 2220, 3250], q: [6.4, 7.2, 8.5, 9.0], g: [17, 12, 8, 6], breath: 0.15, bright: 1400, level: 1.05 },
+  OH:  { f: [480, 890, 2380, 3350], q: [5.8, 6.8, 8.0, 9.0], g: [16, 13, 9, 6], breath: 0.15, bright: 1850, level: 1.0 },
+  AH:  { f: [715, 1185, 2540, 3450], q: [5.6, 7.0, 8.2, 9.5], g: [15, 13, 10, 7], breath: 0.16, bright: 2450, level: 0.95 },
+  AY:  { f: [435, 1930, 2640, 3500], q: [6.2, 7.8, 8.8, 9.5], g: [15, 14, 10, 7], breath: 0.14, bright: 2700, level: 0.95 },
+  EE:  { f: [292, 2190, 2920, 3650], q: [6.8, 8.2, 9.2, 10.0], g: [16, 14, 10, 7], breath: 0.13, bright: 2950, level: 0.95 }
+};
+const REG = { grave: { pitch: 0.78, formant: 0.91 }, medio: { pitch: 1.0, formant: 1.0 }, agudo: { pitch: 1.33, formant: 1.13 } };
+/* naturalidad: vibrato (cents), deriva lenta, jitter, shimmer, respiración */
+const NAT = {
+  sobria:    { vib: 7,  rate: 4.9, drift: 3.5, jit: 1.0, shim: 0.02, breath: 0.8 },
+  natural:   { vib: 13, rate: 5.1, drift: 6.0, jit: 1.8, shim: 0.04, breath: 1.0 },
+  expresiva: { vib: 22, rate: 5.4, drift: 9.5, jit: 2.6, shim: 0.06, breath: 1.25 }
+};
+const VOICES = { solo: [1, 0.0, 0.0, 0.0], duo: [1, 0.55, 0.0, 0.0], coro: [1, 0.7, 0.55, 0.5] };
 
-      const REGISTERS = {
-        grave: { pitch: 0.78, formant: 0.91 },
-        medio: { pitch: 1.0,  formant: 1.0 },
-        agudo: { pitch: 1.33, formant: 1.13 }
-      };
+/* Ruido en bucle SIN costura: se mezcla el final con el principio (potencia constante). */
+function makeLoopBuffer(ctx, seconds, gen) {
+  const sr = ctx.sampleRate, N = Math.floor(sr * seconds), X = Math.floor(sr * 0.35);
+  const raw = new Float32Array(N + X);
+  gen(raw, sr);
+  const buf = ctx.createBuffer(1, N, sr), d = buf.getChannelData(0);
+  for (let i = 0; i < N; i++) {
+    if (i < X) { const a = Math.sin((Math.PI / 2) * (i / X)), b = Math.cos((Math.PI / 2) * (i / X)); d[i] = raw[i] * a + raw[N + i] * b; }
+    else d[i] = raw[i];
+  }
+  let mean = 0; for (let i = 0; i < N; i++) mean += d[i]; mean /= N;
+  let pk = 1e-6; for (let i = 0; i < N; i++) { d[i] -= mean; pk = Math.max(pk, Math.abs(d[i])); }
+  for (let i = 0; i < N; i++) d[i] /= pk;
+  return buf;
+}
+const genWhite = (a) => { for (let i = 0; i < a.length; i++) a[i] = Math.random() * 2 - 1; };
+const genPink = (a) => {
+  let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+  for (let i = 0; i < a.length; i++) {
+    const w = Math.random() * 2 - 1;
+    b0 = 0.99886 * b0 + w * 0.0555179; b1 = 0.99332 * b1 + w * 0.0750759; b2 = 0.969 * b2 + w * 0.153852;
+    b3 = 0.8665 * b3 + w * 0.3104856; b4 = 0.55 * b4 + w * 0.5329522; b5 = -0.7616 * b5 - w * 0.016898;
+    a[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.11; b6 = w * 0.115926;
+  }
+};
+const genSlow = (a, sr) => { /* ruido pasa-bajos (~3 Hz): modulador orgánico */
+  const k = 1 - Math.exp(-2 * Math.PI * 3 / sr); let y = 0, y2 = 0;
+  for (let i = 0; i < a.length; i++) { y += k * ((Math.random() * 2 - 1) - y); y2 += k * (y - y2); a[i] = y2; }
+};
 
-      const AudioEngine = {
-        ctx: null,
-        master: null,
-        reverb: null,
-        analyser: null,
-        glottalWave: null,
-        noiseBuffer: null,
-        voiceStop: null,
-        droneStop: null,
-        droneGain: null,
-        rhythmInterval: null,
-        register: 'medio',
+function makeIR(ctx) {
+  const sr = ctx.sampleRate, len = Math.floor(sr * 2.3), ir = ctx.createBuffer(2, len, sr);
+  const early = [[0.017, 0.5], [0.023, 0.38], [0.031, 0.3], [0.043, 0.22], [0.057, 0.16]];
+  for (let ch = 0; ch < 2; ch++) {
+    const d = ir.getChannelData(ch); let lo = 0;
+    for (let i = 0; i < len; i++) {
+      const t = i / sr, w = Math.random() * 2 - 1;
+      lo += 0.1 * (w - lo);
+      const hi = w - lo;
+      const tail = (lo * 1.6 * Math.exp(-t / 0.78) + hi * 0.7 * Math.exp(-t / 0.27)) * (1 - Math.exp(-(t - 0.016) * 70));
+      d[i] = t < 0.016 ? 0 : tail * 0.34;
+    }
+    early.forEach(([tt, a], k) => { const idx = Math.floor((tt + ch * 0.0017 * (k + 1)) * sr); if (idx < len) d[idx] += a * (k % 2 ? -1 : 1); });
+  }
+  return ir;
+}
 
-        unlock() {
-          this.ensureCtx();
-        },
+const Engine = {
+  ctx: null, bus: null, master: null, analyser: null, buf: {}, v: null, active: new Set(),
+  register: 'medio',
 
-        ensureCtx() {
-          if (!this.ctx) {
-            const Ctx = window.AudioContext || window.webkitAudioContext;
-            if (!Ctx) return null;
-            this.ctx = new Ctx();
-            this.initNodes(this.ctx);
-          }
-          if (this.ctx.state === 'suspended') this.ctx.resume();
-          return this.ctx;
-        },
+  ensure() {
+    if (!this.ctx) {
+      const C = window.AudioContext || window.webkitAudioContext;
+      if (!C) return null;
+      try { this.attach(new C({ latencyHint: 'playback' })); } catch (_) { try { this.attach(new C()); } catch (e) { return null; } }
+    }
+    if (this.ctx.state === 'suspended' && this.ctx.resume && !this.offline) { try { const pr = this.ctx.resume(); if (pr && pr.catch) pr.catch(() => {}); } catch (_) {} }
+    return this.ctx;
+  },
+  unlock() { return this.ensure(); },
 
-        initNodes(ctx) {
-          const comp = ctx.createDynamicsCompressor();
-          comp.threshold.setValueAtTime(-16, ctx.currentTime);
-          comp.ratio.setValueAtTime(2.8, ctx.currentTime);
+  attach(ctx) {
+    this.ctx = ctx;
+    const lim = ctx.createDynamicsCompressor();
+    lim.threshold.value = -9; lim.knee.value = 8; lim.ratio.value = 10; lim.attack.value = 0.005; lim.release.value = 0.16;
+    this.master = ctx.createGain(); this.master.gain.value = S.volume;
+    this.analyser = ctx.createAnalyser(); this.analyser.fftSize = 256; this.analyser.smoothingTimeConstant = 0.85;
+    this.bus = ctx.createGain();
+    this.send = ctx.createGain(); this.send.gain.value = S.reverb;
+    this.rev = ctx.createConvolver(); this.rev.buffer = makeIR(ctx);
+    this.bus.connect(this.master);
+    this.bus.connect(this.send); this.send.connect(this.rev); this.rev.connect(this.master);
+    this.master.connect(lim); lim.connect(this.analyser); this.analyser.connect(ctx.destination);
 
-          this.master = ctx.createGain();
-          this.master.gain.value = 0.94;
+    this.buf.pink = makeLoopBuffer(ctx, 8, genPink);
+    this.buf.white = makeLoopBuffer(ctx, 4, genWhite);
+    this.buf.slow = makeLoopBuffer(ctx, 14, genSlow);
 
-          this.analyser = ctx.createAnalyser();
-          this.analyser.fftSize = 256;
-          this.analyser.smoothingTimeConstant = 0.85;
+    const n = 40, re = new Float32Array(n), im = new Float32Array(n), re2 = new Float32Array(n), im2 = new Float32Array(n);
+    for (let k = 1; k < n; k++) { const a = Math.pow(k, -1.6); im[k] = a; re[k] = a * 0.14; }
+    this.glottal = ctx.createPeriodicWave(re, im, { disableNormalization: false });
+    for (let k = 1; k < 28; k++) { const a = Math.pow(k, -0.95) * (k % 2 ? 1 : 0.8); im2[k] = a; re2[k] = a * 0.08; }
+    this.reed = ctx.createPeriodicWave(re2, im2, { disableNormalization: false });
+    this.buildVoice(ctx);
+  },
 
-          this.reverb = ctx.createConvolver();
-          const irLen = Math.floor(ctx.sampleRate * 2.1);
-          const irBuf = ctx.createBuffer(2, irLen, ctx.sampleRate);
-          for (let ch = 0; ch < 2; ch++) {
-            const d = irBuf.getChannelData(ch);
-            let lp = 0;
-            for (let i = 0; i < irLen; i++) {
-              const t = i / ctx.sampleRate;
-              const tap = Math.abs(t - 0.012) < 0.0005 || Math.abs(t - 0.023) < 0.0005 ? 0.55 : 1.0;
-              const dec = Math.exp(-t * 2.4) * (1 - Math.exp(-t * 50));
-              lp = lp * 0.68 + (Math.random() * 2 - 1) * 0.32;
-              d[i] = lp * dec * 0.45 * tap;
-            }
-          }
-          this.reverb.buffer = irBuf;
+  slowSrc(rate, dest, depth, off) { /* modulador aleatorio continuo → parámetro */
+    const c = this.ctx, s = c.createBufferSource(); s.buffer = this.buf.slow; s.loop = true; s.playbackRate.value = rate;
+    const g = c.createGain(); g.gain.value = depth; s.connect(g); g.connect(dest);
+    s.start(0, (off != null ? off : Math.random() * 12)); return { s, g };
+  },
 
-          const wet = ctx.createGain();
-          wet.gain.value = 0.3;
+  buildVoice(ctx) {
+    const v = this.v = { busyUntil: 0, mods: [] };
+    const nat = NAT[S.natural] || NAT.natural;
+    v.src = ctx.createGain();
+    v.oscs = [0, 6, -11, 14].map((det) => { const o = ctx.createOscillator(); o.setPeriodicWave(this.glottal); o.frequency.value = 160; o.detune.value = det; o.start(); return o; });
+    v.og = v.oscs.map((o, i) => { const g = ctx.createGain(); g.gain.value = VOICES[S.voices][i]; o.connect(g); g.connect(v.src); return g; });
+    v.vib = ctx.createOscillator(); v.vib.frequency.value = 5.1; v.vibG = ctx.createGain(); v.vibG.gain.value = 0; v.vib.connect(v.vibG); v.vib.start();
+    v.oscs.forEach((o, i) => {
+      v.vibG.connect(o.detune);
+      v.mods.push(this.slowSrc(0.55 + i * 0.13, o.detune, nat.drift));
+      v.mods.push(this.slowSrc(6 + i * 1.7, o.detune, nat.jit));
+    });
+    v.drift = v.mods.filter((_, i) => i % 2 === 0); v.jit = v.mods.filter((_, i) => i % 2 === 1);
+    v.tilt = ctx.createBiquadFilter(); v.tilt.type = 'lowpass'; v.tilt.frequency.value = 2400; v.tilt.Q.value = 0.5;
+    v.hp = ctx.createBiquadFilter(); v.hp.type = 'highpass'; v.hp.frequency.value = 70;
+    v.src.connect(v.tilt);
+    v.breath = ctx.createGain(); v.breath.gain.value = 0;
+    const bs = ctx.createBufferSource(); bs.buffer = this.buf.pink; bs.loop = true; bs.start(0, 1.3);
+    const bbp = ctx.createBiquadFilter(); bbp.type = 'bandpass'; bbp.frequency.value = 1500; bbp.Q.value = 0.55;
+    bs.connect(bbp); bbp.connect(v.breath);
+    const tract = ctx.createGain(); v.tilt.connect(tract); v.breath.connect(tract);
+    v.nasal = ctx.createBiquadFilter(); v.nasal.type = 'peaking'; v.nasal.frequency.value = 880; v.nasal.Q.value = 1.6; v.nasal.gain.value = 0;
+    let node = tract; node.connect(v.nasal); node = v.nasal;
+    v.bq = [0, 1, 2, 3].map((i) => {
+      const b = ctx.createBiquadFilter(); b.type = 'peaking'; b.frequency.value = [700, 1200, 2500, 3400][i]; b.Q.value = 6; b.gain.value = 12;
+      node.connect(b); node = b;
+      v.mods.push(this.slowSrc(1.4 + i * 0.4, b.detune, i < 2 ? 14 : 8));
+      return b;
+    });
+    node.connect(v.hp);
+    v.chestLp = ctx.createBiquadFilter(); v.chestLp.type = 'lowpass'; v.chestLp.frequency.value = 260;
+    v.chest = ctx.createGain(); v.chest.gain.value = 0.55; v.src.connect(v.chestLp); v.chestLp.connect(v.chest);
+    v.pre = ctx.createGain(); v.pre.gain.value = 0.052;
+    v.hp.connect(v.pre); v.chest.connect(v.pre);
+    v.tr = ctx.createGain(); v.tr.gain.value = 1;
+    v.trL = ctx.createOscillator(); v.trL.frequency.value = 19; v.trG = ctx.createGain(); v.trG.gain.value = 0; v.trL.connect(v.trG); v.trG.connect(v.tr.gain); v.trL.start();
+    v.shim = ctx.createGain(); v.shim.gain.value = 1;
+    v.mods.push(this.slowSrc(0.9, v.shim.gain, nat.shim)); v.shimMod = v.mods[v.mods.length - 1];
+    v.env = ctx.createGain(); v.env.gain.value = 0;
+    v.pre.connect(v.tr); v.tr.connect(v.shim); v.shim.connect(v.env); v.env.connect(this.bus);
+  },
 
-          this.master.connect(comp);
-          this.master.connect(this.reverb);
-          this.reverb.connect(wet);
-          wet.connect(comp);
-          comp.connect(this.analyser);
-          this.analyser.connect(ctx.destination);
+  mapVowel(label) {
+    const s = String(label).toUpperCase();
+    if (s.includes('MMM')) return 'MMM';
+    if (s.includes('UH') || s.includes('HOO')) return 'UH';
+    if (s.includes('OO')) return 'OO';
+    if (s.includes('OH')) return 'OH';
+    if (s.includes('AH')) return 'AH';
+    if (s.includes('AY')) return 'AY';
+    if (s.includes('EE') || s.includes('I /')) return 'EE';
+    return 'AH';
+  },
 
-          const harms = 32;
-          const real = new Float32Array(harms);
-          const imag = new Float32Array(harms);
-          for (let n = 1; n < harms; n++) {
-            const r = 1 / Math.pow(n, 1.52);
-            imag[n] = r * (n === 1 ? 1.0 : 0.84);
-            real[n] = r * 0.16;
-          }
-          this.glottalWave = ctx.createPeriodicWave(real, imag, { disableNormalization: false });
+  applySettings() {
+    if (!this.ctx) return;
+    const c = this.ctx, t = c.currentTime, nat = NAT[S.natural] || NAT.natural, v = this.v;
+    this.master.gain.setTargetAtTime(S.volume, t, 0.05);
+    this.send.gain.setTargetAtTime(S.reverb, t, 0.1);
+    v.drift.forEach((m) => m.g.gain.setTargetAtTime(nat.drift, t, 0.2));
+    v.jit.forEach((m) => m.g.gain.setTargetAtTime(nat.jit, t, 0.2));
+    v.shimMod.g.gain.setTargetAtTime(nat.shim, t, 0.2);
+    v.og.forEach((g, i) => g.gain.setTargetAtTime(VOICES[S.voices][i], t, 0.25));
+  },
 
-          const nLen = Math.floor(ctx.sampleRate * 3.5);
-          this.noiseBuffer = ctx.createBuffer(1, nLen, ctx.sampleRate);
-          const nd = this.noiseBuffer.getChannelData(0);
-          let b0 = 0, b1 = 0, b2 = 0;
-          for (let i = 0; i < nLen; i++) {
-            const w = Math.random() * 2 - 1;
-            b0 = 0.99765 * b0 + w * 0.099046;
-            b1 = 0.96300 * b1 + w * 0.2965164;
-            b2 = 0.57000 * b2 + w * 1.0526913;
-            nd[i] = (b0 + b1 + b2 + w * 0.1848) * 0.11;
-          }
-        },
+  /* Canta una nota. Monofónica y legato: nunca se destruyen nodos → sin cortes. */
+  sing(o) {
+    const c = this.ensure(); if (!c || !this.v) return;
+    o = o || {};
+    const v = this.v, t = Math.max(o.when || 0, c.currentTime) + 0.01;
+    const key = this.mapVowel(o.vowel || 'AH'), F = VOWELS[key], reg = REG[this.register] || REG.medio, nat = NAT[S.natural] || NAT.natural;
+    const f0 = (o.freq || 174.61) * reg.pitch, fm = reg.formant, gs = o.gain == null ? 1 : o.gain;
+    const hold = !o.dur || !isFinite(o.dur), dur = hold ? 1e5 : o.dur;
+    const atk = o.attack || (F.pre ? 0.38 : 0.24), rel = Math.min(o.release || 0.6, dur * 0.6);
+    const cold = t > v.busyUntil + 0.6;
+    const set = (p, val, tc) => { p.cancelScheduledValues(t); if (cold) p.setValueAtTime(val, t); else p.setTargetAtTime(val, t, tc); };
 
-        mapVowel(label) {
-          const v = String(label).toUpperCase();
-          if (v.includes('MMM')) return 'MMM';
-          if (v.includes('UH') || v.includes('HOO')) return 'UH';
-          if (v.includes('OO')) return 'OO';
-          if (v.includes('OH')) return 'OH';
-          if (v.includes('AH')) return 'AH';
-          if (v.includes('AY')) return 'AY';
-          if (v.includes('EE') || v.includes('I /')) return 'EE';
-          return 'AH';
-        },
+    const gl = o.glide || 0.045;
+    F.f.forEach((f, i) => {
+      set(v.bq[i].frequency, f * fm, gl); set(v.bq[i].Q, F.q[i], gl);
+      set(v.bq[i].gain, F.g[i], gl);
+    });
+    set(v.nasal.gain, F.nasal ? -13 : 0, gl);
+    set(v.tilt.frequency, Math.max(F.bright * fm, f0 * 6), 0.08);
+    set(v.chest.gain, F.nasal ? 0.85 : 0.5, 0.1);
+    set(v.chestLp.frequency, f0 * 1.5, 0.1);
 
-        playChime(freq = 432, duration = 2.8) {
-          const ctx = this.ensureCtx();
-          if (!ctx || !this.master || !this.noiseBuffer) return;
-          const now = ctx.currentTime;
+    const scoop = o.noScoop ? 0 : 0.35 + Math.random() * 0.25;
+    v.oscs.forEach((osc, i) => {
+      const p = osc.frequency; p.cancelScheduledValues(t);
+      if (cold) { p.setValueAtTime(f0 * Math.pow(2, -scoop / 12), t); p.setTargetAtTime(f0, t + 0.02, 0.075); }
+      else p.setTargetAtTime(f0, t, o.glideTau || 0.09);
+      if (o.sigh) p.setTargetAtTime(f0 * 0.835, t + dur * 0.22, dur * 0.34);
+    });
 
-          const mallet = ctx.createBufferSource();
-          mallet.buffer = this.noiseBuffer;
-          const mF = ctx.createBiquadFilter();
-          mF.type = 'lowpass'; mF.frequency.setValueAtTime(320, now);
-          const mG = ctx.createGain();
-          mG.gain.setValueAtTime(0.001, now);
-          mG.gain.linearRampToValueAtTime(0.18, now + 0.008);
-          mG.gain.exponentialRampToValueAtTime(0.0001, now + 0.06);
-          mallet.connect(mF); mF.connect(mG); mG.connect(this.master);
-          mallet.start(now); mallet.stop(now + 0.07);
+    v.vib.frequency.setValueAtTime(nat.rate * (0.92 + Math.random() * 0.16), t);
+    v.vibG.gain.cancelScheduledValues(t);
+    if (cold) v.vibG.gain.setValueAtTime(0, t);
+    v.vibG.gain.setTargetAtTime(nat.vib * (key === 'MMM' ? 0.7 : 1) * (o.sigh ? 0.7 : 1), t + (cold ? 0.55 : 0.1), 0.55);
 
-          [
-            { mult: 1.0, amp: 0.16, dec: duration },
-            { mult: 1.0038, amp: 0.12, dec: duration * 0.94 },
-            { mult: 2.756, amp: 0.06, dec: duration * 0.65 },
-            { mult: 5.404, amp: 0.022, dec: duration * 0.4 }
-          ].forEach((p) => {
-            const osc = ctx.createOscillator();
-            const g = ctx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(freq * p.mult, now);
-            g.gain.setValueAtTime(0.0001, now);
-            g.gain.linearRampToValueAtTime(p.amp, now + 0.022);
-            g.gain.exponentialRampToValueAtTime(0.0001, now + p.dec);
-            osc.connect(g); g.connect(this.master);
-            osc.start(now); osc.stop(now + p.dec + 0.05);
-          });
-        },
+    v.trG.gain.cancelScheduledValues(t); v.trG.gain.setTargetAtTime(o.trill ? 0.5 : 0, t, 0.03);
 
-        playHumanVoice(baseFreq = 174.61, vowelInput = 'AH', duration = 4.2, opts = {}) {
-          const ctx = this.ensureCtx();
-          if (!ctx || !this.master || !this.glottalWave || !this.noiseBuffer) return;
-          this.stopVoice();
+    const bAmt = F.breath * nat.breath * (o.breathy || 1);
+    v.breath.gain.cancelScheduledValues(t);
+    if (cold) v.breath.gain.setValueAtTime(0, t);
+    v.breath.gain.setTargetAtTime(bAmt * 2.6, t, 0.025);
+    v.breath.gain.setTargetAtTime(bAmt, t + 0.14, 0.18);
+    if (o.sigh) v.breath.gain.setTargetAtTime(bAmt * 2.1, t + dur * 0.4, dur * 0.25);
 
-          const f = VOWEL_FORMANTS[this.mapVowel(vowelInput)] || VOWEL_FORMANTS.AH;
-          const reg = REGISTERS[this.register] || REGISTERS.medio;
-          const targetF = baseFreq * reg.pitch;
-          const fm = reg.formant;
-          const now = ctx.currentTime;
-          const gs = opts.gainScale || 1;
-          const onset = f.preBreath ? 0.12 : 0.0;
+    const peak = 0.9 * gs * F.level;
+    v.env.gain.cancelScheduledValues(t);
+    if (cold) v.env.gain.setValueAtTime(0, t);
+    v.env.gain.setTargetAtTime(peak, t + (F.pre ? 0.11 : 0.005), atk / 3);
+    if (o.sigh) v.env.gain.setTargetAtTime(peak * 0.42, t + dur * 0.38, dur * 0.27);
+    if (!hold) {
+      const rt = t + dur - rel;
+      v.env.gain.setTargetAtTime(0, rt, rel / 3);
+      v.breath.gain.setTargetAtTime(0, rt + rel * 0.2, rel / 3);
+      v.busyUntil = t + dur;
+    } else v.busyUntil = Infinity;
+    return t;
+  },
 
-          if (f.preBreath) {
-            const hSrc = ctx.createBufferSource();
-            hSrc.buffer = this.noiseBuffer;
-            const hBp = ctx.createBiquadFilter();
-            hBp.type = 'bandpass'; hBp.frequency.setValueAtTime(f.f2 * fm, now); hBp.Q.value = 2.0;
-            const hG = ctx.createGain();
-            hG.gain.setValueAtTime(0.0001, now);
-            hG.gain.linearRampToValueAtTime(0.2 * gs, now + 0.08);
-            hG.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
-            hSrc.connect(hBp); hBp.connect(hG); hG.connect(this.master);
-            hSrc.start(now); hSrc.stop(now + 0.3);
-          }
+  release(fade, when) {
+    if (!this.ctx || !this.v) return;
+    const v = this.v, t = Math.max(when || 0, this.ctx.currentTime), f = fade || 0.4;
+    v.env.gain.cancelScheduledValues(t); v.env.gain.setTargetAtTime(0, t, f / 3);
+    v.breath.gain.cancelScheduledValues(t); v.breath.gain.setTargetAtTime(0, t, f / 3);
+    v.trG.gain.cancelScheduledValues(t); v.trG.gain.setTargetAtTime(0, t, 0.05);
+    v.busyUntil = t + f;
+  },
+  stopVoice() { this.release(0.3); }
+};
 
-          const out = ctx.createGain();
-          out.gain.setValueAtTime(0.0001, now + onset);
-          out.gain.linearRampToValueAtTime(0.37 * gs, now + onset + 0.36);
-          out.gain.setValueAtTime(0.34 * gs, Math.max(now + onset + 0.45, now + duration - 0.65));
-          out.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+Object.assign(Engine, {
+  /* Ráfaga de ruido con envolvente suave (aire, fricativas, maraca). Nunca empieza ni termina en seco. */
+  burst(o) {
+    const c = this.ensure(); if (!c) return null;
+    const t = Math.max(o.when || 0, c.currentTime) + 0.01, dur = o.dur || 2;
+    const atk = Math.min(o.atk || 0.3, dur * 0.7), rel = Math.min(o.rel || 0.4, dur * 0.6);
+    const src = c.createBufferSource(); src.buffer = this.buf[o.buf || 'pink']; src.loop = true;
+    const nodes = [src]; let node = src;
+    (o.filters || []).forEach((f) => {
+      const b = c.createBiquadFilter(); b.type = f.type; b.Q.value = f.Q || 1;
+      b.frequency.setValueAtTime(f.f, t);
+      if (f.to) b.frequency.setTargetAtTime(f.to, t + (f.at || 0), f.tc || dur / 3);
+      node.connect(b); node = b; nodes.push(b);
+    });
+    const sh = c.createGain(); sh.gain.value = 1; node.connect(sh); nodes.push(sh);
+    let lfo = null;
+    if (o.flutter) { lfo = c.createBufferSource(); lfo.buffer = this.buf.slow; lfo.loop = true; lfo.playbackRate.value = 0.8 + Math.random() * 0.6; const lg = c.createGain(); lg.gain.value = o.flutter; lfo.connect(lg); lg.connect(sh.gain); lfo.start(t, Math.random() * 12); nodes.push(lg); }
+    const g = c.createGain(); g.gain.setValueAtTime(0, t);
+    g.gain.setTargetAtTime(o.peak || 0.15, t, atk / 3);
+    g.gain.setTargetAtTime(0, t + dur - rel, rel / 3);
+    sh.connect(g); g.connect(o.dest || this.bus); nodes.push(g);
+    const off = Math.random() * (src.buffer.duration - 0.5), endT = t + dur + rel * 1.3 + 0.1;
+    src.start(t, off); src.stop(endT); if (lfo) lfo.stop(endT);
+    const rec = { g, src, lfo, nodes };
+    this.active.add(rec);
+    src.onended = () => { this.active.delete(rec); nodes.forEach((n) => { try { n.disconnect(); } catch (_) {} }); };
+    return rec;
+  },
 
-          const osc = ctx.createOscillator();
-          osc.setPeriodicWave(this.glottalWave);
-          osc.frequency.setValueAtTime(targetF * 0.968, now + onset);
-          osc.frequency.exponentialRampToValueAtTime(targetF, now + onset + 0.2);
+  chime(freq, dur, when) { /* cuenco tibetano: parciales inarmónicos con batido lento */
+    const c = this.ensure(); if (!c) return;
+    freq = freq || 432; dur = dur || 2.8;
+    const t = Math.max(when || 0, c.currentTime) + 0.01;
+    this.burst({ when: t, dur: 0.09, peak: 0.07, atk: 0.006, rel: 0.07, buf: 'white', filters: [{ type: 'lowpass', f: 900 }] });
+    [[1, 0.17, 1], [1.0045, 0.13, 0.95], [2.71, 0.06, 0.6], [5.18, 0.022, 0.34]].forEach(([m, a, d]) => {
+      const osc = c.createOscillator(), g = c.createGain();
+      osc.type = 'sine'; osc.frequency.value = freq * m;
+      g.gain.setValueAtTime(0, t); g.gain.setTargetAtTime(a, t, 0.007); g.gain.setTargetAtTime(0, t + 0.06, (dur * d) / 4.5);
+      osc.connect(g); g.connect(this.bus); osc.start(t); osc.stop(t + dur * 2 + 0.2);
+      osc.onended = () => { try { osc.disconnect(); g.disconnect(); } catch (_) {} };
+    });
+  },
 
-          const osc2 = ctx.createOscillator();
-          osc2.setPeriodicWave(this.glottalWave);
-          osc2.frequency.setValueAtTime(targetF * 0.97, now + onset);
-          osc2.frequency.exponentialRampToValueAtTime(targetF * 1.0018, now + onset + 0.22);
+  inhale(when, dur) {
+    dur = dur || 3.8;
+    return this.burst({ when, dur, peak: 0.14, atk: dur * 0.5, rel: dur * 0.4, buf: 'pink', flutter: 0.12,
+      filters: [{ type: 'highpass', f: 220 }, { type: 'bandpass', f: 480, to: 860, tc: dur * 0.45, Q: 1.1 }] });
+  },
+  straw(when, dur) {
+    dur = dur || 4;
+    return this.burst({ when, dur, peak: 0.2, atk: 0.4, rel: dur * 0.5, buf: 'pink', flutter: 0.18, filters: [{ type: 'bandpass', f: 420, to: 360, Q: 2.4 }] });
+  },
+  sigh(when, dur) { this.sing({ when, freq: 174.61, vowel: 'AH', dur: dur || 7.5, sigh: true, gain: 0.85, breathy: 1.3 }); },
 
-          if (opts.sighDescent) {
-            osc.frequency.exponentialRampToValueAtTime(targetF * 0.83, now + duration);
-            osc2.frequency.exponentialRampToValueAtTime(targetF * 0.832, now + duration);
-          }
+  qigong(id, dur, when) {
+    dur = Math.max(2.5, dur || 4.2);
+    const nz = (peak, filters, extra) => this.burst(Object.assign({ when, dur, peak, atk: 0.45, rel: Math.min(1.1, dur * 0.3), buf: 'white', flutter: 0.14, filters }, extra));
+    if (id === 'pulmones') nz(0.2, [{ type: 'highpass', f: 3600 }, { type: 'bandpass', f: 5900, Q: 2.2 }]);
+    else if (id === 'higado') nz(0.3, [{ type: 'bandpass', f: 2250, Q: 1.5 }, { type: 'lowpass', f: 5200 }]);
+    else if (id === 'rinones') { nz(0.14, [{ type: 'bandpass', f: 520, Q: 2.4 }], { buf: 'pink' }); this.sing({ when, freq: 123.47, vowel: 'OO', dur, gain: 0.2, breathy: 2.4 }); }
+    else if (id === 'corazon-tao') { nz(0.07, [{ type: 'bandpass', f: 720, Q: 1.6 }], { buf: 'pink' }); this.sing({ when, freq: 164.81, vowel: 'AH', dur, sigh: true, gain: 0.42, breathy: 1.8 }); }
+    else if (id === 'bazo') this.sing({ when, freq: 138.59, vowel: 'OO', dur, gain: 0.72, breathy: 1.4 });
+    else { nz(0.06, [{ type: 'bandpass', f: 2150, Q: 2.6 }]); this.sing({ when, freq: 196, vowel: 'EE', dur, sigh: true, gain: 0.35, breathy: 1.6 }); }
+  },
 
-          const vib = ctx.createOscillator();
-          vib.frequency.setValueAtTime(4.85, now);
-          const vibG = ctx.createGain();
-          vibG.gain.setValueAtTime(0, now);
-          vibG.gain.linearRampToValueAtTime(targetF * 0.0072, now + 0.72);
-          vib.connect(vibG); vibG.connect(osc.frequency); vibG.connect(osc2.frequency);
+  /* corta todo lo que suene o esté programado (voz y ráfagas); no toca drone ni pulso */
+  silence(fade) {
+    if (!this.ctx) return;
+    fade = fade || 0.35; const t = this.ctx.currentTime;
+    this.release(fade);
+    this.active.forEach((r) => {
+      try { r.g.gain.cancelScheduledValues(t); r.g.gain.setTargetAtTime(0, t, fade / 4); r.src.stop(t + fade + 0.1); if (r.lfo) r.lfo.stop(t + fade + 0.1); } catch (_) {}
+    });
+  },
 
-          const drift = ctx.createOscillator();
-          drift.frequency.setValueAtTime(0.28, now);
-          const driftG = ctx.createGain(); driftG.gain.value = targetF * 0.0032;
-          drift.connect(driftG); driftG.connect(osc.frequency);
+  /* ---------- SHRUTI BOX ---------- */
+  drone: { on: false },
+  droneStart(freq, volPct) {
+    const c = this.ensure(); if (!c) return;
+    this.droneStop(true);
+    const t = c.currentTime, d = { nodes: [], oscs: [] };
+    d.master = c.createGain(); d.master.gain.setValueAtTime(0, t); d.master.gain.setTargetAtTime(this.dvol(volPct), t, 0.55);
+    d.bell = c.createGain(); d.bell.gain.value = 1;
+    this.slowSrc(0.18, d.bell.gain, 0.07);
+    const body = c.createBiquadFilter(); body.type = 'lowpass'; body.frequency.value = 1900; body.Q.value = 0.6;
+    const r1 = c.createBiquadFilter(); r1.type = 'peaking'; r1.frequency.value = 640; r1.Q.value = 1.1; r1.gain.value = 5;
+    const r2 = c.createBiquadFilter(); r2.type = 'peaking'; r2.frequency.value = 1750; r2.Q.value = 1.4; r2.gain.value = 3;
+    body.connect(r1); r1.connect(r2); r2.connect(d.bell); d.bell.connect(d.master); d.master.connect(this.bus);
+    [{ m: 1, det: -2.2, g: 0.34 }, { m: 1, det: 2.0, g: 0.34 }, { m: 1.4983, det: 0.7, g: 0.2 }, { m: 0.5, det: 0, g: 0.3 }, { m: 2, det: 1.3, g: 0.07 }].forEach((s, i) => {
+      const o = c.createOscillator(); o.setPeriodicWave(this.reed); o.frequency.value = freq * s.m; o.detune.value = s.det;
+      this.slowSrc(0.2 + i * 0.07, o.detune, 1.8 + i * 0.3);
+      const g = c.createGain(); g.gain.value = s.g; o.connect(g); g.connect(body); o.start(t); d.oscs.push({ o, m: s.m });
+    });
+    const air = c.createBufferSource(); air.buffer = this.buf.pink; air.loop = true;
+    const ab = c.createBiquadFilter(); ab.type = 'bandpass'; ab.frequency.value = 330; ab.Q.value = 1.2;
+    const ag = c.createGain(); ag.gain.value = 0.03; air.connect(ab); ab.connect(ag); ag.connect(d.master); air.start(t, 0.7); d.air = air;
+    this.drone = d; d.on = true;
+  },
+  dvol(p) { return Math.max(0.0001, (p / 100) * 0.3); },
+  droneFreq(freq) { if (!this.drone.on) return; const t = this.ctx.currentTime; this.drone.oscs.forEach((x) => x.o.frequency.setTargetAtTime(freq * x.m, t, 0.35)); },
+  droneVol(p) { if (this.drone.on) this.drone.master.gain.setTargetAtTime(this.dvol(p), this.ctx.currentTime, 0.1); },
+  droneStop(now) {
+    const d = this.drone; if (!d || !d.on || !this.ctx) return;
+    const t = this.ctx.currentTime, tc = now ? 0.04 : 0.35;
+    d.master.gain.cancelScheduledValues(t); d.master.gain.setTargetAtTime(0, t, tc);
+    const end = t + tc * 8 + 0.1;
+    d.oscs.forEach((x) => { try { x.o.stop(end); } catch (_) {} }); try { d.air.stop(end); } catch (_) {}
+    d.on = false;
+  },
 
-          const tilt = ctx.createBiquadFilter();
-          tilt.type = 'lowpass'; tilt.frequency.setValueAtTime(f.bright * fm, now);
+  /* ---------- PULSO (programado sobre el reloj de audio) ---------- */
+  rhythm: { on: false, bpm: 64, inst: 'maraca', next: 0, step: 0 },
+  rhythmStart(bpm, inst) { const c = this.ensure(); if (!c) return; Object.assign(this.rhythm, { on: true, bpm, inst, next: c.currentTime + 0.08, step: 0 }); },
+  rhythmStop() { this.rhythm.on = false; },
+  rhythmPump(ahead) {
+    const r = this.rhythm, c = this.ctx; if (!r.on || !c) return;
+    while (r.next < c.currentTime + ahead) {
+      const human = (Math.random() - 0.5) * 0.012, vel = 0.9 + Math.random() * 0.2;
+      this.hit(r.inst, Math.max(c.currentTime + 0.005, r.next + human), r.step % 4 === 0, vel);
+      r.next += 60 / r.bpm; r.step++;
+    }
+  },
+  hit(inst, t, accent, vel) {
+    const c = this.ctx;
+    if (inst === 'tambor') {
+      const jit = 1 + (Math.random() - 0.5) * 0.03, o = c.createOscillator(), g = c.createGain();
+      o.frequency.setValueAtTime((accent ? 114 : 96) * jit, t); o.frequency.setTargetAtTime(51, t, 0.045);
+      g.gain.setValueAtTime(0, t); g.gain.setTargetAtTime((accent ? 0.34 : 0.22) * vel, t, 0.003); g.gain.setTargetAtTime(0, t + 0.02, 0.09);
+      o.connect(g); g.connect(this.bus); o.start(t); o.stop(t + 0.75); o.onended = () => { try { o.disconnect(); g.disconnect(); } catch (_) {} };
+      this.burst({ when: t, dur: 0.09, peak: (accent ? 0.2 : 0.12) * vel, atk: 0.006, rel: 0.07, buf: 'pink', filters: [{ type: 'lowpass', f: 420 }] });
+      const rim = c.createOscillator(), rg = c.createGain(); rim.type = 'triangle'; rim.frequency.value = 192 * jit;
+      rg.gain.setValueAtTime(0, t); rg.gain.setTargetAtTime((accent ? 0.05 : 0.022) * vel, t, 0.002); rg.gain.setTargetAtTime(0, t + 0.012, 0.03);
+      rim.connect(rg); rg.connect(this.bus); rim.start(t); rim.stop(t + 0.3); rim.onended = () => { try { rim.disconnect(); rg.disconnect(); } catch (_) {} };
+    } else {
+      const cv = 1 + (Math.random() - 0.5) * 0.12;
+      [0, 0.03].forEach((off, i) => this.burst({ when: t + off, dur: 0.13, peak: (accent ? 0.16 : 0.1) * (i ? 0.55 : 1) * vel, atk: 0.012, rel: 0.09, buf: 'white',
+        filters: [{ type: 'bandpass', f: (i ? 3850 : 3050) * cv, Q: 1.4 }] }));
+    }
+  }
+});
 
-          const dblG = ctx.createGain(); dblG.gain.value = 0.24;
+/* Reloj compartido: Worker (no se frena en segundo plano) con respaldo en setInterval */
+const Ticker = {
+  fns: new Set(), worker: null, iv: null,
+  add(fn) { this.fns.add(fn); if (this.fns.size === 1) this.run(); },
+  del(fn) { this.fns.delete(fn); if (!this.fns.size) this.halt(); },
+  pulse() { this.fns.forEach((f) => { try { f(); } catch (e) { console.error(e); } }); },
+  run() {
+    try {
+      const url = URL.createObjectURL(new Blob(['setInterval(function(){postMessage(0)},25)'], { type: 'text/javascript' }));
+      this.worker = new Worker(url); this.worker.onmessage = () => this.pulse(); this.url = url;
+    } catch (_) { this.worker = null; this.iv = setInterval(() => this.pulse(), 25); }
+  },
+  halt() { if (this.worker) { this.worker.terminate(); this.worker = null; try { URL.revokeObjectURL(this.url); } catch (_) {} } if (this.iv) { clearInterval(this.iv); this.iv = null; } }
+};
 
-          const breath = ctx.createBufferSource();
-          breath.buffer = this.noiseBuffer; breath.loop = true;
-          const breathG = ctx.createGain(); breathG.gain.value = f.breath * 0.95;
+/* ================= REGISTRO ================= */
+const LOG_KEY = 'resonancia_vocal_sesiones_v1';
+const Log = {
+  all() { const a = LS.get(LOG_KEY, []); return Array.isArray(a) ? a : []; },
+  add(title, minutes, partial) {
+    const a = this.all(), now = Date.now();
+    a.unshift({ id: now, ts: now, title, minutes: Number(minutes) || 0.5, partial: !!partial,
+      date: new Date(now).toLocaleString('es-AR', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) });
+    LS.set(LOG_KEY, a.slice(0, 400)); this.render();
+  },
+  remove(id) { LS.set(LOG_KEY, this.all().filter((x) => x.id !== id)); this.render(); },
+  clear() { LS.del(LOG_KEY); this.render(); },
+  csv() {
+    const rows = [['fecha', 'ejercicio', 'minutos', 'completa']].concat(this.all().map((x) => [new Date(x.ts || x.id).toISOString(), x.title, x.minutes, x.partial ? 'no' : 'si']));
+    return '\ufeff' + rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
+  },
+  streak(logs) {
+    const days = new Set(logs.map((x) => new Date(x.ts || x.id).toDateString()));
+    let d = new Date(), n = 0;
+    if (!days.has(d.toDateString())) d.setDate(d.getDate() - 1);
+    while (days.has(d.toDateString())) { n++; d.setDate(d.getDate() - 1); }
+    return n;
+  },
+  showAll: false,
+  render() {
+    const logs = this.all(), total = logs.reduce((a, x) => a + (Number(x.minutes) || 0), 0);
+    $('stat-sessions').textContent = String(logs.length);
+    $('stat-minutes').textContent = String(Math.round(total));
+    $('stat-last').textContent = logs.length ? logs[0].date : 'Sin registros';
+    $('stat-streak').textContent = `${this.streak(logs)} d`;
+    const box = $('log-list');
+    if (!logs.length) box.innerHTML = '<p style="color: var(--text-muted); margin: 0;">Aún no completaste ningún ejercicio. Inicia cualquiera de los temporizadores para registrarlo.</p>';
+    else box.innerHTML = logs.slice(0, this.showAll ? 100 : 8).map((x) => `<div class="log-item">
+        <div style="min-width:0;"><strong style="display:block; font-size:0.95rem;">${esc(x.title)}${x.partial ? ' <span class="tag-partial">parcial</span>' : ''}</strong><span class="meta-line">${esc(x.date)}</span></div>
+        <div style="display:flex; align-items:center; gap:10px; flex-shrink:0;"><span class="tabular" style="font-weight:700; color: var(--accent-text);">${x.minutes} min</span>
+        <button type="button" class="btn btn-ghost btn-sm log-del" data-id="${x.id}" aria-label="Borrar esta práctica">×</button></div></div>`).join('');
+    box.querySelectorAll('.log-del').forEach((b) => b.addEventListener('click', () => Log.remove(Number(b.dataset.id))));
+    $('btn-log-more').hidden = logs.length <= 8; $('btn-log-more').textContent = this.showAll ? 'Ver menos' : `Ver más (${Math.min(100, logs.length)})`;
+    /* gráfico semanal */
+    const days = [], now = new Date(); now.setHours(0, 0, 0, 0);
+    for (let i = 6; i >= 0; i--) { const d = new Date(now); d.setDate(d.getDate() - i); days.push({ d, m: 0 }); }
+    logs.forEach((x) => { const t = new Date(x.ts || x.id); t.setHours(0, 0, 0, 0); const f = days.find((y) => y.d.getTime() === t.getTime()); if (f) f.m += Number(x.minutes) || 0; });
+    const mx = Math.max(10, ...days.map((y) => y.m));
+    $('week-chart').innerHTML = days.map((y) => `<div class="wk" title="${y.d.toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'short' })}: ${Math.round(y.m * 10) / 10} min">
+        <span class="wk-val tabular">${y.m ? Math.round(y.m) : ''}</span><div class="wk-bar" style="height:${Math.max(y.m ? 6 : 2, (y.m / mx) * 72)}px"></div><span class="wk-day">${y.d.toLocaleDateString('es-AR', { weekday: 'narrow' }).toUpperCase()}</span></div>`).join('');
+  }
+};
 
-          const tractIn = ctx.createGain();
-          let trillOsc = null;
-          if (opts.lipTrill) {
-            trillOsc = ctx.createOscillator();
-            trillOsc.frequency.setValueAtTime(19, now);
-            const tg = ctx.createGain(); tg.gain.value = 0.45;
-            trillOsc.connect(tg); tg.connect(tractIn.gain);
-            trillOsc.start(now); trillOsc.stop(now + duration + 0.05);
-          }
+/* ================= PANTALLA ENCENDIDA ================= */
+const Wake = {
+  lock: null,
+  async on() { if (!S.wake || !navigator.wakeLock || this.lock) return; try { this.lock = await navigator.wakeLock.request('screen'); this.lock.addEventListener('release', () => { this.lock = null; }); } catch (_) {} },
+  off() { try { if (this.lock) this.lock.release(); } catch (_) {} this.lock = null; }
+};
 
-          osc.connect(tilt);
-          osc2.connect(dblG); dblG.connect(tilt);
-          tilt.connect(tractIn);
-          breath.connect(breathG); breathG.connect(tractIn);
+/* ================= SESIONES (reloj único + planificador anticipado) ================= */
+const Sessions = {
+  main: null, drone: null,
+  start(s) { const slot = s.slot || 'main'; if (this[slot] && this[slot] !== s) this[slot].stop('replaced'); this[slot] = s; s.begin(); Wake.on(); this.emit(); },
+  clear(s) { const slot = s.slot || 'main'; if (this[slot] === s) this[slot] = null; if (!this.main && !this.drone) Wake.off(); this.emit(); },
+  current() { return this.main || this.drone; },
+  emit() {
+    const s = this.current(), bar = $('session-bar'); if (!bar) return;
+    if (!s) { bar.hidden = true; document.body.classList.remove('has-session-bar'); return; }
+    bar.hidden = false; document.body.classList.add('has-session-bar');
+    const i = s.info(), paused = s.state === 'paused', prep = s.state === 'prep';
+    $('sb-title').textContent = s.title;
+    $('sb-time').textContent = prep ? `Prepárate… ${s.prepLeft || ''}` : (i.remaining == null ? `${fmt(i.elapsed)} · libre` : fmt(i.remaining));
+    $('sb-pause').textContent = paused ? 'Reanudar' : 'Pausar'; $('sb-pause').hidden = prep;
+    $('sb-fill').style.width = `${Math.round((i.progress || 0) * 100)}%`;
+  }
+};
 
-          const fSway = ctx.createOscillator(); fSway.frequency.setValueAtTime(0.55, now);
-          const swayD = ctx.createGain(); swayD.gain.value = 12; fSway.connect(swayD);
-
-          [
-            { freq: f.f1 * fm, q: f.q1, g: 0.95, sway: true },
-            { freq: f.f2 * fm, q: f.q2, g: f.nasal ? 0.24 : 0.48, sway: true },
-            { freq: f.f3 * fm, q: f.q3, g: f.nasal ? 0.08 : 0.22, sway: false },
-            { freq: f.f4 * fm, q: f.q4, g: f.nasal ? 0.03 : 0.1, sway: false }
-          ].forEach((spec) => {
-            const bp = ctx.createBiquadFilter();
-            bp.type = 'bandpass'; bp.frequency.setValueAtTime(spec.freq, now); bp.Q.setValueAtTime(spec.q, now);
-            if (spec.sway) swayD.connect(bp.frequency);
-            const fg = ctx.createGain(); fg.gain.value = spec.g;
-            tractIn.connect(bp); bp.connect(fg); fg.connect(out);
-          });
-
-          const chestLp = ctx.createBiquadFilter();
-          chestLp.type = 'lowpass'; chestLp.frequency.setValueAtTime(targetF * 1.4, now);
-          const chestG = ctx.createGain(); chestG.gain.value = f.nasal ? 0.58 : 0.34;
-          osc.connect(chestLp); chestLp.connect(chestG); chestG.connect(out);
-
-          const shim = ctx.createOscillator(); shim.frequency.setValueAtTime(3.1, now);
-          const shimG = ctx.createGain(); shimG.gain.value = 0.015;
-          shim.connect(shimG); shimG.connect(out.gain);
-
-          out.connect(this.master);
-          osc.start(now + onset); osc2.start(now + onset);
-          vib.start(now); drift.start(now); breath.start(now); fSway.start(now); shim.start(now);
-
-          const stopAt = now + duration + 0.08;
-          osc.stop(stopAt); osc2.stop(stopAt); vib.stop(stopAt); drift.stop(stopAt); breath.stop(stopAt); fSway.stop(stopAt); shim.stop(stopAt);
-
-          this.voiceStop = () => {
-            try { out.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.05); } catch (_) {}
-            [osc, osc2, vib, drift, breath, fSway, shim, trillOsc].forEach((n) => {
-              if (n) { try { n.stop(ctx.currentTime + 0.1); } catch (_) {} }
-            });
-          };
-        },
-
-        stopVoice() {
-          if (this.voiceStop) { this.voiceStop(); this.voiceStop = null; }
-        },
-
-        playBreath(phase, dur = 4) {
-          const ctx = this.ensureCtx();
-          if (!ctx || !this.master || !this.noiseBuffer) return;
-          const now = ctx.currentTime;
-          if (phase === 'inhale') {
-            const src = ctx.createBufferSource(); src.buffer = this.noiseBuffer; src.loop = true;
-            const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.setValueAtTime(520, now);
-            bp.frequency.linearRampToValueAtTime(760, now + dur * 0.7); bp.Q.value = 1.8;
-            const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, now);
-            g.gain.linearRampToValueAtTime(0.16, now + dur * 0.45);
-            g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-            src.connect(bp); bp.connect(g); g.connect(this.master);
-            src.start(now); src.stop(now + dur + 0.05);
-            return;
-          }
-          if (phase === 'straw') {
-            const src = ctx.createBufferSource(); src.buffer = this.noiseBuffer; src.loop = true;
-            const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.setValueAtTime(420, now); bp.Q.value = 3.2;
-            const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, now);
-            g.gain.linearRampToValueAtTime(0.24, now + 0.3);
-            g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-            src.connect(bp); bp.connect(g); g.connect(this.master);
-            src.start(now); src.stop(now + dur + 0.05);
-            return;
-          }
-          this.playHumanVoice(174.61, 'AH', Math.min(dur, 7.5), { sighDescent: true, gainScale: 0.85 });
-        },
-
-        playQigong(id, durSec = 4.2) {
-          const ctx = this.ensureCtx();
-          if (!ctx || !this.master || !this.noiseBuffer) return;
-          this.stopVoice();
-          const now = ctx.currentTime;
-          const dur = Math.max(2.5, durSec);
-          const src = ctx.createBufferSource(); src.buffer = this.noiseBuffer; src.loop = true;
-          const env = ctx.createGain();
-          env.gain.setValueAtTime(0.0001, now);
-          env.gain.linearRampToValueAtTime(0.45, now + 0.4);
-          env.gain.setValueAtTime(0.38, now + dur - 0.9);
-          env.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-
-          if (id === 'pulmones') {
-            const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.setValueAtTime(3600, now);
-            const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.setValueAtTime(5900, now); bp.Q.value = 2.6;
-            src.connect(hp); hp.connect(bp); bp.connect(env); env.connect(this.master);
-          } else if (id === 'higado') {
-            const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.setValueAtTime(2250, now); bp.Q.value = 1.9;
-            src.connect(bp); bp.connect(env); env.connect(this.master);
-          } else if (id === 'rinones') {
-            const f1 = ctx.createBiquadFilter(); f1.type = 'bandpass'; f1.frequency.setValueAtTime(480, now); f1.Q.value = 3.5;
-            const f2 = ctx.createBiquadFilter(); f2.type = 'bandpass'; f2.frequency.setValueAtTime(1020, now); f2.Q.value = 4.0;
-            src.connect(f1); src.connect(f2); f1.connect(env); f2.connect(env); env.connect(this.master);
-          } else if (id === 'corazon-tao') {
-            const f1 = ctx.createBiquadFilter(); f1.type = 'bandpass'; f1.frequency.setValueAtTime(720, now); f1.Q.value = 2.4;
-            src.connect(f1); f1.connect(env); env.connect(this.master);
-            this.playHumanVoice(164.81, 'AH', dur, { sighDescent: true, gainScale: 0.42 });
-          } else if (id === 'bazo') {
-            this.playHumanVoice(138.59, 'OO', dur, { gainScale: 0.72 });
-            return;
-          } else {
-            const f2 = ctx.createBiquadFilter(); f2.type = 'bandpass'; f2.frequency.setValueAtTime(2150, now); f2.Q.value = 3.8;
-            src.connect(f2); f2.connect(env); env.connect(this.master);
-            this.playHumanVoice(196, 'EE', dur, { sighDescent: true, gainScale: 0.35 });
-          }
-          src.start(now); src.stop(now + dur + 0.05);
-        },
-
-        startDrone(freq, volPct) {
-          const ctx = this.ensureCtx();
-          if (!ctx || !this.master || !this.glottalWave || !this.noiseBuffer) return;
-          this.stopDrone();
-          const now = ctx.currentTime;
-          const master = ctx.createGain();
-          const vol = Math.max(0.0001, (volPct / 100) * 0.28);
-          master.gain.setValueAtTime(0.0001, now);
-          master.gain.exponentialRampToValueAtTime(vol, now + 0.85);
-
-          const body = ctx.createBiquadFilter();
-          body.type = 'lowpass'; body.frequency.setValueAtTime(620, now); body.Q.value = 0.85;
-
-          const air = ctx.createBufferSource(); air.buffer = this.noiseBuffer; air.loop = true;
-          const airBp = ctx.createBiquadFilter(); airBp.type = 'bandpass'; airBp.frequency.setValueAtTime(290, now); airBp.Q.value = 1.4;
-          const airG = ctx.createGain(); airG.gain.value = 0.03;
-          air.connect(airBp); airBp.connect(airG); airG.connect(master);
-
-          const bellows = ctx.createOscillator(); bellows.frequency.setValueAtTime(0.15, now);
-          const belG = ctx.createGain(); belG.gain.value = 0.028;
-          bellows.connect(belG); belG.connect(master.gain);
-
-          const oscs = [
-            { mult: 1.0, det: -1.6, g: 0.36 },
-            { mult: 1.0, det: 1.5, g: 0.35 },
-            { mult: 1.4983, det: 0.6, g: 0.24 },
-            { mult: 0.5, det: 0, g: 0.34 }
-          ].map((s) => {
-            const o = ctx.createOscillator();
-            o.setPeriodicWave(this.glottalWave);
-            o.frequency.setValueAtTime(freq * s.mult, now);
-            o.detune.setValueAtTime(s.det, now);
-            const g = ctx.createGain(); g.gain.value = s.g;
-            o.connect(g); g.connect(body); o.start(now);
-            return o;
-          });
-
-          body.connect(master); master.connect(this.master); air.start(now); bellows.start(now);
-          this.droneGain = master;
-          this.droneStop = () => {
-            try { master.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.14); } catch (_) {}
-            [...oscs, bellows, air].forEach((o) => { try { o.stop(ctx.currentTime + 0.25); } catch (_) {} });
-          };
-        },
-
-        setDroneVolume(volPct) {
-          if (!this.droneGain || !this.ctx) return;
-          this.droneGain.gain.setTargetAtTime(Math.max(0.0001, (volPct / 100) * 0.28), this.ctx.currentTime, 0.08);
-        },
-
-        stopDrone() {
-          if (this.droneStop) { this.droneStop(); this.droneStop = null; this.droneGain = null; }
-        },
-
-        playRhythmHit(inst = 'maraca', accent = false) {
-          const ctx = this.ensureCtx();
-          if (!ctx || !this.master || !this.noiseBuffer) return;
-          const now = ctx.currentTime;
-          if (inst === 'tambor') {
-            const jit = 1 + (Math.random() - 0.5) * 0.03;
-            const osc = ctx.createOscillator(); const g = ctx.createGain();
-            osc.frequency.setValueAtTime((accent ? 114 : 96) * jit, now);
-            osc.frequency.exponentialRampToValueAtTime(51, now + 0.15);
-            g.gain.setValueAtTime(0.0001, now);
-            g.gain.linearRampToValueAtTime(accent ? 0.34 : 0.22, now + 0.009);
-            g.gain.exponentialRampToValueAtTime(0.0001, now + 0.38);
-            osc.connect(g); g.connect(this.master);
-
-            const thump = ctx.createBufferSource(); thump.buffer = this.noiseBuffer;
-            const tLp = ctx.createBiquadFilter(); tLp.type = 'lowpass'; tLp.frequency.setValueAtTime(380, now);
-            const tG = ctx.createGain(); tG.gain.setValueAtTime(0.0001, now);
-            tG.gain.linearRampToValueAtTime(accent ? 0.22 : 0.13, now + 0.005);
-            tG.gain.exponentialRampToValueAtTime(0.0001, now + 0.055);
-            thump.connect(tLp); tLp.connect(tG); tG.connect(this.master);
-
-            const rim = ctx.createOscillator(); rim.type = 'triangle'; rim.frequency.setValueAtTime(192 * jit, now);
-            const rG = ctx.createGain(); rG.gain.setValueAtTime(0.0001, now);
-            rG.gain.linearRampToValueAtTime(accent ? 0.055 : 0.025, now + 0.006);
-            rG.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
-            rim.connect(rG); rG.connect(this.master);
-
-            osc.start(now); osc.stop(now + 0.4);
-            thump.start(now); thump.stop(now + 0.07);
-            rim.start(now); rim.stop(now + 0.16);
-            return;
-          }
-          const cutVar = 1 + (Math.random() - 0.5) * 0.12;
-          [0, 0.029].forEach((off, i) => {
-            const src = ctx.createBufferSource(); src.buffer = this.noiseBuffer;
-            const bp = ctx.createBiquadFilter(); bp.type = 'bandpass';
-            bp.frequency.setValueAtTime((i === 0 ? 3050 : 3850) * cutVar, now + off); bp.Q.value = 1.6;
-            const g = ctx.createGain();
-            const pk = (accent ? 0.16 : 0.1) * (i === 0 ? 1 : 0.55);
-            g.gain.setValueAtTime(0.0001, now + off);
-            g.gain.linearRampToValueAtTime(pk, now + off + 0.012);
-            g.gain.exponentialRampToValueAtTime(0.0001, now + off + 0.08);
-            src.connect(bp); bp.connect(g); g.connect(this.master);
-            src.start(now + off); src.stop(now + off + 0.09);
-          });
-        }
-      };
-
-      function startWaveLoop() {
-        const c1 = document.getElementById('wave-chakras');
-        const c2 = document.getElementById('wave-drone');
-        const data = new Uint8Array(128);
-        function drawCanvas(canvas, color) {
-          if (!canvas) return;
-          const ctx = canvas.getContext('2d');
-          const w = canvas.width, h = canvas.height;
-          ctx.clearRect(0, 0, w, h);
-          ctx.lineWidth = 2.2;
-          ctx.strokeStyle = color;
-          ctx.beginPath();
-          if (AudioEngine.analyser) {
-            AudioEngine.analyser.getByteTimeDomainData(data);
-            const slice = w / data.length;
-            for (let i = 0; i < data.length; i++) {
-              const y = ((data[i] / 128.0) * h) / 2;
-              if (i === 0) ctx.moveTo(0, y);
-              else ctx.lineTo(i * slice, y);
-            }
-          } else {
-            ctx.moveTo(0, h / 2); ctx.lineTo(w, h / 2);
-          }
-          ctx.stroke();
-        }
-        function tick() {
-          drawCanvas(c1, CHAKRAS[activeChakraIdx].color);
-          drawCanvas(c2, '#44c4b8');
-          requestAnimationFrame(tick);
-        }
-        requestAnimationFrame(tick);
+class Session {
+  constructor(d) { Object.assign(this, { state: 'idle', slot: 'main', elapsedMs: 0, k: 0, cycle: 0, total: 0, prepLeft: 0 }, d); this._pump = this._pump.bind(this); }
+  info(el) {
+    if (el == null) el = this.elapsed();
+    const rem = this.total > 0 ? Math.max(0, this.total - el) : null;
+    return { elapsed: el, remaining: rem, total: this.total, progress: this.total > 0 ? Math.min(1, el / this.total) : 0,
+      cycleIdx: this.cycle ? Math.floor(el / this.cycle) : 0, inCycle: this.cycle ? el % this.cycle : 0 };
+  }
+  elapsed() { return (this.state === 'run' ? this.elapsedMs + (performance.now() - this.runStart) : this.elapsedMs) / 1000; }
+  begin() {
+    this.total = this.getTotal ? this.getTotal() : 0;
+    this.cycle = this.getCycle ? this.getCycle() : 0;
+    this.k = 0; this.elapsedMs = 0; this._endCued = false; this._lastSec = -1; this._last = -1;
+    if (this.noPrep || !S.prep) { this._run(); }
+    else { this.state = 'prep'; this.prepEnd = performance.now() + S.prep * 1000; this.prepLeft = S.prep; this._lp = -1; this.set('prep'); }
+    Ticker.add(this._pump);
+  }
+  set(st) { if (this.onState) this.onState(st, this); Sessions.emit(); }
+  _run() { this.state = 'run'; this.runStart = performance.now(); this.set('run'); if (this.onStart && this.elapsedMs === 0) this.onStart(this); }
+  _pump() {
+    const now = performance.now();
+    if (this.state === 'prep') {
+      const left = this.prepEnd - now;
+      if (left <= 0) this._run();
+      else { const s = Math.ceil(left / 1000); if (s !== this._lp) { this._lp = s; this.prepLeft = s; if (this.onPrep) this.onPrep(s); Sessions.emit(); } return; }
+    }
+    if (this.state !== 'run') return;
+    const el = (this.elapsedMs + (now - this.runStart)) / 1000, ahead = document.hidden ? 3.2 : 0.3;
+    const ctxT = Engine.ctx ? Engine.ctx.currentTime : 0;
+    if (this.cycle > 0 && this.onCycle) {
+      while (this.k * this.cycle <= el + ahead && (this.total === 0 || this.k * this.cycle < this.total - 0.05)) {
+        const at = this.k * this.cycle;
+        this.onCycle(this.k, ctxT + Math.max(0, at - el), { remaining: this.total ? this.total - at : Infinity, at });
+        this.k++;
       }
+    }
+    if (this.total > 0 && !this._endCued && el + ahead >= this.total) { this._endCued = true; if (this.onEndCue) this.onEndCue(ctxT + Math.max(0, this.total - el)); }
+    const sec = Math.floor(el);
+    if (sec !== this._lastSec) { this._lastSec = sec; if (this.onTick) this.onTick(this.info(el), this); Sessions.emit(); }
+    if (this.total > 0 && el >= this.total) this._finish();
+  }
+  pause() {
+    if (this.state !== 'run') return;
+    this.elapsedMs += performance.now() - this.runStart; this.state = 'paused';
+    if (!this.keepVoice) Engine.silence(0.25); if (this.onPause) this.onPause(this); this.set('paused');
+  }
+  resume() {
+    if (this.state !== 'paused') return;
+    if (this.cycle > 0) { const c = this.cycle * 1000; this.elapsedMs = Math.floor(this.elapsedMs / c) * c; this.k = Math.round(this.elapsedMs / c); }
+    this._endCued = false; this._lastSec = -1; this.runStart = performance.now(); this.state = 'run';
+    if (this.onResume) this.onResume(this); this.set('run');
+  }
+  toggle() { if (this.state === 'run') this.pause(); else if (this.state === 'paused') this.resume(); else if (this.state === 'prep') this.stop('user'); else Sessions.start(this); }
+  stop(reason) {
+    if (this.state === 'idle' || this.state === 'done') return;
+    const el = this.elapsed(), had = this.state === 'run' || this.state === 'paused';
+    Ticker.del(this._pump); this.state = 'idle'; if (!this.keepVoice) Engine.silence(0.35);
+    if (this.onStop) this.onStop(el, reason, this);
+    if (had && S.partial && el >= 30 && reason !== 'quiet' && this.logTitle) Log.add(`${this.logTitle(el)}`, minsOf(el), true);
+    Sessions.clear(this); this.set('idle');
+  }
+  _finish() {
+    Ticker.del(this._pump); this.state = 'done';
+    const el = this.total; if (!this.keepVoice) Engine.release(0.7);
+    if (this.onDone) this.onDone(el, this);
+    if (this.logTitle) Log.add(this.logTitle(el), minsOf(el), false);
+    Sessions.clear(this); this.state = 'idle'; this.set('idle');
+  }
+  /* enlaza un botón principal: Iniciar → Pausar → Reanudar */
+  bind(btn, texts, opts) {
+    this.btn = btn; this.texts = texts;
+    if (!opts || opts.click !== false) btn.addEventListener('click', () => { Engine.unlock(); this.toggle(); });
+    const prev = this.onState;
+    this.onState = (st, s) => { this.paint(); if (prev) prev(st, s); };
+    this.paint();
+  }
+  paint() {
+    if (!this.btn) return; const t = this.texts, st = this.state;
+    const v = typeof t === 'function' ? t(st, this) : t[st === 'done' ? 'idle' : st];
+    this.btn.innerHTML = v; this.btn.setAttribute('data-state', st);
+  }
+}
 
-      // --- TEMA OSCURO / CLARO ---
-      const THEME_KEY = 'resonancia_vocal_tema_v1';
-      const btnTheme = document.getElementById('btn-theme-toggle');
-      try {
-        if (localStorage.getItem(THEME_KEY) === 'light') {
-          document.documentElement.classList.remove('dark');
-          btnTheme.textContent = 'Modo oscuro';
-        }
-      } catch (_) {}
-      btnTheme.addEventListener('click', () => {
-        const isDark = document.documentElement.classList.toggle('dark');
-        btnTheme.textContent = isDark ? 'Modo claro' : 'Modo oscuro';
-        try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch (_) {}
-      });
+/* ================= CONTROL DE TIEMPO UNIFICADO ================= */
+const DurationBoxes = [];
+function DurationBox(hostId, cfg) {
+  const host = $(hostId); host.className = 'cfg-box';
+  const mode = cfg.mode || 'linked', mult = cfg.mult || 1;
+  const saved = LS.get('rv_dur_' + cfg.key, null);
+  let minutes = saved && typeof saved.m === 'number' ? saved.m : cfg.def;
+  let reps = saved && typeof saved.r === 'number' ? saved.r : (cfg.reps ? cfg.reps.def : 1);
+  minutes = clamp(minutes, cfg.min, cfg.max);
+  const cyc = () => (typeof cfg.cycle === 'function' ? cfg.cycle() : cfg.cycle || 0);
+  const hasRep = !!cfg.reps;
+  const api = { cfg, locked: false, listeners: [] };
+  const free = (m) => cfg.free && m === 0;
+  const presetBtn = (p) => `<button type="button" class="cfg-preset-btn" data-m="${p[1]}" aria-pressed="false">${p[0]}</button>`;
+  host.innerHTML = `
+    <div class="cfg-grid ${hasRep ? 'two-col' : ''}">
+      <div>
+        <div class="cfg-head"><label for="${hostId}-min">${cfg.label}</label></div>
+        <div class="cfg-stepper">
+          <button type="button" class="cfg-step-btn" data-act="m-dec" aria-label="Disminuir ${esc(cfg.label)}">−</button>
+          <input id="${hostId}-min" type="number" inputmode="decimal" min="${cfg.min}" max="${cfg.max}" step="${cfg.step}" />
+          <button type="button" class="cfg-step-btn" data-act="m-inc" aria-label="Aumentar ${esc(cfg.label)}">+</button>
+        </div>
+        <div class="cfg-presets">${(cfg.presets || []).map(presetBtn).join('')}</div>
+      </div>
+      ${hasRep ? `<div>
+        <div class="cfg-head"><label for="${hostId}-rep">${cfg.reps.label}</label></div>
+        <div class="cfg-stepper">
+          <button type="button" class="cfg-step-btn" data-act="r-dec" aria-label="Disminuir ${esc(cfg.reps.label)}">−</button>
+          <input id="${hostId}-rep" type="number" inputmode="numeric" min="${cfg.reps.min}" max="${cfg.reps.max}" step="1" />
+          <button type="button" class="cfg-step-btn" data-act="r-inc" aria-label="Aumentar ${esc(cfg.reps.label)}">+</button>
+        </div>
+        <div class="cfg-presets">${(cfg.reps.presets || []).map((r) => `<button type="button" class="cfg-preset-btn" data-r="${r}" aria-pressed="false">${r}x</button>`).join('')}</div>
+      </div>` : ''}
+    </div>
+    <p class="cfg-total" id="${hostId}-total" aria-live="polite"></p>`;
+  const mi = $(`${hostId}-min`), ri = hasRep ? $(`${hostId}-rep`) : null, tot = $(`${hostId}-total`);
 
-      // --- REGISTRO LOCAL ---
-      const STORAGE_KEY = 'resonancia_vocal_sesiones_v1';
-      function loadLogs() {
-        try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (_) { return []; }
-      }
-      function saveLog(title, minutes) {
-        const logs = loadLogs();
-        logs.unshift({
-          id: Date.now(),
-          title,
-          minutes: Number(minutes) || 1,
-          date: new Date().toLocaleString('es-ES', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })
-        });
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(logs.slice(0, 40))); } catch (_) {}
-        renderLogs();
-      }
-      function escapeHtml(str) {
-        return String(str).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-      }
-      function renderLogs() {
-        const logs = loadLogs();
-        const totalMin = logs.reduce((acc, item) => acc + (Number(item.minutes) || 0), 0);
-        document.getElementById('stat-sessions').textContent = String(logs.length);
-        document.getElementById('stat-minutes').textContent = String(Math.round(totalMin));
-        document.getElementById('stat-last').textContent = logs.length ? logs[0].date : 'Sin registros';
-        const container = document.getElementById('log-list');
-        if (!logs.length) {
-          container.innerHTML = '<p style="color: var(--text-muted); margin: 0;">Aún no completaste ningún ejercicio. Inicia cualquiera de los temporizadores para registrarlo.</p>';
-          return;
-        }
-        container.innerHTML = logs.slice(0, 8).map((item) =>
-          `<div class="log-item">
-            <div><strong style="display:block; font-size:0.95rem;">${escapeHtml(item.title)}</strong><span class="meta-line">${escapeHtml(item.date)}</span></div>
-            <span class="tabular" style="font-weight:700; color: var(--accent-text);">${item.minutes} min</span>
-          </div>`
-        ).join('');
-      }
-      function formatTime(sec) {
-        const s = Math.max(0, Math.floor(sec));
-        return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
-      }
+  api.totalSec = () => (cfg.totalFn ? cfg.totalFn(minutes, reps) : mode === 'compound' ? Math.round(minutes * 60 * reps * mult) : Math.round(minutes * 60));
+  const rd = cfg.repDiv || 1;
+  const derive = () => { if (mode === 'linked' && hasRep && cyc() > 0) reps = clamp(Math.ceil((minutes * 60) / (cyc() * rd)), cfg.reps.min, cfg.reps.max); };
+  function paint() {
+    mi.value = String(minutes); if (ri) ri.value = String(reps);
+    host.querySelectorAll('[data-m]').forEach((b) => b.setAttribute('aria-pressed', String(Math.abs(minutes - Number(b.dataset.m)) < 0.005)));
+    host.querySelectorAll('[data-r]').forEach((b) => b.setAttribute('aria-pressed', String(reps === Number(b.dataset.r))));
+    const sec = api.totalSec();
+    tot.textContent = free(minutes) ? 'Duración: libre (sin límite, tú decides cuándo terminar).' :
+      mode === 'compound' ? `Total de la práctica: ${fmt(sec)} (${Math.round((sec / 60) * 10) / 10} min)` :
+      `Duración: ${fmt(sec)}${mode === 'linked' && hasRep && cyc() ? (rd > 1 ? ` · ${Math.ceil(sec / cyc())} exhalaciones de ${Math.round(cyc() * 10) / 10} s` : ` · ${reps} ciclo${reps === 1 ? '' : 's'} de ${Math.round(cyc() * 10) / 10} s`) : ''}`;
+    LS.set('rv_dur_' + cfg.key, { m: minutes, r: reps });
+  }
+  function emit() { api.listeners.forEach((f) => f(api.state())); }
+  function setMin(v, fire) { minutes = r2(clamp(v, cfg.min, cfg.max)); derive(); paint(); if (fire !== false) emit(); }
+  function setRep(v, fire) {
+    reps = Math.round(clamp(v, cfg.reps.min, cfg.reps.max));
+    if (mode === 'linked' && cyc() > 0) minutes = r2(clamp((reps * rd * cyc()) / 60, cfg.min, cfg.max));
+    paint(); if (fire !== false) emit();
+  }
+  api.state = () => ({ minutes, reps, totalSec: api.totalSec(), free: free(minutes) });
+  api.on = (f) => { api.listeners.push(f); return api; };
+  api.set = (m, r, fire) => { if (typeof r === 'number' && hasRep) { reps = Math.round(clamp(r, cfg.reps.min, cfg.reps.max)); } setMin(m, fire); };
+  api.setTotal = (m) => { if (mode === 'compound') setMin(m / (reps * mult)); else setMin(m); };
+  api.refresh = () => { derive(); paint(); emit(); };
+  api.lock = (b) => { api.locked = b; host.querySelectorAll('button, input').forEach((el) => { el.disabled = b; }); };
 
-      // --- CONTROL REUTILIZABLE DE TIEMPO Y REPETICIONES ---
-      function initConfigBox(hostId, cfg) {
-        const host = document.getElementById(hostId);
-        host.className = 'cfg-box';
-        const hasRep = typeof cfg.reps === 'number' && typeof cfg.onRep === 'function';
-        let curMin = cfg.minutes;
-        let curRep = cfg.reps || 1;
-        const minPresetsHtml = (cfg.minPresets || []).map((p) =>
-          `<button type="button" class="cfg-preset-btn" data-m="${p.val}" aria-pressed="${Math.abs(curMin - p.val) < 0.01}">${p.lbl}</button>`
-        ).join('');
-        const repPresetsHtml = hasRep ? (cfg.repPresets || []).map((r) =>
-          `<button type="button" class="cfg-preset-btn" data-r="${r}" aria-pressed="${curRep === r}">${r}x</button>`
-        ).join('') : '';
+  host.querySelector('[data-act="m-dec"]').addEventListener('click', () => setMin(minutes - cfg.step));
+  host.querySelector('[data-act="m-inc"]').addEventListener('click', () => setMin(minutes + cfg.step));
+  host.querySelectorAll('[data-m]').forEach((b) => b.addEventListener('click', () => setMin(Number(b.dataset.m))));
+  mi.addEventListener('input', () => { const p = Number(String(mi.value).replace(',', '.')); if (!Number.isNaN(p) && mi.value !== '' && p >= cfg.min && p <= cfg.max) { minutes = r2(p); derive(); if (ri) ri.value = String(reps); tot.textContent = ''; paint(); emit(); } });
+  mi.addEventListener('blur', () => { const p = Number(String(mi.value).replace(',', '.')); setMin(Number.isNaN(p) ? minutes : p); });
+  if (hasRep) {
+    host.querySelector('[data-act="r-dec"]').addEventListener('click', () => setRep(reps - 1));
+    host.querySelector('[data-act="r-inc"]').addEventListener('click', () => setRep(reps + 1));
+    host.querySelectorAll('[data-r]').forEach((b) => b.addEventListener('click', () => setRep(Number(b.dataset.r))));
+    ri.addEventListener('blur', () => { const p = Math.round(Number(ri.value)); setRep(Number.isNaN(p) ? reps : p); });
+  }
+  derive(); paint(); DurationBoxes.push(api); return api;
+}
+const PRESETS = [['1m', 1], ['2m', 2], ['3m', 3], ['5m', 5], ['10m', 10], ['15m', 15], ['20m', 20], ['30m', 30]];
+const MAXMIN = 120;
 
-        host.innerHTML = `
-          <div class="cfg-grid ${hasRep ? 'two-col' : ''}">
-            <div>
-              <div class="cfg-head"><label for="${hostId}-min">${cfg.minLabel || 'Tiempo (min)'}</label></div>
-              <div class="cfg-stepper">
-                <button type="button" class="cfg-step-btn" data-act="m-dec" aria-label="Disminuir ${cfg.minLabel || 'Tiempo'}">−</button>
-                <input id="${hostId}-min" type="number" inputmode="decimal" min="${cfg.minMin}" max="${cfg.maxMin}" step="${cfg.stepMin}" value="${curMin}" />
-                <button type="button" class="cfg-step-btn" data-act="m-inc" aria-label="Aumentar ${cfg.minLabel || 'Tiempo'}">+</button>
-              </div>
-              ${minPresetsHtml ? `<div class="cfg-presets">${minPresetsHtml}</div>` : ''}
-            </div>
-            ${hasRep ? `
-            <div>
-              <div class="cfg-head"><label for="${hostId}-rep">${cfg.repLabel || 'Repeticiones'}</label></div>
-              <div class="cfg-stepper">
-                <button type="button" class="cfg-step-btn" data-act="r-dec" aria-label="Disminuir ${cfg.repLabel || 'Repeticiones'}">−</button>
-                <input id="${hostId}-rep" type="number" inputmode="numeric" min="${cfg.minRep}" max="${cfg.maxRep}" step="1" value="${curRep}" />
-                <button type="button" class="cfg-step-btn" data-act="r-inc" aria-label="Aumentar ${cfg.repLabel || 'Repeticiones'}">+</button>
-              </div>
-              ${repPresetsHtml ? `<div class="cfg-presets">${repPresetsHtml}</div>` : ''}
-            </div>` : ''}
-          </div>
-        `;
+/* barra de sesión flotante + atajos de teclado */
+$('sb-pause').addEventListener('click', () => { const s = Sessions.current(); if (s) s.toggle(); });
+$('sb-stop').addEventListener('click', () => { const s = Sessions.current(); if (s) s.stop('user'); });
+document.addEventListener('keydown', (e) => {
+  const s = Sessions.current(); if (!s) return;
+  const tg = e.target && e.target.tagName;
+  if (e.key === 'Escape') { s.stop('user'); return; }
+  if (e.key === ' ' && !/^(INPUT|TEXTAREA|SELECT|BUTTON|A)$/.test(tg || '')) { e.preventDefault(); s.toggle(); }
+});
+document.addEventListener('visibilitychange', () => { if (!document.hidden && Engine.ctx && Engine.ctx.state === 'suspended' && Sessions.current()) Engine.ctx.resume(); });
 
-        const minInp = document.getElementById(`${hostId}-min`);
-        const repInp = hasRep ? document.getElementById(`${hostId}-rep`) : null;
+/* ================= EJERCICIOS 1 – 5 ================= */
+function guard(sess, ...boxes) { const prev = sess.onState; sess.onState = (st, s) => { boxes.forEach((b) => b.lock(st !== 'idle')); if (prev) prev(st, s); }; }
+const TXT = { idle: 'Iniciar', prep: 'Cancelar', run: 'Pausar', paused: 'Reanudar' };
 
-        function syncButtons() {
-          host.querySelectorAll('[data-m]').forEach((b) => b.setAttribute('aria-pressed', String(Math.abs(curMin - Number(b.dataset.m)) < 0.01)));
-          if (hasRep) host.querySelectorAll('[data-r]').forEach((b) => b.setAttribute('aria-pressed', String(curRep === Number(b.dataset.r))));
-        }
+/* --- EJERCICIO 1: chequeo inicial --- */
+const tension = $('tension-slider');
+tension.addEventListener('input', () => { $('tension-val').textContent = tension.value; });
+let voiceGuide = true;
+const orb = $('intro-orb');
+const box1 = DurationBox('cfg-ex1', { key: 'ex1', label: 'Duración (minutos)', min: 0.2, max: MAXMIN, step: 0.5, def: 1, presets: PRESETS, mode: 'linked', cycle: 12,
+  reps: { label: 'Repeticiones (ciclos)', min: 1, max: 600, def: 5, presets: [3, 5, 10, 15] } });
+function introPaint(i, st) {
+  const total = box1.state().totalSec, reps = box1.state().reps;
+  if (st === 'idle' || !i) {
+    orb.className = 'breath-orb'; $('intro-phase-label').textContent = 'Listo'; $('intro-timer').textContent = fmt(total); $('intro-cycle-label').textContent = `Ciclo 0/${reps}`; return;
+  }
+  const inhale = i.inCycle < 4;
+  orb.className = 'breath-orb ' + (st === 'paused' ? '' : inhale ? 'inhale' : 'exhale');
+  $('intro-phase-label').textContent = st === 'paused' ? 'En pausa' : inhale ? 'Inhala nariz' : 'Exhala Ahhh';
+  $('intro-timer').textContent = fmt(i.remaining);
+  $('intro-cycle-label').textContent = `Ciclo ${Math.min(reps, i.cycleIdx + 1)}/${reps}`;
+  $('intro-instruction').textContent = inhale ? 'Inhala lento por la nariz expandiendo el abdomen (4 s).' : 'Suelta un suspiro sonoro largo y sin esfuerzo (8 s).';
+}
+const s1 = new Session({
+  title: 'Chequeo inicial', getTotal: () => box1.state().totalSec, getCycle: () => 12,
+  onStart() { Engine.chime(432, 1.6); },
+  onCycle(k, when, i) { Engine.inhale(when, 3.8); if (voiceGuide && i.remaining > 4.8) Engine.sigh(when + 4, Math.min(7.6, i.remaining - 4.4)); },
+  onEndCue(when) { if (S.endChime) Engine.chime(528, 2.6, when); },
+  onTick(i, s) { introPaint(i, s.state); },
+  onState(st) { if (st === 'paused') introPaint(s1.info(), st); if (st === 'idle') introPaint(null, 'idle'); },
+  onDone() { $('intro-phase-label').textContent = 'Completado'; },
+  logTitle: (el) => `Chequeo inicial (${Math.ceil(el / 12)} ciclos · ${minsOf(el)} min · tensión ${tension.value}/10)`
+});
+guard(s1, box1); s1.bind($('btn-intro-toggle'), TXT);
+box1.on(() => { if (s1.state === 'idle') introPaint(null, 'idle'); }); introPaint(null, 'idle');
+$('btn-intro-voice').addEventListener('click', (e) => { voiceGuide = !voiceGuide; e.currentTarget.setAttribute('aria-pressed', String(voiceGuide)); e.currentTarget.textContent = voiceGuide ? 'Guía vocal: Sí' : 'Guía vocal: No'; });
+$('btn-intro-sigh').addEventListener('click', () => { Engine.unlock(); Engine.sigh(0, 6); });
+$('btn-intro-reset').addEventListener('click', () => { s1.stop('quiet'); $('intro-instruction').textContent = 'Configura los minutos o la cantidad de ciclos de respiración (12 s cada uno) y pulsa Iniciar.'; introPaint(null, 'idle'); });
 
-        function setMin(v, fire = true) {
-          curMin = Math.round(Math.min(cfg.maxMin, Math.max(cfg.minMin, v)) * 100) / 100;
-          minInp.value = String(curMin);
-          syncButtons();
-          if (fire) cfg.onMin(curMin);
-        }
+/* --- EJERCICIO 2: frecuencia + intención --- */
+let intent = 'Calma profunda', timbre = 'MMM', toneOn = false;
+const box2 = DurationBox('cfg-ex2', { key: 'ex2', label: 'Duración (minutos)', min: 0.2, max: MAXMIN, step: 0.5, def: 1, presets: PRESETS, mode: 'linked', cycle: 12,
+  reps: { label: 'Repeticiones (ciclos)', min: 1, max: 600, def: 5, presets: [3, 5, 8, 12] } });
+const tone2 = $('btn-science-tone');
+function toneStop() { if (toneOn) { toneOn = false; tone2.setAttribute('aria-pressed', 'false'); tone2.textContent = 'Escuchar voz guía 175 Hz'; Engine.release(0.5); } }
+function sciPaint(i, st) {
+  const reps = box2.state().reps, total = box2.state().totalSec;
+  if (st === 'idle' || !i) { $('science-clock').textContent = fmt(total); $('science-progress').style.width = '0%'; $('science-phase-name').textContent = 'Esperando inicio'; $('science-status').textContent = `Ciclo 0 de ${reps} · Intención activa: ${intent}`; return; }
+  $('science-clock').textContent = fmt(i.remaining); $('science-progress').style.width = `${i.progress * 100}%`;
+  $('science-phase-name').textContent = st === 'paused' ? 'En pausa' : i.inCycle < 4 ? 'Inhalación nasal (4s)' : `Voz guía ${timbre === 'MMM' ? 'Mmm' : 'Ahh'} (${intent})`;
+  $('science-status').textContent = `Ciclo ${Math.min(reps, i.cycleIdx + 1)} de ${reps} · Intención: ${intent}`;
+}
+const s2 = new Session({
+  title: 'Frecuencia + Intención', getTotal: () => box2.state().totalSec, getCycle: () => 12,
+  onStart() { toneStop(); Engine.chime(396, 1.6); },
+  onCycle(k, when, i) { Engine.inhale(when, 3.6); if (i.remaining > 4.8) Engine.sing({ when: when + 4, freq: 174.61, vowel: timbre, dur: Math.min(7.6, i.remaining - 4.3) }); },
+  onEndCue(when) { if (S.endChime) Engine.chime(528, 2.6, when); },
+  onTick(i, s) { sciPaint(i, s.state); },
+  onState(st) { if (st === 'paused') sciPaint(s2.info(), st); if (st === 'idle') sciPaint(null, 'idle'); },
+  onDone() { $('science-phase-name').textContent = 'Práctica completada'; $('science-clock').textContent = '00:00'; },
+  logTitle: (el) => `Frecuencia + Intención (${intent} · ${Math.ceil(el / 12)} ciclos · ${minsOf(el)} min)`
+});
+guard(s2, box2); s2.bind($('btn-science-toggle'), (st, s) => (st === 'idle' ? `Iniciar (${box2.state().reps} ciclos)` : TXT[st]));
+box2.on(() => { if (s2.state === 'idle') { sciPaint(null, 'idle'); s2.paint(); } }); sciPaint(null, 'idle');
+document.querySelectorAll('#intent-group button').forEach((b) => b.addEventListener('click', () => {
+  document.querySelectorAll('#intent-group button').forEach((x) => x.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', 'true');
+  intent = b.dataset.intent; if (s2.state === 'idle') sciPaint(null, 'idle');
+}));
+document.querySelectorAll('#science-timbre-group button').forEach((b) => b.addEventListener('click', () => {
+  document.querySelectorAll('#science-timbre-group button').forEach((x) => x.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', 'true'); timbre = b.dataset.timbre;
+}));
+tone2.addEventListener('click', () => {
+  Engine.unlock();
+  if (toneOn) { toneStop(); return; }
+  toneOn = true; tone2.setAttribute('aria-pressed', 'true'); tone2.textContent = 'Detener voz guía';
+  Engine.sing({ freq: 174.61, vowel: timbre, dur: 0 });
+});
 
-        function setRep(v, fire = true) {
-          if (!hasRep) return;
-          curRep = Math.round(Math.min(cfg.maxRep, Math.max(cfg.minRep, v)));
-          repInp.value = String(curRep);
-          syncButtons();
-          if (fire) cfg.onRep(curRep);
-        }
+/* --- EJERCICIO 3: esparcido (miel tibia) --- */
+const spreadSteps = [
+  '1. Cierra los labios con suavidad, separa levemente los dientes y deja caer la lengua relajada.',
+  '2. Inhala profundo por la nariz llevando el aire hacia la parte baja de las costillas.',
+  '3. Emite un zumbido continuo ("Mmm") imaginando miel tibia deslizándose por dentro.',
+  '4. Dirige esa vibración cálida hacia la zona elegida hasta sentir que la rigidez se ablanda.'
+];
+let spreadIdx = 0, spreadDone = 0;
+const zoneSel = $('spread-zone');
+const box3 = DurationBox('cfg-ex3', { key: 'ex3', label: 'Tiempo (minutos)', min: 0.2, max: MAXMIN, step: 0.5, def: 1.5, presets: PRESETS, mode: 'linked', cycle: 15,
+  reps: { label: 'Repeticiones (zumbidos)', min: 1, max: 480, def: 6, presets: [4, 6, 10, 15] } });
+function renderSpread() { $('spread-step-num').textContent = `Paso ${spreadIdx + 1} de 4`; $('spread-zone-label').textContent = zoneSel.value; $('spread-step-text').textContent = spreadSteps[spreadIdx]; }
+function spreadGoal() { $('spread-goal-lbl').textContent = String(box3.state().reps); }
+const s3 = new Session({
+  title: 'Esparcido (zumbido)', getTotal: () => box3.state().totalSec, getCycle: () => 15,
+  onStart() { $('spread-timer-status').textContent = `Esparciendo en: ${zoneSel.value}`; },
+  onCycle(k, when, i) { Engine.inhale(when, 3.6); if (i.remaining > 4.8) Engine.sing({ when: when + 4, freq: 164.81, vowel: 'MMM', dur: Math.min(8, i.remaining - 4.3) }); },
+  onEndCue(when) { if (S.endChime) Engine.chime(528, 2.4, when); },
+  onTick(i) { $('spread-clock').textContent = fmt(i.remaining); },
+  onState(st) { if (st === 'idle') { $('spread-clock').textContent = fmt(box3.state().totalSec); $('spread-timer-status').textContent = 'Listo para practicar'; } if (st === 'paused') $('spread-timer-status').textContent = 'En pausa'; },
+  onDone() { $('spread-timer-status').textContent = 'Completado. Observa la sensación en la zona.'; },
+  logTitle: (el) => `Zumbido del esparcido (${zoneSel.value} · ${Math.ceil(el / 15)}x · ${minsOf(el)} min)`
+});
+guard(s3, box3); s3.bind($('btn-spread-timer'), TXT);
+box3.on(() => { spreadGoal(); if (s3.state === 'idle') $('spread-clock').textContent = fmt(box3.state().totalSec); });
+spreadGoal(); $('spread-clock').textContent = fmt(box3.state().totalSec); renderSpread();
+zoneSel.addEventListener('change', renderSpread);
+$('btn-spread-next').addEventListener('click', () => { spreadIdx = (spreadIdx + 1) % 4; renderSpread(); });
+$('btn-spread-prev').addEventListener('click', () => { spreadIdx = (spreadIdx + 3) % 4; renderSpread(); });
+$('btn-spread-hum').addEventListener('click', () => {
+  Engine.unlock(); Engine.sing({ freq: 164.81, vowel: 'MMM', dur: 5 });
+  spreadDone++; $('spread-done-lbl').textContent = String(spreadDone);
+  if (spreadDone === box3.state().reps) { Engine.chime(528, 2, Engine.ctx.currentTime + 5.2); Log.add(`Esparcido en ${zoneSel.value} (${spreadDone} zumbidos)`, minsOf(spreadDone * 15)); }
+});
 
-        host.querySelector('[data-act="m-dec"]').addEventListener('click', () => setMin(curMin - cfg.stepMin));
-        host.querySelector('[data-act="m-inc"]').addEventListener('click', () => setMin(curMin + cfg.stepMin));
-        minInp.addEventListener('input', () => {
-          const p = Number(String(minInp.value).replace(',', '.'));
-          if (!Number.isNaN(p) && p >= cfg.minMin && p <= cfg.maxMin) {
-            curMin = Math.round(p * 100) / 100;
-            syncButtons();
-            cfg.onMin(curMin);
-          }
-        });
-        minInp.addEventListener('blur', () => {
-          const p = Number(String(minInp.value).replace(',', '.'));
-          setMin(Number.isNaN(p) ? curMin : p, true);
-        });
-        host.querySelectorAll('[data-m]').forEach((b) => b.addEventListener('click', () => setMin(Number(b.dataset.m))));
+/* --- EJERCICIO 4: micro-hum / pajilla --- */
+let discMode = 'microhum', discCount = 0, discCue = false;
+const box4 = DurationBox('cfg-ex4', { key: 'ex4', label: 'Tiempo (minutos)', min: 0.2, max: MAXMIN, step: 0.5, def: 1, presets: PRESETS, mode: 'linked', cycle: 12,
+  reps: { label: 'Meta de repeticiones', min: 1, max: 600, def: 5, presets: [3, 5, 8, 12] } });
+function discSample(when, dur) {
+  if (discMode === 'straw') Engine.straw(when, dur || 4);
+  else Engine.sing({ when, freq: 155.56, vowel: 'MMM', dur: dur || 3.5, gain: 0.45 });
+}
+const s4 = new Session({
+  title: 'Micro-hum / pajilla', getTotal: () => box4.state().totalSec, getCycle: () => 12,
+  onCycle(k, when, i) { if (discCue && i.remaining > 4.8) discSample(when + 4, Math.min(5, i.remaining - 4.3)); },
+  onEndCue(when) { if (S.endChime) Engine.chime(440, 1.8, when); },
+  onTick(i) { const c = $('discrete-clock'); if (c) c.textContent = fmt(i.remaining); },
+  onDone() { $('discrete-feedback').textContent = 'Práctica completada y guardada.'; },
+  logTitle: (el) => `Práctica discreta · ${discMode === 'straw' ? 'pajilla' : 'micro-hum'} (${minsOf(el)} min)`
+});
+guard(s4, box4);
+s4.bind($('btn-discrete-timer'), (st, s) => {
+  const t = st === 'idle' ? fmt(box4.state().totalSec) : fmt(s.info().remaining == null ? 0 : s.info().remaining);
+  return `${st === 'idle' ? 'Cronómetro' : TXT[st]} <span id="discrete-clock" class="tabular">${t}</span>`;
+});
+box4.on(() => { $('discrete-goal-lbl').textContent = String(box4.state().reps); if (s4.state === 'idle') s4.paint(); });
+$('discrete-goal-lbl').textContent = String(box4.state().reps);
+$('mode-microhum').addEventListener('click', () => { discMode = 'microhum'; $('mode-microhum').setAttribute('aria-pressed', 'true'); $('mode-straw').setAttribute('aria-pressed', 'false'); $('discrete-guide').textContent = 'Relaja la mandíbula por dentro, mantén labios suaves y exhala con una vibración mínima perceptible solo por ti.'; });
+$('mode-straw').addEventListener('click', () => { discMode = 'straw'; $('mode-microhum').setAttribute('aria-pressed', 'false'); $('mode-straw').setAttribute('aria-pressed', 'true'); $('discrete-guide').textContent = 'Forma un círculo pequeño con los labios como una pajilla y exhala lento en sonido "ooh" o "vu" sin volumen audible.'; });
+$('btn-discrete-cue').addEventListener('click', (e) => { discCue = !discCue; e.currentTarget.setAttribute('aria-pressed', String(discCue)); e.currentTarget.textContent = discCue ? 'Aviso sonoro: Sí' : 'Aviso sonoro: No'; });
+$('btn-discrete-sample').addEventListener('click', () => { Engine.unlock(); discSample(0, 4); });
+$('btn-discrete-rep').addEventListener('click', () => {
+  Engine.unlock(); discCount++; $('discrete-count').textContent = String(discCount); discSample(0, 3.5);
+  if (discCount === box4.state().reps) {
+    $('discrete-feedback').textContent = `Meta de ${discCount} exhalaciones completada y guardada.`;
+    Engine.chime(440, 1.6, Engine.ctx.currentTime + 3.8); Log.add(`Micro-hum / pajilla discreta (${discCount} exhalaciones)`, minsOf(discCount * 12));
+  }
+});
+$('btn-discrete-reset').addEventListener('click', () => { discCount = 0; s4.stop('quiet'); $('discrete-count').textContent = '0'; $('discrete-feedback').textContent = 'Elige contar exhalaciones o usar el cronómetro silencioso.'; s4.paint(); });
 
-        if (hasRep) {
-          host.querySelector('[data-act="r-dec"]').addEventListener('click', () => setRep(curRep - 1));
-          host.querySelector('[data-act="r-inc"]').addEventListener('click', () => setRep(curRep + 1));
-          repInp.addEventListener('input', () => {
-            const p = Math.round(Number(repInp.value));
-            if (!Number.isNaN(p) && p >= cfg.minRep && p <= cfg.maxRep) {
-              curRep = p;
-              syncButtons();
-              cfg.onRep(curRep);
-            }
-          });
-          repInp.addEventListener('blur', () => {
-            const p = Math.round(Number(repInp.value));
-            setRep(Number.isNaN(p) ? curRep : p, true);
-          });
-          host.querySelectorAll('[data-r]').forEach((b) => b.addEventListener('click', () => setRep(Number(b.dataset.r))));
-        }
+/* --- EJERCICIO 5: protocolo Takeuta (zumbido + silencio) --- */
+const box5 = DurationBox('cfg-ex5', { key: 'ex5', label: 'Minutos por fase', min: 0.5, max: 60, step: 0.5, def: 5, presets: [['1m', 1], ['3m', 3], ['5m', 5], ['10m', 10], ['15m', 15]], mode: 'compound', mult: 2,
+  reps: { label: 'Repeticiones (rondas)', min: 1, max: 12, def: 1, presets: [1, 2, 3] } });
+function takPaint(i, st) {
+  const rounds = box5.state().reps, ph = box5.state().minutes * 60;
+  if (st === 'idle' || !i) { $('takeuta-round-lbl').textContent = `Ronda 1 de ${rounds}`; $('takeuta-phase').textContent = 'Fase 1: Zumbido enfocado'; $('takeuta-clock').textContent = fmt(ph); $('takeuta-progress').style.width = '0%'; return; }
+  const idx = i.cycleIdx, hum = idx % 2 === 0;
+  $('takeuta-round-lbl').textContent = `Ronda ${Math.min(rounds, Math.floor(idx / 2) + 1)} de ${rounds}`;
+  $('takeuta-phase').textContent = st === 'paused' ? 'En pausa' : hum ? 'Fase 1: Zumbido enfocado' : 'Fase 2: Silencio absoluto';
+  $('takeuta-clock').textContent = fmt(ph - i.inCycle); $('takeuta-progress').style.width = `${i.progress * 100}%`;
+  $('takeuta-tip').textContent = hum ? 'Zumbido continuo y suave, con los labios cerrados y la mandíbula suelta.' : 'Permanece inmóvil en silencio observando cómo se asientan las vibraciones.';
+}
+const s5 = new Session({
+  title: 'Protocolo Takeuta', getTotal: () => box5.state().totalSec, getCycle: () => box5.state().minutes * 60,
+  onCycle(k, when) { Engine.chime(k % 2 ? 528 : 432, k % 2 ? 2.8 : 2.4, when); },
+  onEndCue(when) { if (S.endChime) Engine.chime(639, 3, when); },
+  onTick(i, s) { takPaint(i, s.state); },
+  onState(st) {
+    $('btn-takeuta-stop').disabled = st === 'idle';
+    if (st === 'paused') takPaint(s5.info(), st); if (st === 'idle') takPaint(null, 'idle');
+  },
+  onDone() { $('takeuta-phase').textContent = 'Protocolo completado'; },
+  logTitle: (el) => { const m = box5.state().minutes; return `Protocolo Takeuta (${box5.state().reps}x ${m}'+${m}' · ${minsOf(el)} min)`; }
+});
+guard(s5, box5); s5.bind($('btn-takeuta-start'), { idle: 'Iniciar protocolo', prep: 'Cancelar', run: 'Pausar', paused: 'Reanudar' });
+$('btn-takeuta-stop').addEventListener('click', () => s5.stop('user'));
+box5.on(() => { if (s5.state === 'idle') takPaint(null, 'idle'); }); takPaint(null, 'idle');
 
-        return {
-          update(m, r) {
-            if (typeof m === 'number') setMin(m, false);
-            if (hasRep && typeof r === 'number') setRep(r, false);
-          },
-          setDisabled(d) {
-            host.querySelectorAll('button, input').forEach((el) => { el.disabled = d; });
-          }
-        };
-      }
+/* ================= EJERCICIOS 6 – 8 ================= */
+const CHAKRAS = [
+  { id: 'raiz', vowel: 'UH / HOO', sound: 'Como "uh" grave', chakra: 'Raíz', zone: 'Base de la columna', color: '#c93b3b', spectrum: 'Extremo calmante (enraizante)', freq: 130.81, effect: 'Aporta seguridad física, arraigo y calma en la zona lumbar y suelo pélvico.', tongue: 'Punta relajada tras los dientes inferiores; labios ligeramente redondeados hacia adelante.' },
+  { id: 'sacro', vowel: 'OO', sound: 'Como "u" prolongada (ooh)', chakra: 'Sacro', zone: 'Bajo vientre', color: '#d96b27', spectrum: 'Calmante (armónicos pares)', freq: 146.83, effect: 'Estimula la creatividad, intimidad y soltura en caderas y pelvis.', tongue: 'Lengua baja y suave; labios en forma de "o" cerrada permitiendo vibración pélvica.' },
+  { id: 'plexo', vowel: 'OH', sound: 'Como "o" abierta y redonda', chakra: 'Plexo Solar', zone: 'Estómago', color: '#c79616', spectrum: 'Equilibrio intermedio', freq: 164.81, effect: 'Fortalece el poder personal, autoestima y claridad de límites.', tongue: 'Punta tras dientes inferiores; boca abierta en óvalo amplio resonando en el abdomen.' },
+  { id: 'corazon', vowel: 'AH', sound: 'Como "a" en mamá', chakra: 'Corazón', zone: 'Centro del pecho', color: '#268456', spectrum: 'Equilibrio armónico central', freq: 174.61, effect: 'Abre espacio emocional, disuelve bloqueos afectivos y cultiva compasión.', tongue: 'Punta suavemente tras dientes inferiores; cúpula bucal bien abierta y sin tensión.' },
+  { id: 'garganta', vowel: 'AY / I', sound: 'Como "ey" o "i" suave', chakra: 'Garganta', zone: 'Cuello', color: '#1d7fb8', spectrum: 'Transición activadora', freq: 196.00, effect: 'Libera la verdad personal, comunicación clara y expresión genuina.', tongue: 'Punta tras dientes inferiores, dorso levemente elevado sin apretar el cuello.' },
+  { id: 'tercer-ojo', vowel: 'EE / A', sound: 'Como "i" inglesa (we)', chakra: 'Tercer Ojo', zone: 'Entrecejo', color: '#434ca8', spectrum: 'Activador (armónicos impares)', freq: 220.00, effect: 'Despierta la intuición, despeja la mente y vibra en la zona pineal.', tongue: 'Punta detrás de los dientes inferiores; dirige el flujo sonoro hacia el entrecejo.' },
+  { id: 'corona', vowel: 'I / EE', sound: 'Vocal aguda y luminosa', chakra: 'Corona', zone: 'Sobre la cabeza', color: '#7a42a8', spectrum: 'Máximo activador superior', freq: 261.63, effect: 'Conecta con conciencia elevada, ligereza mental y expansión silenciosa.', tongue: 'Punta relajada detrás de dientes inferiores; paladar blando elevado como cúpula.' }
+];
+let activeChakraIdx = 3;
+const vowelTablist = $('vowel-tablist'), chakraGrid = $('chakra-grid');
+function pickChakra(idx, preview) {
+  Engine.unlock(); activeChakraIdx = idx; renderVowelAndChakras();
+  if (preview && !(s6.state === 'run' || s7.state === 'run')) { const c = CHAKRAS[idx]; Engine.sing({ freq: c.freq, vowel: c.vowel, dur: 4.2 }); }
+}
+function renderVowelAndChakras() {
+  vowelTablist.innerHTML = CHAKRAS.map((c, idx) => `<button type="button" role="tab" class="vowel-btn" aria-selected="${idx === activeChakraIdx}" style="${idx === activeChakraIdx ? `background:${c.color};` : ''}" data-idx="${idx}">${c.vowel}</button>`).join('');
+  const cur = CHAKRAS[activeChakraIdx];
+  $('vowel-title').textContent = `${cur.vowel} — ${cur.chakra}`; $('vowel-spectrum').textContent = cur.spectrum;
+  $('vowel-pronunciation').textContent = `${cur.sound} · ${cur.zone}`; $('vowel-effect').textContent = cur.effect; $('vowel-tongue').textContent = cur.tongue;
+  ['svg-tongue-path', 'svg-wave-1', 'svg-wave-2'].forEach((id) => $(id).setAttribute('stroke', cur.color));
+  chakraGrid.innerHTML = CHAKRAS.map((c, idx) => `
+    <button type="button" class="chakra-card ${idx === activeChakraIdx ? 'selected' : ''}" style="--chakra-active:${c.color};" data-idx="${idx}">
+      <div style="display:flex; justify-content:space-between; align-items:center; width:100%;"><span class="chakra-swatch" style="background:${c.color};" aria-hidden="true"></span><span class="tabular" style="font-size:0.8rem; color:var(--text-muted);">${Math.round(c.freq)} Hz</span></div>
+      <strong style="font-size:1.05rem; color:var(--text-primary);">${c.chakra} · ${c.vowel}</strong>
+      <span style="font-size:0.84rem; color:var(--text-muted);">${c.zone}</span>
+      <span style="font-size:0.86rem; color:var(--text-secondary);">${c.effect}</span>
+    </button>`).join('');
+  vowelTablist.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => pickChakra(Number(b.dataset.idx), true)));
+  chakraGrid.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => pickChakra(Number(b.dataset.idx), true)));
+}
 
-      // --- EJERCICIO 1: CHEQUEO CONFIGURABLE ---
-      const tensionSlider = document.getElementById('tension-slider');
-      tensionSlider.addEventListener('input', () => { document.getElementById('tension-val').textContent = tensionSlider.value; });
-      let introTimer = null, introTotal = 60, introRemaining = 60, introReps = 5, introVoiceGuide = true;
-      const introOrb = document.getElementById('intro-orb'), btnIntroToggle = document.getElementById('btn-intro-toggle'), btnIntroVoice = document.getElementById('btn-intro-voice');
-      const cfgEx1 = initConfigBox('cfg-ex1', {
-        minLabel: 'Duración (minutos)', minutes: 1, minMin: 0.1, maxMin: 60, stepMin: 0.5,
-        minPresets: [{ lbl: '0.5m', val: 0.5 }, { lbl: '1m', val: 1 }, { lbl: '2m', val: 2 }, { lbl: '3m', val: 3 }, { lbl: '5m', val: 5 }],
-        repLabel: 'Repeticiones (ciclos)', reps: 5, minRep: 1, maxRep: 300,
-        repPresets: [3, 5, 10, 15],
-        onMin(m) {
-          clearInterval(introTimer); introTimer = null; AudioEngine.stopVoice();
-          introTotal = Math.max(12, Math.round(m * 60)); introRemaining = introTotal;
-          introReps = Math.max(1, Math.round(introTotal / 12));
-          cfgEx1.update(m, introReps);
-          btnIntroToggle.textContent = 'Iniciar'; updateIntroDisplay();
-        },
-        onRep(r) {
-          clearInterval(introTimer); introTimer = null; AudioEngine.stopVoice();
-          introReps = r; introTotal = r * 12; introRemaining = introTotal;
-          cfgEx1.update(Math.round((introTotal / 60) * 100) / 100, r);
-          btnIntroToggle.textContent = 'Iniciar'; updateIntroDisplay();
-        }
-      });
-      btnIntroVoice.addEventListener('click', () => {
-        introVoiceGuide = !introVoiceGuide;
-        btnIntroVoice.setAttribute('aria-pressed', String(introVoiceGuide));
-        btnIntroVoice.textContent = introVoiceGuide ? 'Guía vocal: Sí' : 'Guía vocal: No';
-      });
-      document.getElementById('btn-intro-sigh').addEventListener('click', () => { AudioEngine.unlock(); AudioEngine.playBreath('sigh', 5); });
-      function updateIntroDisplay() {
-        document.getElementById('intro-timer').textContent = formatTime(introRemaining);
-        const elap = introTotal - introRemaining;
-        const mod = elap % 12;
-        const curCyc = introTimer ? Math.min(introReps, Math.floor(elap / 12) + 1) : (introRemaining === 0 ? introReps : 0);
-        document.getElementById('intro-cycle-label').textContent = `Ciclo ${curCyc}/${introReps}`;
-        if (!introTimer) {
-          introOrb.className = 'breath-orb';
-          document.getElementById('intro-phase-label').textContent = introRemaining === 0 ? 'Completado' : 'Listo';
-        } else if (mod < 4) {
-          introOrb.className = 'breath-orb inhale';
-          document.getElementById('intro-phase-label').textContent = 'Inhala nariz';
-          document.getElementById('intro-instruction').textContent = 'Inhala lento por la nariz expandiendo el abdomen (4 s).';
-        } else {
-          introOrb.className = 'breath-orb exhale';
-          document.getElementById('intro-phase-label').textContent = 'Exhala Ahhh';
-          document.getElementById('intro-instruction').textContent = 'Suelta un suspiro sonoro largo y sin esfuerzo (8 s).';
-        }
-      }
-      btnIntroToggle.addEventListener('click', () => {
-        AudioEngine.unlock();
-        if (introTimer) { clearInterval(introTimer); introTimer = null; AudioEngine.stopVoice(); btnIntroToggle.textContent = 'Reanudar'; updateIntroDisplay(); return; }
-        if (introRemaining <= 0) introRemaining = introTotal;
-        AudioEngine.playChime(432, 1.5);
-        if (introVoiceGuide && introRemaining === introTotal) AudioEngine.playBreath('inhale', 3.8);
-        btnIntroToggle.textContent = 'Pausar';
-        introTimer = setInterval(() => {
-          introRemaining -= 1;
-          if (introRemaining <= 0) {
-            clearInterval(introTimer); introTimer = null; introRemaining = 0; btnIntroToggle.textContent = 'Repetir';
-            AudioEngine.playChime(528, 2.4);
-            const mins = Math.max(0.5, Math.round((introTotal / 60) * 10) / 10);
-            saveLog(`Chequeo inicial (${introReps} ciclos · ${mins} min · tensión ${tensionSlider.value}/10)`, mins);
-          } else if (introVoiceGuide) {
-            const mod = (introTotal - introRemaining) % 12;
-            if (mod === 0) AudioEngine.playBreath('inhale', 3.8);
-            else if (mod === 4) AudioEngine.playBreath('sigh', 7.5);
-          }
-          updateIntroDisplay();
-        }, 1000);
-        updateIntroDisplay();
-      });
-      document.getElementById('btn-intro-reset').addEventListener('click', () => {
-        clearInterval(introTimer); introTimer = null; introRemaining = introTotal; AudioEngine.stopVoice();
-        btnIntroToggle.textContent = 'Iniciar';
-        document.getElementById('intro-instruction').textContent = 'Configura los minutos o la cantidad de ciclos de respiración (12 s cada uno) y pulsa Iniciar.';
-        updateIntroDisplay();
-      });
+/* --- EJERCICIO 6: vocales --- */
+const box6 = DurationBox('cfg-ex6', { key: 'ex6', label: 'Tiempo (minutos)', min: 0.2, max: MAXMIN, step: 0.5, def: 0.5, presets: PRESETS, mode: 'linked', cycle: 10,
+  reps: { label: 'Repeticiones (tonos)', min: 1, max: 720, def: 3, presets: [3, 6, 12, 18] } });
+const btnVowel = $('btn-vowel-practice');
+const s6 = new Session({
+  title: 'Vocales', getTotal: () => box6.state().totalSec, getCycle: () => 10,
+  onCycle(k, when, i) {
+    const c = CHAKRAS[activeChakraIdx];
+    if (i.remaining > 1.5) Engine.sing({ when, freq: c.freq, vowel: c.vowel, dur: Math.min(7.2, i.remaining - 0.3) });
+    if (i.remaining > 10.5) Engine.inhale(when + 7.5, 2.3);
+  },
+  onEndCue(when) { if (S.endChime) Engine.chime(528, 2.4, when); },
+  onTick(i) { $('vowel-timer').textContent = fmt(i.remaining); },
+  onState(st) { if (st === 'idle') $('vowel-timer').textContent = fmt(box6.state().totalSec); },
+  logTitle: (el) => { const c = CHAKRAS[activeChakraIdx]; return `Vocal ${c.vowel} (${c.chakra} · ${Math.ceil(el / 10)}x · ${minsOf(el)} min)`; }
+});
+guard(s6, box6);
+s6.bind(btnVowel, (st) => (st === 'idle' ? `Practicar (${fmt(box6.state().totalSec)})` : TXT[st]));
+box6.on(() => { if (s6.state === 'idle') { $('vowel-timer').textContent = fmt(box6.state().totalSec); s6.paint(); } });
+$('vowel-timer').textContent = fmt(box6.state().totalSec);
+$('btn-vowel-tone').addEventListener('click', () => { Engine.unlock(); const c = CHAKRAS[activeChakraIdx]; Engine.sing({ freq: c.freq, vowel: c.vowel, dur: 5 }); });
+document.querySelectorAll('#register-group button').forEach((b) => {
+  b.setAttribute('aria-pressed', String(b.dataset.reg === S.register));
+  b.addEventListener('click', () => {
+    Engine.unlock(); document.querySelectorAll('#register-group button').forEach((x) => x.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', 'true');
+    S.register = b.dataset.reg; Engine.register = S.register; saveS(); const c = CHAKRAS[activeChakraIdx]; Engine.sing({ freq: c.freq, vowel: c.vowel, dur: 3.6 });
+  });
+});
+Engine.register = S.register;
 
-      // --- EJERCICIO 2: CIENCIA CONFIGURABLE ---
-      let activeIntent = 'Calma profunda', scienceTimbre = 'MMM', scienceCycles = 5, scienceTotalSec = 60;
-      let scienceInterval = null, scienceStep = 0, scienceToneOn = false;
-      const btnScienceToggle = document.getElementById('btn-science-toggle');
-      const cfgEx2 = initConfigBox('cfg-ex2', {
-        minLabel: 'Duración (minutos)', minutes: 1, minMin: 0.1, maxMin: 60, stepMin: 0.5,
-        minPresets: [{ lbl: '0.5m', val: 0.5 }, { lbl: '1m', val: 1 }, { lbl: '2m', val: 2 }, { lbl: '3m', val: 3 }, { lbl: '5m', val: 5 }],
-        repLabel: 'Repeticiones (ciclos)', reps: 5, minRep: 1, maxRep: 300,
-        repPresets: [3, 5, 8, 12],
-        onMin(m) {
-          clearInterval(scienceInterval); scienceInterval = null; AudioEngine.stopVoice();
-          scienceTotalSec = Math.max(12, Math.round(m * 60)); scienceCycles = Math.max(1, Math.round(scienceTotalSec / 12));
-          scienceStep = 0; cfgEx2.update(m, scienceCycles);
-          btnScienceToggle.textContent = `Iniciar (${scienceCycles} ciclos)`;
-          document.getElementById('science-clock').textContent = formatTime(scienceTotalSec);
-          document.getElementById('science-progress').style.width = '0%';
-          document.getElementById('science-status').textContent = `Ciclo 0 de ${scienceCycles} · Intención activa: ${activeIntent}`;
-        },
-        onRep(r) {
-          clearInterval(scienceInterval); scienceInterval = null; AudioEngine.stopVoice();
-          scienceCycles = r; scienceTotalSec = r * 12; scienceStep = 0;
-          cfgEx2.update(Math.round((scienceTotalSec / 60) * 100) / 100, r);
-          btnScienceToggle.textContent = `Iniciar (${scienceCycles} ciclos)`;
-          document.getElementById('science-clock').textContent = formatTime(scienceTotalSec);
-          document.getElementById('science-progress').style.width = '0%';
-          document.getElementById('science-status').textContent = `Ciclo 0 de ${scienceCycles} · Intención activa: ${activeIntent}`;
-        }
-      });
-      document.querySelectorAll('#intent-group button').forEach((b) => {
-        b.addEventListener('click', () => {
-          document.querySelectorAll('#intent-group button').forEach((x) => x.setAttribute('aria-pressed', 'false'));
-          b.setAttribute('aria-pressed', 'true');
-          activeIntent = b.dataset.intent;
-          document.getElementById('science-status').textContent = `Intención activa: ${activeIntent}`;
-        });
-      });
-      document.querySelectorAll('#science-timbre-group button').forEach((b) => {
-        b.addEventListener('click', () => {
-          document.querySelectorAll('#science-timbre-group button').forEach((x) => x.setAttribute('aria-pressed', 'false'));
-          b.setAttribute('aria-pressed', 'true');
-          scienceTimbre = b.dataset.timbre;
-        });
-      });
-      const btnScienceTone = document.getElementById('btn-science-tone');
-      btnScienceTone.addEventListener('click', () => {
-        AudioEngine.unlock();
-        scienceToneOn = !scienceToneOn;
-        btnScienceTone.setAttribute('aria-pressed', String(scienceToneOn));
-        btnScienceTone.textContent = scienceToneOn ? 'Detener voz guía' : 'Escuchar voz guía 175 Hz';
-        if (scienceToneOn) AudioEngine.playHumanVoice(174.61, scienceTimbre, 10);
-        else AudioEngine.stopVoice();
-      });
-      btnScienceToggle.addEventListener('click', () => {
-        AudioEngine.unlock();
-        if (scienceInterval) { clearInterval(scienceInterval); scienceInterval = null; AudioEngine.stopVoice(); btnScienceToggle.textContent = `Iniciar (${scienceCycles} ciclos)`; return; }
-        scienceStep = 0; btnScienceToggle.textContent = 'Detener ejercicio';
-        const total = scienceTotalSec;
-        AudioEngine.playChime(396, 1.5); AudioEngine.playBreath('inhale', 3.6);
-        scienceInterval = setInterval(() => {
-          scienceStep += 1;
-          const cycle = Math.min(scienceCycles, Math.floor((scienceStep - 1) / 12) + 1), mod = scienceStep % 12;
-          if (mod === 0 && scienceStep < total) AudioEngine.playBreath('inhale', 3.6);
-          else if (mod === 4) AudioEngine.playHumanVoice(174.61, scienceTimbre, 7.6);
-          document.getElementById('science-clock').textContent = formatTime(total - scienceStep);
-          document.getElementById('science-progress').style.width = `${(scienceStep / total) * 100}%`;
-          document.getElementById('science-phase-name').textContent = mod < 4 ? 'Inhalación nasal (4s)' : `Voz guía ${scienceTimbre === 'MMM' ? 'Mmm' : 'Ahh'} (${activeIntent})`;
-          document.getElementById('science-status').textContent = `Ciclo ${cycle} de ${scienceCycles} · Intención: ${activeIntent}`;
-          if (scienceStep >= total) {
-            clearInterval(scienceInterval); scienceInterval = null; btnScienceToggle.textContent = `Iniciar (${scienceCycles} ciclos)`;
-            document.getElementById('science-phase-name').textContent = 'Práctica completada';
-            const mins = Math.max(0.5, Math.round((total / 60) * 10) / 10);
-            AudioEngine.playChime(528, 2.4); saveLog(`Frecuencia + Intención (${activeIntent} · ${scienceCycles} ciclos · ${mins} min)`, mins);
-          }
-        }, 1000);
-      });
+/* --- EJERCICIO 7: recorrido de 7 chakras --- */
+const box7 = DurationBox('cfg-ex7', { key: 'ex7', label: 'Minutos por vuelta', min: 1, max: 60, step: 0.5, def: 3.5, presets: [['1m', 1], ['2m', 2], ['3.5m', 3.5], ['7m', 7], ['10m', 10], ['14m', 14]], mode: 'compound', mult: 1, totalFn: (m, r) => Math.max(8, Math.round((m * 60) / 7)) * 7 * r,
+  reps: { label: 'Repeticiones (vueltas)', min: 1, max: 12, def: 1, presets: [1, 2, 3] } });
+const stepSec = () => Math.max(8, Math.round((box7.state().minutes * 60) / 7));
+const jTotal = () => box7.state().totalSec;
+function journeyLbl() { $('journey-step-sec-lbl').textContent = String(stepSec()); }
+const s7 = new Session({
+  title: 'Recorrido de chakras', getTotal: jTotal, getCycle: stepSec,
+  onStart() { $('journey-banner').style.display = 'block'; },
+  onCycle(k, when, i) {
+    const idx = k % 7, step = stepSec(), c = CHAKRAS[idx];
+    activeChakraIdx = idx; renderVowelAndChakras();
+    const last = i.remaining <= step + 0.2, lapEnd = idx === 6;
+    const dur = last ? Math.max(3, i.remaining - 0.2) : lapEnd ? step - 0.4 : step + 2.2;
+    Engine.sing({ when, freq: c.freq, vowel: c.vowel, dur, release: 0.9, glideTau: 0.22, glide: 0.1 });
+  },
+  onEndCue(when) { if (S.endChime) Engine.chime(528, 2.8, when); },
+  onTick(i, s) {
+    const step = stepSec(), idx = i.cycleIdx % 7, lap = Math.floor(i.cycleIdx / 7) + 1, laps = box7.state().reps;
+    $('journey-clock').textContent = fmt(step - i.inCycle); $('journey-progress').style.width = `${i.progress * 100}%`;
+    $('journey-label').textContent = s.state === 'paused' ? 'En pausa' : `Vuelta ${Math.min(laps, lap)}/${laps} · Centro ${idx + 1} de 7: ${CHAKRAS[idx].chakra} (${CHAKRAS[idx].vowel})`;
+  },
+  onState(st) { $('btn-chakra-stop').disabled = st === 'idle'; if (st === 'idle') $('journey-banner').style.display = 'none'; },
+  logTitle: (el) => `Recorrido 7 chakras (${box7.state().reps} vuelta${box7.state().reps > 1 ? 's' : ''} · ${minsOf(el)} min)`
+});
+guard(s7, box7);
+s7.bind($('btn-chakra-journey'), (st) => (st === 'idle' ? `Iniciar recorrido (${fmt(jTotal())})` : TXT[st]));
+box7.on(() => { journeyLbl(); if (s7.state === 'idle') s7.paint(); }); journeyLbl();
+$('btn-chakra-stop').addEventListener('click', () => s7.stop('user'));
+renderVowelAndChakras();
 
-      // --- EJERCICIO 3: ESPARCIDO CONFIGURABLE ---
-      const spreadSteps = [
-        '1. Cierra los labios con suavidad, separa levemente los dientes y deja caer la lengua relajada.',
-        '2. Inhala profundo por la nariz llevando el aire hacia la parte baja de las costillas.',
-        '3. Emite un zumbido continuo ("Mmm") imaginando miel tibia deslizándose por dentro.',
-        '4. Dirige esa vibración cálida hacia la zona elegida hasta sentir que la rigidez se ablanda.'
-      ];
-      let spreadIdx = 0, spreadTotal = 90, spreadTimer = null, spreadSec = 90, spreadGoalReps = 6, spreadDoneReps = 0;
-      const spreadZoneSel = document.getElementById('spread-zone'), btnSpreadTimer = document.getElementById('btn-spread-timer');
-      const cfgEx3 = initConfigBox('cfg-ex3', {
-        minLabel: 'Tiempo (minutos)', minutes: 1.5, minMin: 0.1, maxMin: 60, stepMin: 0.5,
-        minPresets: [{ lbl: '1m', val: 1 }, { lbl: '1.5m', val: 1.5 }, { lbl: '3m', val: 3 }, { lbl: '5m', val: 5 }],
-        repLabel: 'Repeticiones (zumbidos)', reps: 6, minRep: 1, maxRep: 120,
-        repPresets: [4, 6, 10, 15],
-        onMin(m) {
-          clearInterval(spreadTimer); spreadTimer = null;
-          spreadTotal = Math.max(15, Math.round(m * 60)); spreadSec = spreadTotal;
-          spreadGoalReps = Math.max(1, Math.round(spreadTotal / 15));
-          cfgEx3.update(m, spreadGoalReps);
-          btnSpreadTimer.textContent = 'Iniciar';
-          document.getElementById('spread-clock').textContent = formatTime(spreadTotal);
-          document.getElementById('spread-goal-lbl').textContent = String(spreadGoalReps);
-        },
-        onRep(r) {
-          clearInterval(spreadTimer); spreadTimer = null;
-          spreadGoalReps = r; spreadTotal = r * 15; spreadSec = spreadTotal;
-          cfgEx3.update(Math.round((spreadTotal / 60) * 100) / 100, r);
-          btnSpreadTimer.textContent = 'Iniciar';
-          document.getElementById('spread-clock').textContent = formatTime(spreadTotal);
-          document.getElementById('spread-goal-lbl').textContent = String(spreadGoalReps);
-        }
-      });
-      function renderSpreadStep() {
-        document.getElementById('spread-step-num').textContent = `Paso ${spreadIdx + 1} de 4`;
-        document.getElementById('spread-zone-label').textContent = spreadZoneSel.value;
-        document.getElementById('spread-step-text').textContent = spreadSteps[spreadIdx];
-      }
-      spreadZoneSel.addEventListener('change', renderSpreadStep);
-      document.getElementById('btn-spread-next').addEventListener('click', () => { spreadIdx = (spreadIdx + 1) % 4; renderSpreadStep(); });
-      document.getElementById('btn-spread-prev').addEventListener('click', () => { spreadIdx = (spreadIdx + 3) % 4; renderSpreadStep(); });
-      document.getElementById('btn-spread-hum').addEventListener('click', () => {
-        AudioEngine.unlock(); AudioEngine.playHumanVoice(164.81, 'MMM', 5.0);
-        spreadDoneReps += 1;
-        document.getElementById('spread-done-lbl').textContent = String(spreadDoneReps);
-        if (spreadDoneReps === spreadGoalReps) {
-          setTimeout(() => AudioEngine.playChime(528, 2.0), 1800);
-          saveLog(`Esparcido en ${spreadZoneSel.value} (${spreadGoalReps} zumbidos)`, Math.max(0.5, Math.round(((spreadGoalReps * 15) / 60) * 10) / 10));
-        }
-      });
-      btnSpreadTimer.addEventListener('click', () => {
-        AudioEngine.unlock();
-        if (spreadTimer) { clearInterval(spreadTimer); spreadTimer = null; AudioEngine.stopVoice(); btnSpreadTimer.textContent = 'Reanudar'; return; }
-        if (spreadSec <= 0) spreadSec = spreadTotal;
-        AudioEngine.playHumanVoice(164.81, 'MMM', 5.0);
-        btnSpreadTimer.textContent = 'Pausar';
-        document.getElementById('spread-timer-status').textContent = `Esparciendo en: ${spreadZoneSel.value}`;
-        spreadTimer = setInterval(() => {
-          spreadSec -= 1; document.getElementById('spread-clock').textContent = formatTime(spreadSec);
-          const elap = spreadTotal - spreadSec;
-          if (spreadSec > 3 && elap > 0 && elap % 15 === 0) AudioEngine.playHumanVoice(164.81, 'MMM', 5.0);
-          if (spreadSec <= 0) {
-            clearInterval(spreadTimer); spreadTimer = null; btnSpreadTimer.textContent = 'Iniciar';
-            document.getElementById('spread-timer-status').textContent = 'Completado. Observa la sensación en la zona.';
-            const mins = Math.max(0.5, Math.round((spreadTotal / 60) * 10) / 10);
-            AudioEngine.playChime(528, 2.2); saveLog(`Zumbido del esparcido (${spreadZoneSel.value} · ${spreadGoalReps}x · ${mins} min)`, mins);
-          }
-        }, 1000);
-      });
+/* --- EJERCICIO 8: sonidos del Tao --- */
+const QIGONG = [
+  { id: 'pulmones', sound: 'SSSS', organ: 'Pulmones', transform: 'Libera tristeza · Atrae coraje y claridad', cue: 'Dientes juntos, lengua relajada; exhala en "ssss" alargada.' },
+  { id: 'rinones', sound: 'JOOO (Chooo)', organ: 'Riñones', transform: 'Libera miedo · Atrae calma y firmeza', cue: 'Labios en círculo pequeño; exhala suave como enfriando té.' },
+  { id: 'higado', sound: 'SHHH', organ: 'Hígado', transform: 'Libera ira · Atrae amabilidad y fluidez', cue: 'Exhala "shhh" largo abriendo suavemente el costado derecho.' },
+  { id: 'corazon-tao', sound: 'JAAA (Haaa)', organ: 'Corazón', transform: 'Libera impaciencia · Atrae alegría serena', cue: 'Boca abierta, bostezo suave exhalando "haaa" desde el pecho.' },
+  { id: 'bazo', sound: 'JUUU (Huuu)', organ: 'Bazo / Estómago', transform: 'Libera preocupación · Atrae centro y confianza', cue: 'Sonido suave "huuu" vibrando cálidamente en el abdomen.' },
+  { id: 'triple-calentador', sound: 'JIII (Heee)', organ: 'Triple Calentador', transform: 'Integra y equilibra todo el eje corporal', cue: 'Exhala "jiii" suave sintiendo calor que baja de la cabeza al vientre.' }
+];
+let qBreath = 4.2, qActive = -1;
+const qCounts = QIGONG.map(() => 0), qGrid = $('qigong-grid');
+const qCycle = () => qBreath + 3.6;
+const box8 = DurationBox('cfg-ex8', { key: 'ex8', label: 'Tiempo de sesión (min)', min: 0.5, max: MAXMIN, step: 0.5, def: 5, presets: PRESETS, mode: 'linked', cycle: qCycle, repDiv: 6,
+  reps: { label: 'Repeticiones por órgano', min: 1, max: 80, def: 3, presets: [3, 6, 9, 12] } });
+const qGoal = () => box8.state().reps;
+function renderQigong() {
+  qGrid.innerHTML = QIGONG.map((q, idx) => `
+    <div class="surface-recessed ${idx === qActive ? 'q-active' : ''}" style="display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+      <div><strong style="font-size:1.08rem; color:var(--text-primary);">${q.sound} · ${q.organ}</strong>
+        <p style="font-size:0.84rem; color:var(--accent-text); font-weight:600; margin:4px 0;">${q.transform}</p><p style="font-size:0.84rem; margin:0;">${q.cue}</p></div>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <button type="button" class="btn btn-secondary btn-sm qigong-hear" data-id="${q.id}">Escuchar sonido ${q.sound}</button>
+        <button type="button" class="btn btn-primary btn-sm qigong-btn" data-idx="${idx}">Exhalar y registrar (<span class="tabular">${qCounts[idx]}</span>/${qGoal()})</button>
+      </div></div>`).join('');
+  qGrid.querySelectorAll('.qigong-hear').forEach((b) => b.addEventListener('click', () => { Engine.unlock(); Engine.qigong(b.dataset.id, qBreath); }));
+  qGrid.querySelectorAll('.qigong-btn').forEach((b) => b.addEventListener('click', () => {
+    Engine.unlock(); const idx = Number(b.dataset.idx); Engine.qigong(QIGONG[idx].id, qBreath); qCounts[idx]++;
+    if (qCounts[idx] === qGoal()) { Engine.chime(480, 1.6, Engine.ctx.currentTime + qBreath + 0.3); Log.add(`Sonido del Tao ${QIGONG[idx].sound} (${QIGONG[idx].organ} · ${qGoal()}x)`, 1); }
+    renderQigong();
+  }));
+}
+const s8 = new Session({
+  title: 'Sonidos del Tao', getTotal: () => box8.state().totalSec, getCycle: qCycle,
+  onStart() { Engine.chime(480, 1.6); },
+  onCycle(k, when, i) {
+    const o = k % 6; qActive = o; renderQigong();
+    Engine.inhale(when, 3.3);
+    if (i.remaining > 4.4) Engine.qigong(QIGONG[o].id, Math.min(qBreath, i.remaining - 3.8), when + 3.6);
+  },
+  onEndCue(when) { if (S.endChime) Engine.chime(528, 2.6, when); },
+  onTick(i, s) {
+    const o = i.cycleIdx % 6, q = QIGONG[o];
+    $('qigong-clock').textContent = fmt(i.remaining);
+    $('qigong-status').textContent = s.state === 'paused' ? 'En pausa' : `${i.inCycle < 3.6 ? 'Inhala' : 'Exhala'} · ${q.sound} (${q.organ}) · exhalación ${i.cycleIdx + 1} de ${Math.ceil(i.total / qCycle())}`;
+  },
+  onState(st) { if (st === 'idle') { qActive = -1; renderQigong(); $('qigong-status').textContent = ''; } },
+  logTitle: (el) => `Sonidos del Tao guiado (${Math.ceil(el / qCycle())} exhalaciones · ${minsOf(el)} min)`
+});
+guard(s8, box8);
+s8.bind($('btn-qigong-timer'), (st) => `${st === 'idle' ? 'Práctica guiada' : TXT[st]} <span id="qigong-clock" class="tabular">${fmt(st === 'idle' ? box8.state().totalSec : s8.info().remaining || 0)}</span>`);
+box8.on(() => { renderQigong(); if (s8.state === 'idle') s8.paint(); });
+document.querySelectorAll('#qigong-dur-group button').forEach((b) => b.addEventListener('click', () => {
+  if (s8.state !== 'idle') return;
+  document.querySelectorAll('#qigong-dur-group button').forEach((x) => x.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', 'true');
+  qBreath = Number(b.dataset.sec); box8.refresh();
+}));
+renderQigong();
 
-      // --- EJERCICIO 4: MICRO-HUM Y PAJILLA CONFIGURABLE ---
-      let discreteMode = 'microhum', discreteCount = 0, discreteGoal = 5, discreteTotal = 60, discreteRemaining = 60, discreteTimer = null;
-      const modeMicro = document.getElementById('mode-microhum'), modeStraw = document.getElementById('mode-straw'), btnDiscreteTimer = document.getElementById('btn-discrete-timer');
-      initConfigBox('cfg-ex4', {
-        minLabel: 'Tiempo (minutos)', minutes: 1, minMin: 0.5, maxMin: 60, stepMin: 0.5,
-        minPresets: [{ lbl: '1m', val: 1 }, { lbl: '2m', val: 2 }, { lbl: '3m', val: 3 }, { lbl: '5m', val: 5 }],
-        repLabel: 'Meta de repeticiones', reps: 5, minRep: 1, maxRep: 150,
-        repPresets: [3, 5, 8, 12],
-        onMin(m) {
-          clearInterval(discreteTimer); discreteTimer = null;
-          discreteTotal = Math.max(15, Math.round(m * 60)); discreteRemaining = discreteTotal;
-          btnDiscreteTimer.innerHTML = `Cronómetro <span id="discrete-clock" class="tabular">${formatTime(discreteRemaining)}</span>`;
-        },
-        onRep(r) {
-          discreteGoal = r;
-          document.getElementById('discrete-goal-lbl').textContent = String(discreteGoal);
-        }
-      });
-      modeMicro.addEventListener('click', () => {
-        discreteMode = 'microhum'; modeMicro.setAttribute('aria-pressed', 'true'); modeStraw.setAttribute('aria-pressed', 'false');
-        document.getElementById('discrete-guide').textContent = 'Relaja la mandíbula por dentro, mantén labios suaves y exhala con una vibración mínima perceptible solo por ti.';
-      });
-      modeStraw.addEventListener('click', () => {
-        discreteMode = 'straw'; modeMicro.setAttribute('aria-pressed', 'false'); modeStraw.setAttribute('aria-pressed', 'true');
-        document.getElementById('discrete-guide').textContent = 'Forma un círculo pequeño con los labios como una pajilla y exhala lento en sonido "ooh" o "vu" sin volumen audible.';
-      });
-      function playDiscreteSample() {
-        AudioEngine.unlock();
-        if (discreteMode === 'straw') AudioEngine.playBreath('straw', 4.0);
-        else AudioEngine.playHumanVoice(155.56, 'MMM', 3.5, { gainScale: 0.45 });
-      }
-      document.getElementById('btn-discrete-sample').addEventListener('click', playDiscreteSample);
-      document.getElementById('btn-discrete-rep').addEventListener('click', () => {
-        discreteCount += 1; document.getElementById('discrete-count').textContent = String(discreteCount);
-        playDiscreteSample();
-        if (discreteCount === discreteGoal) {
-          document.getElementById('discrete-feedback').textContent = `Meta de ${discreteGoal} exhalaciones completada y guardada.`;
-          setTimeout(() => AudioEngine.playChime(440, 1.4), 1600);
-          saveLog(`Micro-hum / pajilla discreta (${discreteGoal} exhalaciones)`, Math.max(1, Math.round(discreteGoal / 4)));
-        }
-      });
-      btnDiscreteTimer.addEventListener('click', () => {
-        AudioEngine.unlock();
-        if (discreteTimer) {
-          clearInterval(discreteTimer); discreteTimer = null;
-          btnDiscreteTimer.innerHTML = `Cronómetro <span id="discrete-clock" class="tabular">${formatTime(discreteRemaining)}</span>`;
-          return;
-        }
-        if (discreteRemaining <= 0) discreteRemaining = discreteTotal;
-        btnDiscreteTimer.innerHTML = `Pausar <span id="discrete-clock" class="tabular">${formatTime(discreteRemaining)}</span>`;
-        discreteTimer = setInterval(() => {
-          discreteRemaining -= 1;
-          const clk = document.getElementById('discrete-clock');
-          if (clk) clk.textContent = formatTime(discreteRemaining);
-          if (discreteRemaining <= 0) {
-            clearInterval(discreteTimer); discreteTimer = null;
-            btnDiscreteTimer.innerHTML = `Cronómetro <span id="discrete-clock" class="tabular">00:00</span>`;
-            const mins = Math.max(0.5, Math.round((discreteTotal / 60) * 10) / 10);
-            AudioEngine.playChime(440, 1.6);
-            saveLog(`Práctica discreta (${mins} min)`, mins);
-          }
-        }, 1000);
-      });
-      document.getElementById('btn-discrete-reset').addEventListener('click', () => {
-        discreteCount = 0; clearInterval(discreteTimer); discreteTimer = null; discreteRemaining = discreteTotal;
-        document.getElementById('discrete-count').textContent = '0';
-        btnDiscreteTimer.innerHTML = `Cronómetro <span id="discrete-clock" class="tabular">${formatTime(discreteTotal)}</span>`;
-        document.getElementById('discrete-feedback').textContent = 'Elige contar exhalaciones o usar el cronómetro silencioso.';
-      });
+/* ================= EJERCICIOS 9 – 10 ================= */
+/* --- EJERCICIO 9: Shruti Box + pulso --- */
+let droneFreq = 174.61, rhythmOn = false, instrument = 'maraca', droneGoal = 0, droneDone = 0;
+const droneVol = $('drone-vol'), rhythmBpm = $('rhythm-bpm'), droneClock = $('drone-clock');
+const box9 = DurationBox('cfg-ex9', { key: 'ex9', label: 'Tiempo (min, Libre = sin límite)', min: 0, max: 240, step: 0.5, def: 0, free: true, mode: 'free',
+  presets: [['Libre', 0], ['3m', 3], ['5m', 5], ['10m', 10], ['20m', 20], ['30m', 30]], reps: { label: 'Meta ciclos (0 = libre)', min: 0, max: 200, def: 0, presets: [4, 8, 12] } });
+droneGoal = box9.state().reps;
+function goalLbl() { droneGoal = box9.state().reps; $('drone-rep-goal').textContent = droneGoal > 0 ? `/${droneGoal}` : ''; }
+box9.on(goalLbl); goalLbl();
+const rhythmTick = () => Engine.rhythmPump(document.hidden ? 3 : 0.15);
+function setRhythm(on) {
+  rhythmOn = on; const b = $('btn-rhythm-toggle'); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? 'Pulso: Sí' : 'Pulso: No';
+  if (on) { Engine.unlock(); Engine.rhythmStart(Number(rhythmBpm.value), instrument); Ticker.add(rhythmTick); } else { Engine.rhythmStop(); Ticker.del(rhythmTick); }
+}
+const sd = new Session({
+  title: 'Shruti Box', slot: 'drone', noPrep: true, keepVoice: true,
+  getTotal: () => box9.state().totalSec, getCycle: () => 0,
+  onStart() { Engine.droneStart(droneFreq, Number(droneVol.value)); $('drone-status').textContent = `Shruti Box activa en ${Math.round(droneFreq)} Hz.`; droneClock.style.display = 'inline'; },
+  onEndCue(when) { if (S.endChime) Engine.chime(528, 2.6, when); },
+  onTick(i) { droneClock.textContent = i.remaining == null ? fmt(i.elapsed) : fmt(i.remaining); },
+  onStop(el, why) { Engine.droneStop(); droneClock.style.display = 'none'; $('drone-status').textContent = 'Drone detenido.'; },
+  onDone(el) { Engine.droneStop(); if (rhythmOn) setRhythm(false); droneClock.style.display = 'none'; $('drone-status').textContent = `Sesión de ${minsOf(el)} min completada y registrada.`; },
+  logTitle: (el) => `Práctica con Shruti Box (${Math.round(droneFreq)} Hz · ${minsOf(el)} min)`
+});
+guard(sd, box9);
+sd.bind($('btn-drone-toggle'), { idle: 'Iniciar Drone', prep: 'Detener Drone', run: 'Detener Drone', paused: 'Detener Drone' }, { click: false });
+$('btn-drone-toggle').addEventListener('click', (e) => { Engine.unlock(); if (sd.state === 'idle') Sessions.start(sd); else sd.stop('user'); e.currentTarget.setAttribute('aria-pressed', String(sd.state !== 'idle')); });
+document.querySelectorAll('#drone-keys button').forEach((b) => b.addEventListener('click', () => {
+  Engine.unlock(); document.querySelectorAll('#drone-keys button').forEach((x) => x.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', 'true');
+  droneFreq = Number(b.dataset.freq);
+  if (sd.state === 'run') { Engine.droneFreq(droneFreq); $('drone-status').textContent = `Shruti Box activa en ${Math.round(droneFreq)} Hz.`; }
+}));
+document.querySelectorAll('#instrument-group button').forEach((b) => b.addEventListener('click', () => {
+  document.querySelectorAll('#instrument-group button').forEach((x) => x.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', 'true');
+  instrument = b.dataset.inst; Engine.rhythm.inst = instrument;
+}));
+droneVol.addEventListener('input', () => { $('drone-vol-label').textContent = `${droneVol.value}%`; Engine.droneVol(Number(droneVol.value)); });
+rhythmBpm.addEventListener('input', () => { $('rhythm-bpm-label').textContent = `${rhythmBpm.value} BPM`; Engine.rhythm.bpm = Number(rhythmBpm.value); });
+$('btn-rhythm-toggle').addEventListener('click', () => setRhythm(!rhythmOn));
+$('btn-drone-rep').addEventListener('click', () => {
+  droneDone++; $('drone-rep-done').textContent = String(droneDone);
+  if (droneGoal > 0 && droneDone === droneGoal) {
+    Engine.unlock(); Engine.chime(528, 2); const m = box9.state().minutes || Math.max(1, Math.round(droneGoal / 2));
+    Log.add(`Shruti Box (${droneGoal} ciclos · ${Math.round(droneFreq)} Hz)`, m); $('drone-status').textContent = `Meta de ${droneGoal} ciclos completada.`;
+  }
+});
+$('btn-drone-log').addEventListener('click', () => {
+  const el = sd.state === 'run' ? sd.elapsed() : 0;
+  Log.add(`Práctica libre con Drone (${Math.round(droneFreq)} Hz)`, el >= 30 ? minsOf(el) : (box9.state().minutes || 3)); $('drone-status').textContent = 'Sesión guardada en tu registro local.';
+});
 
-      // --- EJERCICIO 5: TAKEUTA CONFIGURABLE ---
-      let takeutaPhaseMin = 5, takeutaMode = 300, takeutaRounds = 1, takeutaCurrentRound = 1, takeutaInterval = null, takeutaPhase = 1, takeutaRemaining = 300;
-      const cfgEx5 = initConfigBox('cfg-ex5', {
-        minLabel: 'Minutos por fase', minutes: 5, minMin: 0.5, maxMin: 60, stepMin: 0.5,
-        minPresets: [{ lbl: '1m', val: 1 }, { lbl: '3m', val: 3 }, { lbl: '5m', val: 5 }, { lbl: '10m', val: 10 }],
-        repLabel: 'Repeticiones (rondas)', reps: 1, minRep: 1, maxRep: 12,
-        repPresets: [1, 2, 3],
-        onMin(m) {
-          if (takeutaInterval) return;
-          takeutaPhaseMin = m; takeutaMode = Math.max(30, Math.round(m * 60));
-          takeutaRemaining = takeutaMode; takeutaPhase = 1; takeutaCurrentRound = 1;
-          document.getElementById('takeuta-clock').textContent = formatTime(takeutaMode);
-          document.getElementById('takeuta-round-lbl').textContent = `Ronda 1 de ${takeutaRounds}`;
-          document.getElementById('takeuta-phase').textContent = 'Fase 1: Zumbido enfocado';
-          document.getElementById('takeuta-progress').style.width = '0%';
-        },
-        onRep(r) {
-          if (takeutaInterval) return;
-          takeutaRounds = r; takeutaCurrentRound = 1;
-          document.getElementById('takeuta-round-lbl').textContent = `Ronda 1 de ${takeutaRounds}`;
-        }
-      });
-      document.getElementById('btn-takeuta-start').addEventListener('click', () => {
-        AudioEngine.unlock();
-        if (takeutaInterval) return;
-        takeutaPhase = 1; takeutaCurrentRound = 1; takeutaRemaining = takeutaMode;
-        cfgEx5.setDisabled(true);
-        document.getElementById('btn-takeuta-start').disabled = true;
-        document.getElementById('btn-takeuta-stop').disabled = false;
-        document.getElementById('takeuta-round-lbl').textContent = `Ronda 1 de ${takeutaRounds}`;
-        AudioEngine.playChime(432, 1.8);
-        takeutaInterval = setInterval(() => {
-          takeutaRemaining -= 1;
-          const totalAll = takeutaMode * 2 * takeutaRounds;
-          const prevRounds = (takeutaCurrentRound - 1) * takeutaMode * 2;
-          const curRound = takeutaPhase === 1 ? (takeutaMode - takeutaRemaining) : (takeutaMode + (takeutaMode - takeutaRemaining));
-          document.getElementById('takeuta-progress').style.width = `${((prevRounds + curRound) / totalAll) * 100}%`;
-          document.getElementById('takeuta-clock').textContent = formatTime(takeutaRemaining);
-          if (takeutaRemaining <= 0) {
-            if (takeutaPhase === 1) {
-              takeutaPhase = 2; takeutaRemaining = takeutaMode; AudioEngine.playChime(528, 2.8);
-              document.getElementById('takeuta-phase').textContent = 'Fase 2: Silencio absoluto';
-              document.getElementById('takeuta-tip').textContent = 'Permanece inmóvil en silencio observando cómo se asientan las vibraciones.';
-            } else if (takeutaCurrentRound < takeutaRounds) {
-              takeutaCurrentRound += 1; takeutaPhase = 1; takeutaRemaining = takeutaMode; AudioEngine.playChime(432, 2.4);
-              document.getElementById('takeuta-round-lbl').textContent = `Ronda ${takeutaCurrentRound} de ${takeutaRounds}`;
-              document.getElementById('takeuta-phase').textContent = 'Fase 1: Zumbido enfocado';
-              document.getElementById('takeuta-tip').textContent = 'Vuelve a emitir un zumbido continuo y suave.';
-            } else {
-              clearInterval(takeutaInterval); takeutaInterval = null;
-              cfgEx5.setDisabled(false);
-              document.getElementById('btn-takeuta-start').disabled = false;
-              document.getElementById('btn-takeuta-stop').disabled = true;
-              AudioEngine.playChime(639, 2.8);
-              document.getElementById('takeuta-phase').textContent = 'Protocolo completado';
-              const totalMin = Math.round(((takeutaMode * 2 * takeutaRounds) / 60) * 10) / 10;
-              saveLog(`Protocolo Takeuta (${takeutaRounds}x ${takeutaPhaseMin}'+${takeutaPhaseMin}' · ${totalMin} min)`, totalMin);
-            }
-          }
-        }, 1000);
-      });
-      document.getElementById('btn-takeuta-stop').addEventListener('click', () => {
-        clearInterval(takeutaInterval); takeutaInterval = null;
-        cfgEx5.setDisabled(false);
-        document.getElementById('btn-takeuta-start').disabled = false;
-        document.getElementById('btn-takeuta-stop').disabled = true;
-        takeutaRemaining = takeutaMode; takeutaPhase = 1; takeutaCurrentRound = 1;
-        document.getElementById('takeuta-round-lbl').textContent = `Ronda 1 de ${takeutaRounds}`;
-        document.getElementById('takeuta-clock').textContent = formatTime(takeutaMode);
-        document.getElementById('takeuta-phase').textContent = 'Fase 1: Zumbido enfocado';
-        document.getElementById('takeuta-progress').style.width = '0%';
-      });
+/* --- EJERCICIO 10: catarsis --- */
+let catDone = 0;
+const catSel = $('catharsis-select');
+const box10 = DurationBox('cfg-ex10', { key: 'ex10', label: 'Tiempo (minutos)', min: 0.2, max: MAXMIN, step: 0.5, def: 1, presets: PRESETS, mode: 'linked', cycle: 12,
+  reps: { label: 'Repeticiones (descargas)', min: 1, max: 600, def: 5, presets: [3, 5, 8, 12] } });
+function catSample(when, remaining) {
+  const m = catSel.value, rem = remaining == null ? 99 : remaining;
+  if (m.includes('Brrr')) Engine.sing({ when, freq: 155.56, vowel: 'MMM', dur: Math.min(3.6, rem), trill: true, gain: 0.95, breathy: 1.5 });
+  else if (m.includes('león')) Engine.qigong('corazon-tao', Math.min(4.5, Math.max(2.5, rem)), when);
+  else if (m.includes('almohada')) Engine.sing({ when, freq: 146.83, vowel: 'AH', dur: Math.min(3.8, rem), sigh: true, gain: 1.0, breathy: 1.3 });
+  else Engine.sigh(when, Math.min(4.5, rem));
+}
+function catGoal() { $('catharsis-goal-lbl').textContent = String(box10.state().reps); }
+const s10 = new Session({
+  title: 'Liberación catártica', getTotal: () => box10.state().totalSec, getCycle: () => 12,
+  onCycle(k, when, i) { Engine.inhale(when, 3.3); if (i.remaining > 4.6) catSample(when + 4, i.remaining - 4.3); },
+  onEndCue(when) { if (S.endChime) Engine.chime(432, 2.4, when); },
+  onTick(i) { $('catharsis-clock').textContent = fmt(i.remaining); },
+  onState(st) { if (st === 'idle') $('catharsis-clock').textContent = fmt(box10.state().totalSec); },
+  logTitle: (el) => `Liberación catártica: ${catSel.value} (${Math.ceil(el / 12)}x · ${minsOf(el)} min)`
+});
+guard(s10, box10);
+s10.bind($('btn-catharsis-timer'), (st) => (st === 'idle' ? `Iniciar (${fmt(box10.state().totalSec)})` : TXT[st]));
+box10.on(() => { catGoal(); if (s10.state === 'idle') { $('catharsis-clock').textContent = fmt(box10.state().totalSec); s10.paint(); } });
+catGoal(); $('catharsis-clock').textContent = fmt(box10.state().totalSec);
+document.querySelectorAll('#stress-layers button').forEach((b) => b.addEventListener('click', () => {
+  document.querySelectorAll('#stress-layers button').forEach((x) => x.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', 'true'); $('catharsis-guide').textContent = b.dataset.layer;
+}));
+$('btn-catharsis-sample').addEventListener('click', () => {
+  Engine.unlock(); catSample(0); catDone++; $('catharsis-done-lbl').textContent = String(catDone);
+  if (catDone === box10.state().reps) { Engine.chime(432, 2, Engine.ctx.currentTime + 4.3); Log.add(`Liberación catártica (${catDone} descargas)`, minsOf(catDone * 12)); }
+});
 
-      // --- EJERCICIO 6 y 7: VOCALES Y CHAKRAS CONFIGURABLES ---
-      const CHAKRAS = [
-        { id: 'raiz', vowel: 'UH / HOO', sound: 'Como "uh" grave', chakra: 'Raíz', zone: 'Base de la columna', color: '#c93b3b', spectrum: 'Extremo calmante (enraizante)', freq: 130.81, effect: 'Aporta seguridad física, arraigo y calma en la zona lumbar y suelo pélvico.', tongue: 'Punta relajada tras los dientes inferiores; labios ligeramente redondeados hacia adelante.' },
-        { id: 'sacro', vowel: 'OO', sound: 'Como "u" prolongada (ooh)', chakra: 'Sacro', zone: 'Bajo vientre', color: '#d96b27', spectrum: 'Calmante (armónicos pares)', freq: 146.83, effect: 'Estimula la creatividad, intimidad y soltura en caderas y pelvis.', tongue: 'Lengua baja y suave; labios en forma de "o" cerrada permitiendo vibración pélvica.' },
-        { id: 'plexo', vowel: 'OH', sound: 'Como "o" abierta y redonda', chakra: 'Plexo Solar', zone: 'Estómago', color: '#c79616', spectrum: 'Equilibrio intermedio', freq: 164.81, effect: 'Fortalece el poder personal, autoestima y claridad de límites.', tongue: 'Punta tras dientes inferiores; boca abierta en óvalo amplio resonando en el abdomen.' },
-        { id: 'corazon', vowel: 'AH', sound: 'Como "a" en mamá', chakra: 'Corazón', zone: 'Centro del pecho', color: '#268456', spectrum: 'Equilibrio armónico central', freq: 174.61, effect: 'Abre espacio emocional, disuelve bloqueos afectivos y cultiva compasión.', tongue: 'Punta suavemente tras dientes inferiores; cúpula bucal bien abierta y sin tensión.' },
-        { id: 'garganta', vowel: 'AY / I', sound: 'Como "ey" o "i" suave', chakra: 'Garganta', zone: 'Cuello', color: '#1d7fb8', spectrum: 'Transición activadora', freq: 196.00, effect: 'Libera la verdad personal, comunicación clara y expresión genuina.', tongue: 'Punta tras dientes inferiores, dorso levemente elevado sin apretar el cuello.' },
-        { id: 'tercer-ojo', vowel: 'EE / A', sound: 'Como "i" inglesa (we)', chakra: 'Tercer Ojo', zone: 'Entrecejo', color: '#434ca8', spectrum: 'Activador (armónicos impares)', freq: 220.00, effect: 'Despierta la intuición, despeja la mente y vibra en la zona pineal.', tongue: 'Punta detrás de los dientes inferiores; dirige el flujo sonoro hacia el entrecejo.' },
-        { id: 'corona', vowel: 'I / EE', sound: 'Vocal aguda y luminosa', chakra: 'Corona', zone: 'Sobre la cabeza', color: '#7a42a8', spectrum: 'Máximo activador superior', freq: 261.63, effect: 'Conecta con conciencia elevada, ligereza mental y expansión silenciosa.', tongue: 'Punta relajada detrás de dientes inferiores; paladar blando elevado como cúpula.' }
-      ];
+/* ================= AJUSTES ================= */
+function paintSettings() {
+  $('set-volume').value = String(Math.round(S.volume * 100)); $('set-volume-lbl').textContent = `${Math.round(S.volume * 100)}%`;
+  $('set-reverb').value = String(Math.round(S.reverb * 100)); $('set-reverb-lbl').textContent = `${Math.round(S.reverb * 100)}%`;
+  document.querySelectorAll('#set-natural button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.val === S.natural)));
+  document.querySelectorAll('#set-voices button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.val === S.voices)));
+  document.querySelectorAll('#set-prep button').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.val) === S.prep)));
+  $('set-wake').checked = !!S.wake; $('set-partial').checked = !!S.partial; $('set-endchime').checked = !!S.endChime;
+}
+function changed() { saveS(); Engine.applySettings(); paintSettings(); }
+$('set-volume').addEventListener('input', (e) => { S.volume = Number(e.target.value) / 100; changed(); });
+$('set-reverb').addEventListener('input', (e) => { S.reverb = Number(e.target.value) / 100; changed(); });
+[['set-natural', 'natural'], ['set-voices', 'voices']].forEach(([id, key]) => document.querySelectorAll(`#${id} button`).forEach((b) => b.addEventListener('click', () => { S[key] = b.dataset.val; changed(); })));
+document.querySelectorAll('#set-prep button').forEach((b) => b.addEventListener('click', () => { S.prep = Number(b.dataset.val); changed(); }));
+[['set-wake', 'wake'], ['set-partial', 'partial'], ['set-endchime', 'endChime']].forEach(([id, key]) => $(id).addEventListener('change', (e) => { S[key] = e.target.checked; changed(); if (key === 'wake' && !S.wake) Wake.off(); }));
+$('btn-test-voice').addEventListener('click', () => { Engine.unlock(); Engine.sing({ freq: 174.61, vowel: 'AH', dur: 7, sigh: true }); });
+$('btn-test-voice2').addEventListener('click', () => { Engine.unlock(); Engine.sing({ freq: 164.81, vowel: 'MMM', dur: 6 }); });
+$('btn-reset-settings').addEventListener('click', () => { Object.assign(S, DEF); Engine.register = S.register; changed(); toast('Ajustes de sonido y sesión restablecidos.'); });
+$('btn-reset-times').addEventListener('click', () => { Object.keys(localStorage).filter((k) => k.indexOf('rv_dur_') === 0).forEach((k) => LS.del(k)); toast('Tiempos restablecidos. Recargando…'); setTimeout(() => location.reload(), 700); });
+const allMin = $('set-total-min');
+document.querySelectorAll('#set-total-chips button').forEach((b) => b.addEventListener('click', () => { allMin.value = b.dataset.m; }));
+$('btn-apply-all').addEventListener('click', () => {
+  const m = clamp(Number(String(allMin.value).replace(',', '.')) || 0, 0.5, MAXMIN); allMin.value = String(m);
+  let n = 0; DurationBoxes.forEach((b) => { if (!b.locked) { b.setTotal(m); n++; } });
+  toast(`Tiempo de ${m} min aplicado a ${n} ejercicios (se ajusta a los límites de cada uno).`);
+});
 
-      let activeChakraIdx = 3, vowelTotalSec = 30, vowelReps = 3, vowelPracticeTimer = null, vowelPracticeSec = 30;
-      const btnVowelPractice = document.getElementById('btn-vowel-practice');
-      const cfgEx6 = initConfigBox('cfg-ex6', {
-        minLabel: 'Tiempo (minutos)', minutes: 0.5, minMin: 0.1, maxMin: 60, stepMin: 0.5,
-        minPresets: [{ lbl: '0.5m', val: 0.5 }, { lbl: '1m', val: 1 }, { lbl: '2m', val: 2 }, { lbl: '5m', val: 5 }],
-        repLabel: 'Repeticiones (tonos)', reps: 3, minRep: 1, maxRep: 360,
-        repPresets: [3, 6, 12, 18],
-        onMin(m) {
-          clearInterval(vowelPracticeTimer); vowelPracticeTimer = null; AudioEngine.stopVoice();
-          vowelTotalSec = Math.max(10, Math.round(m * 60)); vowelPracticeSec = vowelTotalSec;
-          vowelReps = Math.max(1, Math.round(vowelTotalSec / 10));
-          cfgEx6.update(m, vowelReps);
-          btnVowelPractice.textContent = `Practicar (${formatTime(vowelTotalSec)})`;
-          document.getElementById('vowel-timer').textContent = formatTime(vowelTotalSec);
-        },
-        onRep(r) {
-          clearInterval(vowelPracticeTimer); vowelPracticeTimer = null; AudioEngine.stopVoice();
-          vowelReps = r; vowelTotalSec = r * 10; vowelPracticeSec = vowelTotalSec;
-          cfgEx6.update(Math.round((vowelTotalSec / 60) * 100) / 100, r);
-          btnVowelPractice.textContent = `Practicar (${formatTime(vowelTotalSec)})`;
-          document.getElementById('vowel-timer').textContent = formatTime(vowelTotalSec);
-        }
-      });
-      document.querySelectorAll('#register-group button').forEach((b) => {
-        b.addEventListener('click', () => {
-          AudioEngine.unlock();
-          document.querySelectorAll('#register-group button').forEach((x) => x.setAttribute('aria-pressed', 'false'));
-          b.setAttribute('aria-pressed', 'true');
-          AudioEngine.register = b.dataset.reg;
-          const c = CHAKRAS[activeChakraIdx]; AudioEngine.playHumanVoice(c.freq, c.vowel, 3.6);
-        });
-      });
+/* ================= TEMA, REGISTRO, DESCARGA, ONDAS ================= */
+const THEME_KEY = 'resonancia_vocal_tema_v1', btnTheme = $('btn-theme-toggle');
+try { if (localStorage.getItem(THEME_KEY) === 'light') { document.documentElement.classList.remove('dark'); btnTheme.textContent = 'Modo oscuro'; } } catch (_) {}
+btnTheme.addEventListener('click', () => {
+  const dark = document.documentElement.classList.toggle('dark'); btnTheme.textContent = dark ? 'Modo claro' : 'Modo oscuro';
+  try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (_) {}
+});
+$('manual-log-form').addEventListener('submit', (e) => { e.preventDefault(); const t = $('manual-note').value.trim(); if (!t) return; Log.add(t, 2); $('manual-note').value = ''; });
+let clearArmed = null;
+$('btn-clear-log').addEventListener('click', (e) => {
+  const b = e.currentTarget;
+  if (!clearArmed) { b.textContent = '¿Seguro? Toca de nuevo'; clearArmed = setTimeout(() => { clearArmed = null; b.textContent = 'Limpiar historial'; }, 4000); return; }
+  clearTimeout(clearArmed); clearArmed = null; b.textContent = 'Limpiar historial'; Log.clear();
+});
+$('btn-log-more').addEventListener('click', () => { Log.showAll = !Log.showAll; Log.render(); });
+function saveBlob(text, type, name) { const u = URL.createObjectURL(new Blob([text], { type })), a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(() => URL.revokeObjectURL(u), 1500); }
+$('btn-log-export').addEventListener('click', () => saveBlob(Log.csv(), 'text/csv;charset=utf-8', 'resonancia-vocal-registro.csv'));
+$('btn-download-html').addEventListener('click', () => saveBlob(PRISTINE, 'text/html;charset=utf-8', 'resonancia-vocal-practica.html'));
 
-      const vowelTablist = document.getElementById('vowel-tablist'), chakraGrid = document.getElementById('chakra-grid');
-      function renderVowelAndChakras() {
-        vowelTablist.innerHTML = CHAKRAS.map((c, idx) => `
-          <button type="button" role="tab" class="vowel-btn" aria-selected="${idx === activeChakraIdx}" style="${idx === activeChakraIdx ? `background:${c.color};` : ''}" data-idx="${idx}">${c.vowel}</button>
-        `).join('');
-        const current = CHAKRAS[activeChakraIdx];
-        document.getElementById('vowel-title').textContent = `${current.vowel} — ${current.chakra}`;
-        document.getElementById('vowel-spectrum').textContent = current.spectrum;
-        document.getElementById('vowel-pronunciation').textContent = `${current.sound} · ${current.zone}`;
-        document.getElementById('vowel-effect').textContent = current.effect;
-        document.getElementById('vowel-tongue').textContent = current.tongue;
-        document.getElementById('svg-tongue-path').setAttribute('stroke', current.color);
-        document.getElementById('svg-wave-1').setAttribute('stroke', current.color);
-        document.getElementById('svg-wave-2').setAttribute('stroke', current.color);
+function startWaveLoop() {
+  const c1 = $('wave-chakras'), c2 = $('wave-drone'), data = new Uint8Array(128);
+  function draw(canvas, color) {
+    if (!canvas) return; const g = canvas.getContext('2d'), w = canvas.width, h = canvas.height;
+    g.clearRect(0, 0, w, h); g.lineWidth = 2.2; g.strokeStyle = color; g.beginPath();
+    if (Engine.analyser) { Engine.analyser.getByteTimeDomainData(data); const sl = w / data.length; for (let i = 0; i < data.length; i++) { const y = ((data[i] / 128) * h) / 2; if (i === 0) g.moveTo(0, y); else g.lineTo(i * sl, y); } }
+    else { g.moveTo(0, h / 2); g.lineTo(w, h / 2); }
+    g.stroke();
+  }
+  (function tick() { if (!document.hidden) { draw(c1, CHAKRAS[activeChakraIdx].color); draw(c2, '#44c4b8'); } requestAnimationFrame(tick); })();
+}
+document.addEventListener('pointerdown', () => Engine.ensure(), { once: true });
+paintSettings(); Log.render(); startWaveLoop();
 
-        chakraGrid.innerHTML = CHAKRAS.map((c, idx) => `
-          <button type="button" class="chakra-card ${idx === activeChakraIdx ? 'selected' : ''}" style="--chakra-active:${c.color};" data-idx="${idx}">
-            <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
-              <span class="chakra-swatch" style="background:${c.color};" aria-hidden="true"></span>
-              <span class="tabular" style="font-size:0.8rem; color:var(--text-muted);">${Math.round(c.freq)} Hz</span>
-            </div>
-            <strong style="font-size:1.05rem; color:var(--text-primary);">${c.chakra} · ${c.vowel}</strong>
-            <span style="font-size:0.84rem; color:var(--text-muted);">${c.zone}</span>
-            <span style="font-size:0.86rem; color:var(--text-secondary);">${c.effect}</span>
-          </button>
-        `).join('');
-
-        function resetVowelTimerOnSelect() {
-          if (vowelPracticeTimer) { clearInterval(vowelPracticeTimer); vowelPracticeTimer = null; }
-          vowelPracticeSec = vowelTotalSec;
-          btnVowelPractice.textContent = `Practicar (${formatTime(vowelTotalSec)})`;
-          document.getElementById('vowel-timer').textContent = formatTime(vowelTotalSec);
-        }
-        vowelTablist.querySelectorAll('button').forEach((b) => {
-          b.addEventListener('click', () => {
-            AudioEngine.unlock();
-            resetVowelTimerOnSelect();
-            activeChakraIdx = Number(b.dataset.idx); renderVowelAndChakras();
-            AudioEngine.playHumanVoice(CHAKRAS[activeChakraIdx].freq, CHAKRAS[activeChakraIdx].vowel, 3.8);
-          });
-        });
-        chakraGrid.querySelectorAll('button').forEach((b) => {
-          b.addEventListener('click', () => {
-            AudioEngine.unlock();
-            resetVowelTimerOnSelect();
-            activeChakraIdx = Number(b.dataset.idx); renderVowelAndChakras();
-            AudioEngine.playHumanVoice(CHAKRAS[activeChakraIdx].freq, CHAKRAS[activeChakraIdx].vowel, 4.2);
-          });
-        });
-      }
-      renderVowelAndChakras();
-
-      document.getElementById('btn-vowel-tone').addEventListener('click', () => {
-        AudioEngine.unlock();
-        const c = CHAKRAS[activeChakraIdx]; AudioEngine.playHumanVoice(c.freq, c.vowel, 4.8);
-      });
-      btnVowelPractice.addEventListener('click', () => {
-        AudioEngine.unlock();
-        if (vowelPracticeTimer) { clearInterval(vowelPracticeTimer); vowelPracticeTimer = null; AudioEngine.stopVoice(); btnVowelPractice.textContent = `Practicar (${formatTime(vowelTotalSec)})`; return; }
-        if (vowelPracticeSec <= 0) vowelPracticeSec = vowelTotalSec;
-        const c = CHAKRAS[activeChakraIdx];
-        AudioEngine.playHumanVoice(c.freq, c.vowel, 6.5);
-        btnVowelPractice.textContent = 'Pausar';
-        vowelPracticeTimer = setInterval(() => {
-          vowelPracticeSec -= 1; document.getElementById('vowel-timer').textContent = formatTime(vowelPracticeSec);
-          if (vowelPracticeSec > 2 && (vowelTotalSec - vowelPracticeSec) % 10 === 0) AudioEngine.playHumanVoice(c.freq, c.vowel, 6.5);
-          if (vowelPracticeSec <= 0) {
-            clearInterval(vowelPracticeTimer); vowelPracticeTimer = null; btnVowelPractice.textContent = `Practicar (${formatTime(vowelTotalSec)})`;
-            const mins = Math.max(0.5, Math.round((vowelTotalSec / 60) * 10) / 10);
-            AudioEngine.playChime(528, 2.2); saveLog(`Vocal ${c.vowel} (${c.chakra} · ${vowelReps}x · ${mins} min)`, mins);
-          }
-        }, 1000);
-      });
-
-      let journeyInterval = null, journeyStepSec = 30, journeyRounds = 1, journeyCurRound = 1, journeyIdx = 0, journeySec = 30;
-      const btnJourney = document.getElementById('btn-chakra-journey'), btnJourneyStop = document.getElementById('btn-chakra-stop'), journeyBanner = document.getElementById('journey-banner');
-      const cfgEx7 = initConfigBox('cfg-ex7', {
-        minLabel: 'Minutos por vuelta', minutes: 3.5, minMin: 0.5, maxMin: 60, stepMin: 0.5,
-        minPresets: [{ lbl: '1m', val: 1 }, { lbl: '2m', val: 2 }, { lbl: '3.5m', val: 3.5 }, { lbl: '7m', val: 7 }],
-        repLabel: 'Repeticiones (vueltas)', reps: 1, minRep: 1, maxRep: 10,
-        repPresets: [1, 2, 3],
-        onMin(m) {
-          if (journeyInterval) return;
-          journeyStepSec = Math.max(5, Math.round((m * 60) / 7)); journeySec = journeyStepSec;
-          document.getElementById('journey-step-sec-lbl').textContent = String(journeyStepSec);
-          btnJourney.textContent = `Iniciar recorrido (${formatTime(journeyStepSec * 7 * journeyRounds)})`;
-        },
-        onRep(r) {
-          if (journeyInterval) return;
-          journeyRounds = r;
-          btnJourney.textContent = `Iniciar recorrido (${formatTime(journeyStepSec * 7 * journeyRounds)})`;
-        }
-      });
-      btnJourney.addEventListener('click', () => {
-        AudioEngine.unlock();
-        if (journeyInterval) return;
-        journeyIdx = 0; journeyCurRound = 1; journeySec = journeyStepSec; activeChakraIdx = 0; renderVowelAndChakras();
-        AudioEngine.playHumanVoice(CHAKRAS[0].freq, CHAKRAS[0].vowel, Math.min(7.5, journeyStepSec - 1));
-        journeyBanner.style.display = 'block'; btnJourney.disabled = true; btnJourneyStop.disabled = false; cfgEx7.setDisabled(true);
-        const oneLap = journeyStepSec * 7, totalAll = oneLap * journeyRounds;
-        journeyInterval = setInterval(() => {
-          journeySec -= 1;
-          const totalDone = (journeyCurRound - 1) * oneLap + journeyIdx * journeyStepSec + (journeyStepSec - journeySec);
-          document.getElementById('journey-clock').textContent = formatTime(journeySec);
-          document.getElementById('journey-label').textContent = `Vuelta ${journeyCurRound}/${journeyRounds} · Centro ${journeyIdx + 1} de 7: ${CHAKRA_VOWELS_SAFE(journeyIdx)}`;
-          document.getElementById('journey-progress').style.width = `${(totalDone / totalAll) * 100}%`;
-          if (journeySec <= 0) {
-            journeyIdx += 1;
-            if (journeyIdx >= CHAKRAS.length) {
-              if (journeyCurRound < journeyRounds) {
-                journeyCurRound += 1; journeyIdx = 0; journeySec = journeyStepSec; activeChakraIdx = 0; renderVowelAndChakras();
-                AudioEngine.playHumanVoice(CHAKRAS[0].freq, CHAKRAS[0].vowel, Math.min(7.5, journeyStepSec - 1));
-              } else {
-                clearInterval(journeyInterval); journeyInterval = null; btnJourney.disabled = false; btnJourneyStop.disabled = true; cfgEx7.setDisabled(false);
-                document.getElementById('journey-label').textContent = 'Recorrido completado';
-                const mins = Math.max(0.5, Math.round((totalAll / 60) * 10) / 10);
-                AudioEngine.playChime(528, 2.5); saveLog(`Recorrido 7 chakras (${journeyRounds} vuelta${journeyRounds > 1 ? 's' : ''} · ${mins} min)`, mins);
-              }
-            } else {
-              journeySec = journeyStepSec; activeChakraIdx = journeyIdx; renderVowelAndChakras();
-              AudioEngine.playHumanVoice(CHAKRAS[journeyIdx].freq, CHAKRAS[journeyIdx].vowel, Math.min(7.5, journeyStepSec - 1));
-            }
-          }
-        }, 1000);
-      });
-      function CHAKRA_VOWELS_SAFE(i) { return `${CHAKRAS[i].chakra} (${CHAKRAS[i].vowel})`; }
-      btnJourneyStop.addEventListener('click', () => {
-        clearInterval(journeyInterval); journeyInterval = null; AudioEngine.stopVoice(); cfgEx7.setDisabled(false);
-        btnJourney.disabled = false; btnJourneyStop.disabled = true; journeyBanner.style.display = 'none';
-      });
-
-      // --- EJERCICIO 8: TAO / CHI KUNG CONFIGURABLE ---
-      const QIGONG_SOUNDS = [
-        { id: 'pulmones', sound: 'SSSS', organ: 'Pulmones', transform: 'Libera tristeza · Atrae coraje y claridad', cue: 'Dientes juntos, lengua relajada; exhala en "ssss" alargada.' },
-        { id: 'rinones', sound: 'JOOO (Chooo)', organ: 'Riñones', transform: 'Libera miedo · Atrae calma y firmeza', cue: 'Labios en círculo pequeño; exhala suave como enfriando té.' },
-        { id: 'higado', sound: 'SHHH', organ: 'Hígado', transform: 'Libera ira · Atrae amabilidad y fluidez', cue: 'Exhala "shhh" largo abriendo suavemente el costado derecho.' },
-        { id: 'corazon-tao', sound: 'JAAA (Haaa)', organ: 'Corazón', transform: 'Libera impaciencia · Atrae alegría serena', cue: 'Boca abierta, bostezo suave exhalando "haaa" desde el pecho.' },
-        { id: 'bazo', sound: 'JUUU (Huuu)', organ: 'Bazo / Estómago', transform: 'Libera preocupación · Atrae centro y confianza', cue: 'Sonido suave "huuu" vibrando cálidamente en el abdomen.' },
-        { id: 'triple-calentador', sound: 'JIII (Heee)', organ: 'Triple Calentador', transform: 'Integra y equilibra todo el eje corporal', cue: 'Exhala "jiii" suave sintiendo calor que baja de la cabeza al vientre.' }
-      ];
-      let qigongGoal = 3, qigongBreathSec = 4.2, qigongTotalSec = 300, qigongRemSec = 300, qigongTimer = null;
-      const qigongCounts = QIGONG_SOUNDS.map(() => 0), qigongGrid = document.getElementById('qigong-grid'), btnQigongTimer = document.getElementById('btn-qigong-timer');
-      initConfigBox('cfg-ex8', {
-        minLabel: 'Tiempo de sesión (min)', minutes: 5, minMin: 0.5, maxMin: 60, stepMin: 0.5,
-        minPresets: [{ lbl: '2m', val: 2 }, { lbl: '5m', val: 5 }, { lbl: '10m', val: 10 }, { lbl: '15m', val: 15 }],
-        repLabel: 'Repeticiones por órgano', reps: 3, minRep: 1, maxRep: 36,
-        repPresets: [3, 6, 9, 12],
-        onMin(m) {
-          clearInterval(qigongTimer); qigongTimer = null;
-          qigongTotalSec = Math.max(30, Math.round(m * 60)); qigongRemSec = qigongTotalSec;
-          btnQigongTimer.innerHTML = `Temporizador <span id="qigong-clock" class="tabular">${formatTime(qigongRemSec)}</span>`;
-        },
-        onRep(r) { qigongGoal = r; renderQigong(); }
-      });
-      document.querySelectorAll('#qigong-dur-group button').forEach((b) => {
-        b.addEventListener('click', () => {
-          document.querySelectorAll('#qigong-dur-group button').forEach((x) => x.setAttribute('aria-pressed', 'false'));
-          b.setAttribute('aria-pressed', 'true');
-          qigongBreathSec = Number(b.dataset.sec);
-        });
-      });
-      btnQigongTimer.addEventListener('click', () => {
-        AudioEngine.unlock();
-        if (qigongTimer) { clearInterval(qigongTimer); qigongTimer = null; btnQigongTimer.innerHTML = `Temporizador <span id="qigong-clock" class="tabular">${formatTime(qigongRemSec)}</span>`; return; }
-        if (qigongRemSec <= 0) qigongRemSec = qigongTotalSec;
-        btnQigongTimer.innerHTML = `Pausar <span id="qigong-clock" class="tabular">${formatTime(qigongRemSec)}</span>`;
-        qigongTimer = setInterval(() => {
-          qigongRemSec -= 1;
-          const clk = document.getElementById('qigong-clock');
-          if (clk) clk.textContent = formatTime(qigongRemSec);
-          if (qigongRemSec <= 0) {
-            clearInterval(qigongTimer); qigongTimer = null;
-            btnQigongTimer.innerHTML = `Temporizador <span id="qigong-clock" class="tabular">00:00</span>`;
-            const mins = Math.max(0.5, Math.round((qigongTotalSec / 60) * 10) / 10);
-            AudioEngine.playChime(528, 2.4); saveLog(`Práctica Qigong / Sonidos del Tao (${mins} min)`, mins);
-          }
-        }, 1000);
-      });
-      function renderQigong() {
-        qigongGrid.innerHTML = QIGONG_SOUNDS.map((q, idx) => `
-          <div class="surface-recessed" style="display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
-            <div>
-              <strong style="font-size:1.08rem; color:var(--text-primary);">${q.sound} · ${q.organ}</strong>
-              <p style="font-size:0.84rem; color:var(--accent-text); font-weight:600; margin:4px 0;">${q.transform}</p>
-              <p style="font-size:0.84rem; margin:0;">${q.cue}</p>
-            </div>
-            <div style="display:flex; flex-direction:column; gap:8px;">
-              <button type="button" class="btn btn-secondary btn-sm qigong-hear" data-id="${q.id}">Escuchar sonido ${q.sound}</button>
-              <button type="button" class="btn btn-primary btn-sm qigong-btn" data-idx="${idx}">Exhalar y registrar (<span class="tabular">${qigongCounts[idx]}</span>/${qigongGoal})</button>
-            </div>
-          </div>
-        `).join('');
-        qigongGrid.querySelectorAll('.qigong-hear').forEach((btn) => {
-          btn.addEventListener('click', () => { AudioEngine.unlock(); AudioEngine.playQigong(btn.dataset.id, qigongBreathSec); });
-        });
-        qigongGrid.querySelectorAll('.qigong-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            AudioEngine.unlock();
-            const idx = Number(btn.dataset.idx);
-            AudioEngine.playQigong(QIGONG_SOUNDS[idx].id, qigongBreathSec);
-            qigongCounts[idx] += 1;
-            if (qigongCounts[idx] === qigongGoal) {
-              setTimeout(() => AudioEngine.playChime(480, 1.5), 2200);
-              saveLog(`Sonido del Tao ${QIGONG_SOUNDS[idx].sound} (${QIGONG_SOUNDS[idx].organ} · ${qigongGoal}x)`, 1);
-            }
-            renderQigong();
-          });
-        });
-      }
-      renderQigong();
-
-      // --- EJERCICIO 9: DRONE Y PULSO CON TEMPORIZADOR Y CICLOS ---
-      let droneOn = false, droneFreq = 174.61, rhythmOn = false, instrument = 'maraca', droneMin = 0, droneLimit = 0, droneRem = 0, droneTimer = null, droneGoalReps = 0, droneDoneReps = 0;
-      const droneVol = document.getElementById('drone-vol'), rhythmBpm = document.getElementById('rhythm-bpm'), droneClock = document.getElementById('drone-clock');
-      initConfigBox('cfg-ex9', {
-        minLabel: 'Tiempo (min, 0=libre)', minutes: 0, minMin: 0, maxMin: 120, stepMin: 0.5,
-        minPresets: [{ lbl: 'Libre (0)', val: 0 }, { lbl: '3m', val: 3 }, { lbl: '5m', val: 5 }, { lbl: '10m', val: 10 }],
-        repLabel: 'Meta ciclos (0=libre)', reps: 0, minRep: 0, maxRep: 200,
-        repPresets: [4, 8, 12],
-        onMin(m) {
-          droneMin = m; droneLimit = m > 0 ? Math.round(m * 60) : 0; droneRem = droneLimit;
-          if (droneLimit > 0) { droneClock.style.display = 'inline'; droneClock.textContent = formatTime(droneRem); }
-          else { droneClock.style.display = 'none'; clearInterval(droneTimer); droneTimer = null; }
-        },
-        onRep(r) {
-          droneGoalReps = r;
-          document.getElementById('drone-rep-goal').textContent = r > 0 ? `/${r}` : '';
-        }
-      });
-      document.querySelectorAll('#drone-keys button').forEach((b) => {
-        b.addEventListener('click', () => {
-          AudioEngine.unlock();
-          document.querySelectorAll('#drone-keys button').forEach((x) => x.setAttribute('aria-pressed', 'false'));
-          b.setAttribute('aria-pressed', 'true');
-          droneFreq = Number(b.dataset.freq);
-          if (droneOn) { AudioEngine.startDrone(droneFreq, Number(droneVol.value)); document.getElementById('drone-status').textContent = `Shruti Box activa en ${Math.round(droneFreq)} Hz.`; }
-        });
-      });
-      document.querySelectorAll('#instrument-group button').forEach((b) => {
-        b.addEventListener('click', () => {
-          AudioEngine.unlock();
-          document.querySelectorAll('#instrument-group button').forEach((x) => x.setAttribute('aria-pressed', 'false'));
-          b.setAttribute('aria-pressed', 'true');
-          instrument = b.dataset.inst;
-          if (rhythmOn) restartRhythm();
-        });
-      });
-      droneVol.addEventListener('input', () => { document.getElementById('drone-vol-label').textContent = `${droneVol.value}%`; AudioEngine.setDroneVolume(Number(droneVol.value)); });
-      rhythmBpm.addEventListener('input', () => { document.getElementById('rhythm-bpm-label').textContent = `${rhythmBpm.value} BPM`; if (rhythmOn) restartRhythm(); });
-      function restartRhythm() {
-        clearInterval(AudioEngine.rhythmInterval);
-        let step = 0; const ms = Math.round(60000 / Number(rhythmBpm.value));
-        AudioEngine.playRhythmHit(instrument, true);
-        AudioEngine.rhythmInterval = setInterval(() => { step = (step + 1) % 4; AudioEngine.playRhythmHit(instrument, step === 0); }, ms);
-      }
-      document.getElementById('btn-drone-toggle').addEventListener('click', (e) => {
-        AudioEngine.unlock();
-        droneOn = !droneOn;
-        e.currentTarget.setAttribute('aria-pressed', String(droneOn));
-        e.currentTarget.textContent = droneOn ? 'Detener Drone' : 'Iniciar Drone';
-        clearInterval(droneTimer); droneTimer = null;
-        if (droneOn) {
-          AudioEngine.startDrone(droneFreq, Number(droneVol.value));
-          document.getElementById('drone-status').textContent = `Shruti Box activa en ${Math.round(droneFreq)} Hz.`;
-          if (droneLimit > 0) {
-            droneRem = droneLimit; droneClock.textContent = formatTime(droneRem);
-            droneTimer = setInterval(() => {
-              droneRem -= 1; droneClock.textContent = formatTime(droneRem);
-              if (droneRem <= 0) {
-                clearInterval(droneTimer); droneTimer = null; droneOn = false;
-                document.getElementById('btn-drone-toggle').setAttribute('aria-pressed', 'false');
-                document.getElementById('btn-drone-toggle').textContent = 'Iniciar Drone';
-                AudioEngine.stopDrone();
-                if (rhythmOn) {
-                  rhythmOn = false;
-                  clearInterval(AudioEngine.rhythmInterval);
-                  const btnR = document.getElementById('btn-rhythm-toggle');
-                  btnR.setAttribute('aria-pressed', 'false');
-                  btnR.textContent = 'Pulso: No';
-                }
-                AudioEngine.playChime(528, 2.5);
-                const m = Math.max(0.5, Math.round((droneLimit / 60) * 10) / 10);
-                document.getElementById('drone-status').textContent = `Sesión de ${m} min completada y registrada.`;
-                saveLog(`Práctica con Shruti Box (${m} min)`, m);
-              }
-            }, 1000);
-          }
-        } else {
-          AudioEngine.stopDrone();
-          document.getElementById('drone-status').textContent = 'Drone detenido.';
-        }
-      });
-      document.getElementById('btn-rhythm-toggle').addEventListener('click', (e) => {
-        AudioEngine.unlock();
-        rhythmOn = !rhythmOn;
-        e.currentTarget.setAttribute('aria-pressed', String(rhythmOn));
-        e.currentTarget.textContent = rhythmOn ? 'Pulso: Sí' : 'Pulso: No';
-        if (rhythmOn) restartRhythm(); else clearInterval(AudioEngine.rhythmInterval);
-      });
-      document.getElementById('btn-drone-rep').addEventListener('click', () => {
-        AudioEngine.unlock();
-        droneDoneReps += 1;
-        document.getElementById('drone-rep-done').textContent = String(droneDoneReps);
-        if (droneGoalReps > 0 && droneDoneReps === droneGoalReps) {
-          AudioEngine.playChime(528, 2.0);
-          const mins = droneMin > 0 ? droneMin : Math.max(1, Math.round(droneGoalReps / 2));
-          saveLog(`Shruti Box (${droneGoalReps} ciclos · ${Math.round(droneFreq)} Hz)`, mins);
-          document.getElementById('drone-status').textContent = `Meta de ${droneGoalReps} ciclos completada.`;
-        }
-      });
-      document.getElementById('btn-drone-log').addEventListener('click', () => {
-        saveLog(`Práctica libre con Drone (${Math.round(droneFreq)} Hz)`, droneMin || 3);
-        document.getElementById('drone-status').textContent = 'Sesión guardada en tu registro local.';
-      });
-
-      // --- EJERCICIO 10: CATARSIS CONFIGURABLE ---
-      document.querySelectorAll('#stress-layers button').forEach((b) => {
-        b.addEventListener('click', () => {
-          document.querySelectorAll('#stress-layers button').forEach((x) => x.setAttribute('aria-pressed', 'false'));
-          b.setAttribute('aria-pressed', 'true');
-          document.getElementById('catharsis-guide').textContent = b.dataset.layer;
-        });
-      });
-      function playCatharsisSample() {
-        AudioEngine.unlock();
-        const mode = document.getElementById('catharsis-select').value;
-        if (mode.includes('Brrr')) AudioEngine.playHumanVoice(155.56, 'MMM', 3.6, { lipTrill: true, gainScale: 0.95 });
-        else if (mode.includes('león')) AudioEngine.playQigong('corazon-tao', 4.5);
-        else if (mode.includes('almohada')) AudioEngine.playHumanVoice(146.83, 'AH', 3.8, { sighDescent: true, gainScale: 1.0 });
-        else AudioEngine.playBreath('sigh', 4.5);
-      }
-
-      let catharsisInterval = null, catharsisTotal = 60, catharsisSec = 60, catharsisGoalReps = 5, catharsisDoneReps = 0;
-      const btnCatharsis = document.getElementById('btn-catharsis-timer');
-      const cfgEx10 = initConfigBox('cfg-ex10', {
-        minLabel: 'Tiempo (minutos)', minutes: 1, minMin: 0.1, maxMin: 60, stepMin: 0.5,
-        minPresets: [{ lbl: '0.5m', val: 0.5 }, { lbl: '1m', val: 1 }, { lbl: '2m', val: 2 }, { lbl: '5m', val: 5 }],
-        repLabel: 'Repeticiones (descargas)', reps: 5, minRep: 1, maxRep: 150,
-        repPresets: [3, 5, 8, 12],
-        onMin(m) {
-          clearInterval(catharsisInterval); catharsisInterval = null;
-          catharsisTotal = Math.max(12, Math.round(m * 60)); catharsisSec = catharsisTotal;
-          catharsisGoalReps = Math.max(1, Math.round(catharsisTotal / 12));
-          cfgEx10.update(m, catharsisGoalReps);
-          btnCatharsis.textContent = `Iniciar (${formatTime(catharsisTotal)})`;
-          document.getElementById('catharsis-clock').textContent = formatTime(catharsisTotal);
-          document.getElementById('catharsis-goal-lbl').textContent = String(catharsisGoalReps);
-        },
-        onRep(r) {
-          clearInterval(catharsisInterval); catharsisInterval = null;
-          catharsisGoalReps = r; catharsisTotal = r * 12; catharsisSec = catharsisTotal;
-          cfgEx10.update(Math.round((catharsisTotal / 60) * 100) / 100, r);
-          btnCatharsis.textContent = `Iniciar (${formatTime(catharsisTotal)})`;
-          document.getElementById('catharsis-clock').textContent = formatTime(catharsisTotal);
-          document.getElementById('catharsis-goal-lbl').textContent = String(catharsisGoalReps);
-        }
-      });
-      document.getElementById('btn-catharsis-sample').addEventListener('click', () => {
-        playCatharsisSample();
-        catharsisDoneReps += 1;
-        document.getElementById('catharsis-done-lbl').textContent = String(catharsisDoneReps);
-        if (catharsisDoneReps === catharsisGoalReps) {
-          setTimeout(() => AudioEngine.playChime(432, 2.0), 1800);
-          saveLog(`Liberación catártica (${catharsisGoalReps} descargas)`, Math.max(0.5, Math.round(((catharsisGoalReps * 12) / 60) * 10) / 10));
-        }
-      });
-      btnCatharsis.addEventListener('click', () => {
-        AudioEngine.unlock();
-        if (catharsisInterval) { clearInterval(catharsisInterval); catharsisInterval = null; AudioEngine.stopVoice(); btnCatharsis.textContent = 'Reanudar'; return; }
-        if (catharsisSec <= 0) catharsisSec = catharsisTotal;
-        playCatharsisSample();
-        btnCatharsis.textContent = 'Pausar';
-        catharsisInterval = setInterval(() => {
-          catharsisSec -= 1; document.getElementById('catharsis-clock').textContent = formatTime(catharsisSec);
-          if (catharsisSec <= 0) {
-            clearInterval(catharsisInterval); catharsisInterval = null; btnCatharsis.textContent = `Iniciar (${formatTime(catharsisTotal)})`;
-            const mins = Math.max(0.5, Math.round((catharsisTotal / 60) * 10) / 10);
-            AudioEngine.playChime(432, 2.2); saveLog(`Liberación catártica: ${document.getElementById('catharsis-select').value} (${catharsisGoalReps}x · ${mins} min)`, mins);
-          }
-        }, 1000);
-      });
-
-      // --- REGISTRO Y DESCARGA ---
-      document.getElementById('manual-log-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const input = document.getElementById('manual-note');
-        const text = input.value.trim();
-        if (!text) return;
-        saveLog(text, 2); input.value = '';
-      });
-      document.getElementById('btn-clear-log').addEventListener('click', () => {
-        try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
-        renderLogs();
-      });
-
-      function downloadSelfHtml() {
-        const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'resonancia-vocal-practica.html';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-      }
-      document.getElementById('btn-download-html').addEventListener('click', downloadSelfHtml);
-
-      renderLogs();
-      startWaveLoop();
-    })();
-  </script>
+})();
+</script>
 </body>
 </html>
